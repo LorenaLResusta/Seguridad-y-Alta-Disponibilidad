@@ -33,7 +33,6 @@ defaultContentLanguage = "es"
   BookPortableLinks = 'warning'
   BookDateFormat = '02/01/2006'
   # Enlace al repositorio
-  BookRepo = 'https://github.com/LorenaLResusta/Seguridad-y-Alta-Disponibilidad'
 
 [markup]
   [markup.goldmark.renderer]
