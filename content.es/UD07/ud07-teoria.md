@@ -502,7 +502,7 @@ El criterio RA6.b pide identificar las **soluciones hardware** que aseguran la c
 Otras medidas hardware: **discos *hot-spare*** que sustituyen automáticamente al que falla, **discos intercambiables en caliente** (*hot-swap*), controladoras con caché protegida por batería, **doble controladora** en las cabinas de almacenamiento y **doble ruta** (*multipath*) entre servidor y cabina.
 
 > [!WARNING]
-> **RAID no es una copia de seguridad.** Protege del fallo de un disco, pero **no** del borrado accidental, de un virus que cifre los ficheros, de la corrupción lógica ni de un incendio: todos esos errores se replican al instante en los discos espejo. Lo comprobarás en la [Práctica 7.1](/ud07/ud07-practicas/#práctica-71--disponibilidad-spof-y-raid-1).
+> **RAID no es una copia de seguridad.** Protege del fallo de un disco, pero **no** del borrado accidental, de un virus que cifre los ficheros, de la corrupción lógica ni de un incendio: todos esos errores se replican al instante en los discos espejo. Lo comprobarás en la [Práctica 7.1](/ud07/ud07-practicas/).
 
 > [!NOTE]
 > **Comentario.** El **RAID no es alta disponibilidad por sí solo**: protege frente al fallo de un disco, pero el servidor sigue siendo un único punto de fallo (fuente, placa, red). Y tampoco es una copia de seguridad: replica también los borrados y los cifrados por ransomware. La alta disponibilidad real se consigue combinando discos, red y nodos redundantes con una copia independiente.

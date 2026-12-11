@@ -179,7 +179,7 @@ AES cifra bloques de 16 bytes. Para cifrar un fichero de varios megabytes se nec
 | **GCM** | CTR + etiqueta de autenticación | **Recomendado**: cifrado autenticado |
 
 > [!WARNING]
-> **El modo ECB no debe usarse jamás.** Es el famoso «pingüino de ECB»: al cifrar una imagen en modo ECB la silueta sigue siendo visible, porque las zonas del mismo color producen bloques cifrados idénticos. Lo comprobarás en la [práctica 3.2](/ud03/ud03-practicas/#práctica-32--cifrado-simétrico-y-autenticado).
+> **El modo ECB no debe usarse jamás.** Es el famoso «pingüino de ECB»: al cifrar una imagen en modo ECB la silueta sigue siendo visible, porque las zonas del mismo color producen bloques cifrados idénticos. Lo comprobarás en la [práctica 3.2](/ud03/ud03-practicas/#práctica-32--cifrado-simétrico).
 
 ### 2.4 Cifrado autenticado (AEAD)
 
@@ -233,7 +233,7 @@ Descifrado:    Transferir 1500 EUR a la cuenta ES00 1234
 
 ### 2.5 Cifrado simétrico de ficheros desde la terminal
 
-Tres herramientas libres permiten cifrar ficheros con contraseña. Se practican en la [práctica 3.2](/ud03/ud03-practicas/#práctica-32--cifrado-simétrico-y-autenticado).
+Tres herramientas libres permiten cifrar ficheros con contraseña. Se practican en la [práctica 3.2](/ud03/ud03-practicas/#práctica-32--cifrado-simétrico).
 
 | Herramienta | Qué es | Algoritmo por defecto | ¿Autenticado? |
 |---|---|---|---|
@@ -512,7 +512,7 @@ En Windows, PowerShell incluye `Get-FileHash .\fichero.iso -Algorithm SHA256`.
 | Deduplicación y copias | `restic` identifica fragmentos por su *hash* ([UD02](/ud02/)) |
 | Control de versiones | Git identifica cada *commit* por su *hash* |
 
-**Ejemplo: verificar una ISO de Debian.** Debian publica un fichero `SHA256SUMS` y su firma `SHA256SUMS.sign`. Comprobar solo el *hash* no basta: si un atacante controla la web, puede cambiar la ISO **y** el fichero de *hashes*. La comprobación completa tiene dos pasos (se practica en la [práctica 3.1](/ud03/ud03-practicas/#práctica-31--funciones-hash-hmac-e-integridad)):
+**Ejemplo: verificar una ISO de Debian.** Debian publica un fichero `SHA256SUMS` y su firma `SHA256SUMS.sign`. Comprobar solo el *hash* no basta: si un atacante controla la web, puede cambiar la ISO **y** el fichero de *hashes*. La comprobación completa tiene dos pasos (se practica en la [práctica 3.1](/ud03/ud03-practicas/#práctica-31--funciones-hash-e-integridad)):
 
 ```bash
 # 1. ¿La ISO coincide con el hash publicado?
@@ -659,7 +659,7 @@ La firma digital es una técnica; la **firma electrónica** es un concepto jurí
 | Tipo | Requisitos | Valor legal | Ejemplo |
 |---|---|---|---|
 | **Simple** | Datos electrónicos asociados a otros datos para firmar | Admisible como prueba; no se le puede negar efecto por ser electrónica | Marcar una casilla de aceptación |
-| **Avanzada** | Vinculada al firmante de forma única, permite identificarlo, creada bajo su control exclusivo y detecta cambios posteriores | Mayor valor probatorio | Firma con un certificado software (como el de la [práctica 3.10](/ud03/ud03-practicas/#práctica-310--firma-electrónica-de-un-pdf)) |
+| **Avanzada** | Vinculada al firmante de forma única, permite identificarlo, creada bajo su control exclusivo y detecta cambios posteriores | Mayor valor probatorio | Firma con un certificado software (como el de la [práctica 3.10](/ud03/ud03-practicas/)) |
 | **Cualificada** | Avanzada + **certificado cualificado** + **dispositivo cualificado** de creación de firma | **Equivalente a la firma manuscrita** en toda la UE | Firma con DNIe o con certificado de la FNMT en tarjeta |
 
 Otros conceptos del reglamento:
@@ -984,7 +984,7 @@ El **montaje automático** de un volumen cifrado en un servidor exige que la cla
 | **Fichero de clave** en el disco del sistema (`/etc/crypttab`) | Arranque desatendido | Si roban **todo** el servidor, la clave está dentro; solo protege si se roba el disco de datos por separado (sustitución, retirada, copia) |
 | Clave en **TPM2** o servidor de claves (Clevis/Tang) | Desatendido y ligado al hardware o a la red | Mayor complejidad; fuera del alcance de esta unidad |
 
-En la [práctica 3.9](/ud03/ud03-practicas/#práctica-39--cifrado-de-un-volumen-con-luks2) cifras el volumen de los **datos clínicos** de Mediterránea Dental (datos de salud, categoría especial del RGPD): el artículo 32 del RGPD cita expresamente el cifrado como medida técnica apropiada, y el Esquema Nacional de Seguridad lo exige para información sensible en soportes que salen de las instalaciones.
+En la [práctica 3.9](/ud03/ud03-practicas/) cifras el volumen de los **datos clínicos** de Mediterránea Dental (datos de salud, categoría especial del RGPD): el artículo 32 del RGPD cita expresamente el cifrado como medida técnica apropiada, y el Esquema Nacional de Seguridad lo exige para información sensible en soportes que salen de las instalaciones.
 
 ### 8.2 Cifrado y firma de ficheros y correo
 

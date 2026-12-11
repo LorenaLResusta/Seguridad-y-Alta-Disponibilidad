@@ -1315,7 +1315,7 @@ KbdInteractiveAuthentication yes
 AuthenticationMethods publickey,keyboard-interactive
 ```
 
-La coma significa «**y**»: hay que superar ambos métodos en ese orden (un espacio significaría «o»). El procedimiento completo, con comprobaciones y vuelta atrás, está en la [práctica 4.2](/ud04/ud04-practicas/#práctica-42--ssh-con-clave-ed25519-y-segundo-factor-totp).
+La coma significa «**y**»: hay que superar ambos métodos en ese orden (un espacio significaría «o»). El procedimiento completo, con comprobaciones y vuelta atrás, está en la [práctica 4.2](/ud04/ud04-practicas/#práctica-43--ssh-seguro-y-fail2ban).
 
 > [!IMPORTANT]
 > Un TOTP depende de la hora: comprueba con `timedatectl` que el reloj del servidor está sincronizado. Y guarda los **códigos de emergencia** que genera `google-authenticator`: si pierdes el móvil, son tu única vía de entrada además de la consola de la máquina.
@@ -1719,7 +1719,7 @@ sudo mount -o ro,loop,noexec,nodev /evidencias/caso01_sdb.img /mnt/caso01
 - `dd` copia bloque a bloque: `if` es el origen (*input file*), `of` el destino (*output file*), `bs=4M` el tamaño de bloque y `conv=noerror,sync` hace que continúe ante sectores defectuosos rellenándolos con ceros.
 - `mount -o ro,loop` monta el fichero de imagen como si fuera un disco, en **solo lectura** (`ro`); `noexec` impide ejecutar programas de la imagen y `nodev` ignora ficheros de dispositivo.
 
-La práctica guiada ([4.9](/ud04/ud04-practicas/#práctica-49--adquisición-forense-con-verificación-hash-y-análisis-con-autopsy)) repite este procedimiento sobre una «memoria USB» simulada, recupera un fichero borrado y abre la imagen en Autopsy.
+La práctica guiada ([4.9](/ud04/ud04-practicas/)) repite este procedimiento sobre una «memoria USB» simulada, recupera un fichero borrado y abre la imagen en Autopsy.
 
 ---
 

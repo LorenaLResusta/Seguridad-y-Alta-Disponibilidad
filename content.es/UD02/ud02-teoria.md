@@ -356,7 +356,7 @@ upsc sai01@localhost
 > **Seguridad de NUT.** Por defecto `upsd` solo escucha en `127.0.0.1`. Si abres el puerto 3493 a la red para que otros servidores se apaguen con el mismo SAI, limita el acceso con el cortafuegos a esas direcciones, usa contraseñas robustas en `upsd.users`, protege los ficheros de configuración (`chmod 640`, grupo `nut`) y valora cifrar la comunicación con TLS (consulta la documentación de NUT). Un atacante que controle `upsd` puede **apagar tus servidores**.
 
 > [!NOTE]
-> En la [práctica 2.1](/ud02/ud02-practicas/#práctica-21--sai-simulado-y-apagado-ordenado-con-nut) se simula un SAI con el driver `dummy-ups`, de modo que se puede probar el apagado automático sin *hardware* y sin cortar la luz del aula.
+> En la [práctica 2.1](/ud02/ud02-practicas/#práctica-21--corte-eléctrico-sai-simulado-y-apagado-ordenado-con-nut) se simula un SAI con el driver `dummy-ups`, de modo que se puede probar el apagado automático sin *hardware* y sin cortar la luz del aula.
 
 ---
 
@@ -1164,7 +1164,7 @@ restic check
 > Si se pierde la contraseña del repositorio de restic, **los datos son irrecuperables**. Guárdala en un gestor de secretos y en una copia física custodiada, **fuera** del servidor que se copia.
 
 > [!WARNING]
-> Quien tiene acceso de escritura al repositorio y su contraseña puede ejecutar `restic forget --prune` y **borrar todas las copias**. Un *ransomware* que se haga con las credenciales de copia puede hacerlo. Mitigación: un servidor `rest-server` con la opción `--append-only` (solo permite añadir), el modelo *pull*, o una copia adicional inmutable (ver [práctica 2.6](/ud02/ud02-practicas/#práctica-26--ransomware-simulado-detección-y-recuperación)).
+> Quien tiene acceso de escritura al repositorio y su contraseña puede ejecutar `restic forget --prune` y **borrar todas las copias**. Un *ransomware* que se haga con las credenciales de copia puede hacerlo. Mitigación: un servidor `rest-server` con la opción `--append-only` (solo permite añadir), el modelo *pull*, o una copia adicional inmutable (ver [práctica 2.6](/ud02/ud02-practicas/#práctica-25--ransomware-copias-cifradas-con-restic-y-recuperación)).
 
 ### 8.4 BorgBackup: alternativa a restic
 
@@ -1253,7 +1253,7 @@ Las herramientas anteriores copian **ficheros**. Si un servidor se pierde por co
 | Permite **cifrar** la imagen y **comprobar** que se puede restaurar | Poco granular: no sirve para recuperar un fichero suelto cómodamente |
 
 > [!TIP]
-> Se complementa con las copias de ficheros: la **imagen** (mensual o tras cambios importantes) restaura el sistema base; las copias de **ficheros** (cada pocas horas con `restic`) devuelven los datos más recientes. La [práctica 2.7](/ud02/ud02-practicas/#práctica-27--imagen-de-sistema-con-clonezilla) guía el proceso completo.
+> Se complementa con las copias de ficheros: la **imagen** (mensual o tras cambios importantes) restaura el sistema base; las copias de **ficheros** (cada pocas horas con `restic`) devuelven los datos más recientes. La [práctica 2.7](/ud02/ud02-practicas/) guía el proceso completo.
 
 ### 8.7 Otras herramientas
 
