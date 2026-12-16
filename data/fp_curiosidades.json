@@ -1,0 +1,116 @@
+{
+ "paginas": {
+  "UD01/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Hasta el 4 % de lo que factura una empresa",
+    "texto": "El RGPD permite multas de hasta 20 millones de euros o el 4 % del volumen de negocio anual mundial, lo que sea mayor. Proteger datos personales no es opcional.",
+    "fuente": "EUR-Lex · Reglamento (UE) 2016/679, art. 83",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "WannaCry",
+    "texto": "En mayo de 2017 el ransomware WannaCry infectó más de 200 000 equipos en unos 150 países, entre ellos de Telefónica y del servicio de salud británico. Aprovechaba un fallo de Windows que ya tenía parche desde marzo.",
+    "fuente": "Wikipedia · WannaCry",
+    "url": "https://es.wikipedia.org/wiki/WannaCry"
+   }
+  ],
+  "UD02/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La regla 3-2-1",
+    "texto": "Tres copias de los datos, en dos soportes distintos y una fuera de la oficina. La popularizó el fotógrafo Peter Krogh y hoy es la recomendación básica de casi cualquier plan de copias.",
+    "fuente": "Backblaze · The 3-2-1 backup strategy",
+    "url": "https://www.backblaze.com/blog/the-3-2-1-backup-strategy/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El incendio de OVHcloud en Estrasburgo",
+    "texto": "En marzo de 2021 un incendio destruyó el centro de datos SBG2 de OVHcloud. Muchos clientes que tenían las copias en el mismo edificio que los servidores lo perdieron todo: la copia «fuera de la oficina» de la regla 3-2-1 no era teoría.",
+    "fuente": "Wikipedia · OVHcloud",
+    "url": "https://es.wikipedia.org/wiki/OVHcloud"
+   }
+  ],
+  "UD03/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Antes de Turing, Polonia",
+    "texto": "La máquina Enigma la descifraron primero los criptólogos polacos, con Marian Rejewski, en 1932. Su trabajo llegó a Bletchley Park, donde Alan Turing y su equipo lo ampliaron durante la Segunda Guerra Mundial.",
+    "fuente": "Wikipedia · Enigma (máquina)",
+    "url": "https://es.wikipedia.org/wiki/Enigma_(m%C3%A1quina)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Heartbleed",
+    "texto": "En 2014 se descubrió un fallo en OpenSSL que permitía leer trozos de memoria de servidores HTTPS, incluidas claves privadas y contraseñas. Afectó a una parte enorme de los servidores seguros de Internet y obligó a renovar certificados en masa.",
+    "fuente": "Wikipedia · Heartbleed",
+    "url": "https://es.wikipedia.org/wiki/Heartbleed"
+   }
+  ],
+  "UD04/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El gusano que creó el CERT",
+    "texto": "En 1988 el gusano de Morris infectó unos 6000 ordenadores, cerca del 10 % de Internet entonces, aprovechando servicios mal configurados. A raíz de él nació el primer equipo de respuesta a incidentes, el CERT.",
+    "fuente": "Wikipedia · Gusano Morris",
+    "url": "https://es.wikipedia.org/wiki/Gusano_Morris"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Equifax y un parche de dos meses",
+    "texto": "En 2017 atacantes entraron en Equifax por una vulnerabilidad de Apache Struts que tenía parche desde hacía dos meses. Se expusieron datos de unos 147 millones de personas. Fortificar es, sobre todo, parchear a tiempo.",
+    "fuente": "Wikipedia · 2017 Equifax data breach",
+    "url": "https://en.wikipedia.org/wiki/2017_Equifax_data_breach"
+   }
+  ],
+  "UD05/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Un descuadre de 75 céntimos",
+    "texto": "En 1986 el astrónomo Cliff Stoll investigó un descuadre de 75 centavos en la contabilidad de su laboratorio y acabó destapando a un intruso que vendía información al KGB. Lo cuenta en el libro «The Cuckoo's Egg»: monitorizar los registros funciona.",
+    "fuente": "Wikipedia · The Cuckoo's Egg",
+    "url": "https://en.wikipedia.org/wiki/The_Cuckoo%27s_Egg_(book)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Las alertas que nadie atendió en Target",
+    "texto": "En 2013 el sistema de detección de la cadena Target avisó del malware que robaba tarjetas, pero nadie reaccionó a tiempo. Se robaron datos de unos 40 millones de tarjetas. Detectar no basta: hay que responder.",
+    "fuente": "CBS News · Target ignored hacking warnings",
+    "url": "https://www.cbsnews.com/news/target-ignored-systems-hacking-warnings-report-says/"
+   }
+  ],
+  "UD06/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El nombre viene de la construcción",
+    "texto": "Un cortafuegos (firewall) es en origen el muro que impide que un incendio pase de un edificio a otro. Los primeros filtros de paquetes en redes aparecieron a finales de los años 80.",
+    "fuente": "Wikipedia · Cortafuegos (informática)",
+    "url": "https://es.wikipedia.org/wiki/Cortafuegos_(inform%C3%A1tica)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Colonial Pipeline y una VPN sin doble factor",
+    "texto": "En 2021 un ransomware paró el mayor oleoducto de combustible de EE. UU. Los atacantes entraron por una cuenta de VPN antigua con una contraseña filtrada y sin autenticación de doble factor.",
+    "fuente": "Wikipedia · Colonial Pipeline ransomware attack",
+    "url": "https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack"
+   }
+  ],
+  "UD07/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Cinco nueves",
+    "texto": "Una disponibilidad del 99,999 % («cinco nueves») permite solo unos 5 minutos y 15 segundos de caída al año. Con el 99 % serían más de tres días y medio.",
+    "fuente": "Wikipedia · High availability",
+    "url": "https://en.wikipedia.org/wiki/High_availability"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "British Airways y un enchufe",
+    "texto": "En mayo de 2017 un técnico desconectó y volvió a conectar la alimentación de un centro de datos de British Airways. El pico de tensión dañó servidores y dejó en tierra a unos 75 000 pasajeros. La redundancia también hay que probarla.",
+    "fuente": "Data Center Knowledge · BA power supply",
+    "url": "https://datacenterknowledge.com/energy-power-supply/british-airways-engineer-wrongly-disconnected-data-center-power-supply"
+   }
+  ]
+ }
+}
