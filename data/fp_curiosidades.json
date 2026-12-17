@@ -14,6 +14,20 @@
     "texto": "En mayo de 2017 el ransomware WannaCry infectó más de 200 000 equipos en unos 150 países, entre ellos de Telefónica y del servicio de salud británico. Aprovechaba un fallo de Windows que ya tenía parche desde marzo.",
     "fuente": "Wikipedia · WannaCry",
     "url": "https://es.wikipedia.org/wiki/WannaCry"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "El primer virus de PC traía dirección y teléfono",
+    "texto": "Brain (1986), considerado el primer virus para PC compatibles, lo escribieron dos hermanos de Lahore (Pakistán). Dentro del sector de arranque dejaron sus nombres, la dirección de su tienda y tres números de teléfono, e invitaban a llamarles «para vacunarse».",
+    "fuente": "Wikipedia · Brain (computer virus)",
+    "url": "https://en.wikipedia.org/wiki/Brain_(computer_virus)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Uber y el «sí» a la enésima notificación",
+    "texto": "En septiembre de 2022 un atacante compró en la web oscura la contraseña de una persona contratada por Uber y empezó a pedir accesos sin parar. Cada intento le llegaba como una notificación de doble factor, hasta que la víctima aceptó una. Es la «fatiga de MFA»: el segundo factor también hay que diseñarlo bien (número de verificación, límite de intentos).",
+    "fuente": "Uber Newsroom · Security update (2022)",
+    "url": "https://www.uber.com/newsroom/security-update/"
    }
   ],
   "UD02/ud02-teoria.md": [
@@ -30,6 +44,20 @@
     "texto": "En marzo de 2021 un incendio destruyó el centro de datos SBG2 de OVHcloud. Muchos clientes que tenían las copias en el mismo edificio que los servidores lo perdieron todo: la copia «fuera de la oficina» de la regla 3-2-1 no era teoría.",
     "fuente": "Wikipedia · OVHcloud",
     "url": "https://es.wikipedia.org/wiki/OVHcloud"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "En RAID, la «I» era de «barato»",
+    "texto": "El artículo de Berkeley que popularizó el RAID (Patterson, Gibson y Katz, 1987-1988) se titulaba «A Case for Redundant Arrays of Inexpensive Disks»: varios discos baratos podían igualar a uno caro y además tolerar fallos. Con los años los fabricantes cambiaron «Inexpensive» por «Independent».",
+    "fuente": "UC Berkeley EECS · A Case for RAID (informe técnico)",
+    "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1987/CSD-87-391.html"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "8 000 bitcoins en un vertedero",
+    "texto": "En 2013 James Howells tiró a la basura un disco duro viejo que guardaba la cartera con unos 8 000 bitcoins que había minado en 2009. Acabó en el vertedero de Newport (Gales) y nunca lo ha podido recuperar. Un inventario de soportes y un borrado o destrucción controlados evitan tirar (o filtrar) lo que no toca.",
+    "fuente": "Wikipedia · Bitcoin buried in Newport landfill",
+    "url": "https://en.wikipedia.org/wiki/Bitcoin_buried_in_Newport_landfill"
    }
   ],
   "UD03/ud03-teoria.md": [
@@ -46,6 +74,20 @@
     "texto": "En 2014 se descubrió un fallo en OpenSSL que permitía leer trozos de memoria de servidores HTTPS, incluidas claves privadas y contraseñas. Afectó a una parte enorme de los servidores seguros de Internet y obligó a renovar certificados en masa.",
     "fuente": "Wikipedia · Heartbleed",
     "url": "https://es.wikipedia.org/wiki/Heartbleed"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "La clave pública se inventó en secreto",
+    "texto": "En 1973 Clifford Cocks, matemático del servicio de inteligencia británico GCHQ, ideó un sistema prácticamente igual a RSA, cuatro años antes que Rivest, Shamir y Adleman. Se mantuvo clasificado y no se reconoció públicamente hasta 1997.",
+    "fuente": "Wikipedia · Clifford Cocks",
+    "url": "https://en.wikipedia.org/wiki/Clifford_Cocks"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La PlayStation 3 y un número que no era aleatorio",
+    "texto": "En el congreso de hackers CCC de 2010 el grupo fail0verflow mostró cómo obtener la clave privada ECDSA con la que Sony firmaba el software de la PS3. El fallo no estaba en el algoritmo: Sony usaba el mismo número «aleatorio» en todas las firmas, y con dos firmas basta para despejar la clave.",
+    "fuente": "Wikipedia · PlayStation 3 homebrew",
+    "url": "https://en.wikipedia.org/wiki/PlayStation_3_homebrew"
    }
   ],
   "UD04/ud04-teoria.md": [
@@ -62,6 +104,20 @@
     "texto": "En 2017 atacantes entraron en Equifax por una vulnerabilidad de Apache Struts que tenía parche desde hacía dos meses. Se expusieron datos de unos 147 millones de personas. Fortificar es, sobre todo, parchear a tiempo.",
     "fuente": "Wikipedia · 2017 Equifax data breach",
     "url": "https://en.wikipedia.org/wiki/2017_Equifax_data_breach"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "sudo tiene más de 40 años",
+    "texto": "sudo nació hacia 1980 en la Universidad de Buffalo (Nueva York), escrito por Bob Coggeshall y Cliff Spencer para que el personal pudiera hacer tareas de administración sin compartir la contraseña de root. Es el principio de mínimo privilegio hecho comando.",
+    "fuente": "Hackaday · Interview: Inventing the Unix sudo command",
+    "url": "https://hackaday.com/2014/05/28/interview-inventing-the-unix-sudo-command/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Baron Samedit: diez años de fallo en sudo",
+    "texto": "En enero de 2021 Qualys publicó CVE-2021-3156: un desbordamiento de memoria en sudo, presente desde 2011, que permitía a cualquier usuario local convertirse en root sin estar en sudoers. Afectaba a Ubuntu, Debian, Fedora y muchas más; por eso las actualizaciones de seguridad no se aplazan.",
+    "fuente": "Qualys · CVE-2021-3156 (Baron Samedit)",
+    "url": "https://blog.qualys.com/vulnerabilities-threat-research/2021/01/26/cve-2021-3156-heap-based-buffer-overflow-in-sudo-baron-samedit"
    }
   ],
   "UD05/ud05-teoria.md": [
@@ -78,6 +134,20 @@
     "texto": "En 2013 el sistema de detección de la cadena Target avisó del malware que robaba tarjetas, pero nadie reaccionó a tiempo. Se robaron datos de unos 40 millones de tarjetas. Detectar no basta: hay que responder.",
     "fuente": "CBS News · Target ignored hacking warnings",
     "url": "https://www.cbsnews.com/news/target-ignored-systems-hacking-warnings-report-says/"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Wireshark se llamaba Ethereal",
+    "texto": "Gerald Combs creó Ethereal en 1998. En 2006 cambió de trabajo y la marca «Ethereal» se quedó con su antigua empresa, así que el proyecto pasó a llamarse Wireshark. Hoy es el analizador de protocolos más usado del mundo.",
+    "fuente": "Wireshark · A Brief History Of Wireshark",
+    "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChIntroHistory.html"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "TJX: 45 millones de tarjetas por una wifi WEP",
+    "texto": "La mayor brecha de tarjetas de su época (TJX, dueña de T.J. Maxx y TK Maxx, 2007) empezó en el aparcamiento de una tienda Marshalls de Minnesota: los atacantes rompieron la wifi protegida con WEP y desde ahí llegaron a la red central. Se llevaron datos de más de 45 millones de tarjetas.",
+    "fuente": "InfoWorld · TJX data heist confirmed as largest ever",
+    "url": "https://www.infoworld.com/article/2662419/tjx-data-heist-confirmed-as-largest-ever.html"
    }
   ],
   "UD06/ud06-teoria.md": [
@@ -94,6 +164,20 @@
     "texto": "En 2021 un ransomware paró el mayor oleoducto de combustible de EE. UU. Los atacantes entraron por una cuenta de VPN antigua con una contraseña filtrada y sin autenticación de doble factor.",
     "fuente": "Wikipedia · Colonial Pipeline ransomware attack",
     "url": "https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "La DMZ toma su nombre de la geopolítica",
+    "texto": "Una zona desmilitarizada es una franja entre dos estados donde no se permiten operaciones militares. En redes, la DMZ es esa tierra de nadie entre Internet y la red interna: ahí van los servidores públicos, y un cortafuegos controla lo que cruza hacia cada lado.",
+    "fuente": "Wikipedia · DMZ (computing)",
+    "url": "https://en.wikipedia.org/wiki/DMZ_(computing)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un casino hackeado por el termómetro de una pecera",
+    "texto": "La directora general de Darktrace contó en 2018 que unos atacantes entraron en la red de un casino a través del termómetro conectado de la pecera del vestíbulo y, desde ahí, se llevaron la base de datos de grandes apostantes. Segmentar la red (los dispositivos IoT en su propia zona) habría cortado el camino.",
+    "fuente": "Security Affairs · Casino hacked through a fish tank",
+    "url": "https://securityaffairs.com/71433/hacking/fish-tank-hack.html"
    }
   ],
   "UD07/ud07-teoria.md": [
@@ -110,6 +194,20 @@
     "texto": "En mayo de 2017 un técnico desconectó y volvió a conectar la alimentación de un centro de datos de British Airways. El pico de tensión dañó servidores y dejó en tierra a unos 75 000 pasajeros. La redundancia también hay que probarla.",
     "fuente": "Data Center Knowledge · BA power supply",
     "url": "https://datacenterknowledge.com/energy-power-supply/british-airways-engineer-wrongly-disconnected-data-center-power-supply"
+   },
+   {
+    "tipo": "sabias",
+    "titulo": "Ordenadores que no se paran nunca",
+    "texto": "Tandem Computers (1974) diseñó sus equipos NonStop con procesadores, discos y controladoras duplicados para que un fallo no detuviera el servicio. Cajeros, bancos y bolsas confiaron en ellos: en 2002 procesaban el 95 % de las operaciones bursátiles del mundo.",
+    "fuente": "Wikipedia · Tandem Computers",
+    "url": "https://en.wikipedia.org/wiki/Tandem_Computers"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "73 horas sin Roblox",
+    "texto": "En octubre de 2021 Roblox estuvo caído 73 horas. Un cambio en Consul, el sistema que usaban para descubrir servicios, guardar secretos y coordinar todo, lo saturó; y como todo dependía de Consul, todo cayó. Su informe lo resume: Consul era un punto único de fallo.",
+    "fuente": "Roblox · Return to Service 10/28-10/31 2021",
+    "url": "https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021"
    }
   ]
  }
