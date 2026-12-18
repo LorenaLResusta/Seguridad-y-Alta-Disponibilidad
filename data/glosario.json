@@ -1,0 +1,252 @@
+{
+ "cia": {
+  "t": "Confidencialidad, integridad y disponibilidad",
+  "d": "Los tres objetivos de la seguridad de la información: que solo acceda quien debe (confidencialidad), que los datos no se alteren (integridad) y que estén disponibles cuando se necesitan.",
+  "s": "ud01/ud01-teoria#4"
+ },
+ "activo": {
+  "t": "Activo",
+  "d": "Cualquier cosa que tiene valor para la organización y hay que proteger: datos, equipos, servicios, personas.",
+  "s": "ud01/ud01-teoria#5"
+ },
+ "amenaza": {
+  "t": "Amenaza y vulnerabilidad",
+  "d": "La amenaza es lo que puede causar daño (un atacante, un fallo, un incendio); la vulnerabilidad es el punto débil que permite que lo cause.",
+  "s": "ud01/ud01-teoria#5"
+ },
+ "riesgo": {
+  "t": "Riesgo",
+  "d": "Probabilidad de que una amenaza aproveche una vulnerabilidad y el daño que causaría.",
+  "s": "ud01/ud01-teoria#5"
+ },
+ "phishing": {
+  "t": "Phishing",
+  "d": "Engaño por correo, mensaje o web falsa para que la víctima entregue contraseñas o datos, haciéndose pasar por alguien de confianza.",
+  "s": "ud01/ud01-teoria#7"
+ },
+ "ransomware": {
+  "t": "Ransomware",
+  "d": "Programa malicioso que cifra los archivos de la víctima y pide un rescate para devolverlos. La mejor defensa son las copias de seguridad fuera de línea.",
+  "s": "ud01/ud01-teoria#7"
+ },
+ "malware": {
+  "t": "Malware",
+  "d": "Cualquier programa creado para dañar, espiar o controlar un equipo sin permiso: virus, troyanos, gusanos, ransomware…",
+  "s": "ud01/ud01-teoria#7"
+ },
+ "mfa": {
+  "t": "Autenticación multifactor (MFA)",
+  "d": "Comprobar la identidad con dos o más pruebas distintas: algo que sabes (contraseña), algo que tienes (móvil o llave) o algo que eres (huella).",
+  "s": "ud01/ud01-teoria#8"
+ },
+ "forense": {
+  "t": "Análisis forense",
+  "d": "Recoger y examinar evidencias digitales de un incidente sin alterarlas, para saber qué pasó y poder demostrarlo.",
+  "s": "ud01/ud01-teoria#11"
+ },
+ "sai": {
+  "t": "SAI",
+  "d": "Sistema de alimentación ininterrumpida: batería que mantiene los equipos encendidos unos minutos si falla la luz, para apagarlos con orden.",
+  "s": "ud02/ud02-teoria#3"
+ },
+ "raid": {
+  "t": "RAID",
+  "d": "Sistema que combina varios discos para ganar tolerancia a fallos o velocidad. RAID 1 duplica los datos; RAID 5 reparte datos y paridad.",
+  "s": "ud02/ud02-teoria#5"
+ },
+ "lvm": {
+  "t": "LVM",
+  "d": "Gestor de volúmenes lógicos de Linux: permite agrupar discos y crear, ampliar o fotografiar volúmenes sin depender del tamaño de cada disco.",
+  "s": "ud02/ud02-teoria#5"
+ },
+ "nas": {
+  "t": "DAS, NAS y SAN",
+  "d": "Tres formas de almacenamiento: DAS cuelga directamente de un servidor; NAS comparte ficheros por red; SAN ofrece discos por red para uso en bloque.",
+  "s": "ud02/ud02-teoria#6"
+ },
+ "incremental": {
+  "t": "Copia incremental",
+  "d": "Copia que guarda solo lo que ha cambiado desde la última copia, así ocupa poco y es rápida.",
+  "s": "ud02/ud02-teoria#7"
+ },
+ "321": {
+  "t": "Regla 3-2-1",
+  "d": "Tener 3 copias de los datos, en 2 tipos de soporte distintos y 1 de ellas fuera del lugar.",
+  "s": "ud02/ud02-teoria#7"
+ },
+ "rpo": {
+  "t": "RPO y RTO",
+  "d": "RPO es cuántos datos se pueden perder como máximo (en tiempo); RTO es cuánto tarda como máximo en volver el servicio.",
+  "s": "ud02/ud02-teoria#9"
+ },
+ "simetrica": {
+  "t": "Criptografía simétrica",
+  "d": "Usa la misma clave para cifrar y descifrar. Es rápida (AES), pero hay que compartir la clave de forma segura.",
+  "s": "ud03/ud03-teoria#2"
+ },
+ "asimetrica": {
+  "t": "Criptografía asimétrica",
+  "d": "Usa un par de claves: la pública cifra o verifica; la privada descifra o firma. Resuelve el problema de compartir claves.",
+  "s": "ud03/ud03-teoria#3"
+ },
+ "hash": {
+  "t": "Función hash",
+  "d": "Función que convierte cualquier dato en una huella de tamaño fijo. Si el dato cambia un bit, la huella cambia por completo; no se puede revertir.",
+  "s": "ud03/ud03-teoria#4"
+ },
+ "firma": {
+  "t": "Firma digital",
+  "d": "Huella del documento cifrada con la clave privada del firmante: prueba quién lo firmó y que no se ha modificado.",
+  "s": "ud03/ud03-teoria#5"
+ },
+ "pki": {
+  "t": "Certificado digital y PKI",
+  "d": "Un certificado liga una clave pública a una identidad y lo firma una autoridad de certificación (CA). La PKI es el conjunto de CA, certificados y reglas.",
+  "s": "ud03/ud03-teoria#6"
+ },
+ "tls": {
+  "t": "TLS y HTTPS",
+  "d": "TLS cifra y autentica la comunicación entre cliente y servidor; HTTPS es HTTP sobre TLS.",
+  "s": "ud03/ud03-teoria#7"
+ },
+ "luks": {
+  "t": "LUKS",
+  "d": "Sistema de cifrado de discos de Linux: el contenido solo se ve tras introducir la clave.",
+  "s": "ud03/ud03-teoria#8"
+ },
+ "hardening": {
+  "t": "Hardening (fortificación)",
+  "d": "Reducir la superficie de ataque de un sistema: quitar lo que sobra, cerrar puertos, aplicar parches y configurar con el mínimo privilegio.",
+  "s": "ud04/ud04-teoria#1"
+ },
+ "sudo": {
+  "t": "sudo y mínimo privilegio",
+  "d": "sudo permite ejecutar una orden como administrador solo cuando hace falta. El mínimo privilegio da a cada usuario solo los permisos que necesita.",
+  "s": "ud04/ud04-teoria#4"
+ },
+ "fail2ban": {
+  "t": "Fail2ban",
+  "d": "Herramienta que vigila los registros y bloquea durante un tiempo las IP que fallan muchas veces al iniciar sesión.",
+  "s": "ud04/ud04-teoria#7"
+ },
+ "selinux": {
+  "t": "SELinux y AppArmor",
+  "d": "Sistemas de control de acceso obligatorio: aunque el usuario sea el dueño, el sistema solo deja a cada programa hacer lo que su política permite.",
+  "s": "ud04/ud04-teoria#8"
+ },
+ "log": {
+  "t": "Registro (log)",
+  "d": "Fichero donde un sistema anota lo que ocurre: inicios de sesión, errores, accesos. Es la base de la auditoría.",
+  "s": "ud04/ud04-teoria#10"
+ },
+ "lynis": {
+  "t": "Lynis",
+  "d": "Herramienta que audita la seguridad de un sistema Linux y propone mejoras con una puntuación.",
+  "s": "ud04/ud04-teoria#5"
+ },
+ "wazuh": {
+  "t": "Wazuh",
+  "d": "Plataforma de código abierto que recoge los registros de muchos equipos, detecta incidentes y los muestra en un panel.",
+  "s": "ud04/ud04-teoria#10"
+ },
+ "arp": {
+  "t": "ARP spoofing",
+  "d": "Ataque en la red local que hace creer a los equipos que la MAC del atacante es la del router, para interceptar su tráfico.",
+  "s": "ud05/ud05-teoria#3"
+ },
+ "vlan": {
+  "t": "VLAN",
+  "d": "Red local virtual: separa en el mismo conmutador grupos de equipos como si estuvieran en redes distintas.",
+  "s": "ud05/ud05-teoria#4"
+ },
+ "wpa": {
+  "t": "WPA2 y WPA3",
+  "d": "Protocolos de seguridad del Wi-Fi que cifran el tráfico; WPA3 es el más reciente y resiste mejor los ataques de diccionario.",
+  "s": "ud05/ud05-teoria#5"
+ },
+ "ids": {
+  "t": "IDS e IPS",
+  "d": "Un IDS detecta tráfico sospechoso y avisa; un IPS, además, lo bloquea. Suricata y Snort son ejemplos.",
+  "s": "ud05/ud05-teoria#7"
+ },
+ "wireshark": {
+  "t": "Wireshark y tcpdump",
+  "d": "Programas que capturan y muestran el tráfico de la red paquete a paquete: tcpdump por terminal y Wireshark con interfaz gráfica.",
+  "s": "ud05/ud05-teoria#8"
+ },
+ "dmz": {
+  "t": "DMZ",
+  "d": "Zona de red intermedia, entre Internet y la red interna, donde se colocan los servidores que deben ser accesibles desde fuera.",
+  "s": "ud06/ud06-teoria#2"
+ },
+ "firewall": {
+  "t": "Cortafuegos",
+  "d": "Dispositivo o programa que filtra el tráfico de red según reglas: qué entra, qué sale y qué se descarta.",
+  "s": "ud06/ud06-teoria#3"
+ },
+ "nftables": {
+  "t": "nftables",
+  "d": "Sistema de filtrado de paquetes de Linux que sustituye a iptables; las reglas se agrupan en tablas y cadenas.",
+  "s": "ud06/ud06-teoria#4"
+ },
+ "nat": {
+  "t": "NAT",
+  "d": "Traducción de direcciones: el router cambia la IP privada de los equipos por su IP pública al salir a Internet, o publica un servidor interno.",
+  "s": "ud06/ud06-teoria#4"
+ },
+ "proxy": {
+  "t": "Servidor proxy",
+  "d": "Intermediario entre los clientes y los servidores. Directo (forward) filtra la navegación; inverso (reverse) protege y reparte las peticiones a los servidores.",
+  "s": "ud06/ud06-teoria#7"
+ },
+ "waf": {
+  "t": "WAF",
+  "d": "Cortafuegos de aplicaciones web: inspecciona las peticiones HTTP y bloquea las que parecen ataques (inyección SQL, XSS).",
+  "s": "ud06/ud06-teoria#7"
+ },
+ "vpn": {
+  "t": "VPN",
+  "d": "Red privada virtual: un túnel cifrado a través de Internet que permite conectarse a una red remota como si se estuviera en ella.",
+  "s": "ud06/ud06-teoria#8"
+ },
+ "wireguard": {
+  "t": "WireGuard",
+  "d": "VPN moderna, sencilla y rápida, basada en pares de claves públicas.",
+  "s": "ud06/ud06-teoria#8"
+ },
+ "aaa": {
+  "t": "AAA y RADIUS",
+  "d": "AAA es Autenticación, Autorización y registro (Accounting). RADIUS es el protocolo para centralizar esas tres cosas.",
+  "s": "ud06/ud06-teoria#9"
+ },
+ "alta": {
+  "t": "Alta disponibilidad",
+  "d": "Diseñar un servicio para que siga funcionando aunque falle un componente, usando redundancia y conmutación automática.",
+  "s": "ud07/ud07-teoria#2"
+ },
+ "disponibilidad": {
+  "t": "Disponibilidad y «nueves»",
+  "d": "Porcentaje de tiempo que un servicio funciona. 99,9 % («tres nueves») permite unas 8,7 horas de caída al año.",
+  "s": "ud07/ud07-teoria#2"
+ },
+ "spof": {
+  "t": "Punto único de fallo (SPOF)",
+  "d": "Componente cuyo fallo detiene todo el servicio porque no tiene respaldo.",
+  "s": "ud07/ud07-teoria#2"
+ },
+ "balanceo": {
+  "t": "Balanceo de carga",
+  "d": "Repartir las peticiones entre varios servidores para aguantar más usuarios y evitar que uno solo se sature. HAProxy es un ejemplo.",
+  "s": "ud07/ud07-teoria#3"
+ },
+ "keepalived": {
+  "t": "IP virtual y Keepalived",
+  "d": "Una IP virtual es una dirección compartida por varios servidores que pasa de uno a otro si falla el activo; Keepalived la gestiona con el protocolo VRRP.",
+  "s": "ud07/ud07-teoria#3"
+ },
+ "cluster": {
+  "t": "Clúster",
+  "d": "Grupo de servidores que trabajan juntos como si fueran uno solo para dar más capacidad o más disponibilidad (por ejemplo, Pacemaker y Corosync).",
+  "s": "ud07/ud07-teoria#5"
+ }
+}

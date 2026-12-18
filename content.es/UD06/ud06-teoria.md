@@ -10,10 +10,10 @@ bookToc: true
 
 Una red conectada a Internet necesita **fronteras**: puntos donde se decide qué tráfico entra, qué tráfico sale y quién puede acceder desde fuera. En esta unidad recorremos esas fronteras de fuera hacia dentro:
 
-1. **El perímetro**: qué zonas existen, qué es una DMZ y cómo se organizan los cortafuegos que las separan.
+1. **El perímetro**: qué zonas existen, qué es una {{< g "dmz" "DMZ" >}} y cómo se organizan los {{< g "firewall" "cortafuegos" >}} que las separan.
 2. **El cortafuegos**: qué filtra, a qué nivel y con qué herramientas (`nftables` en Linux, OPNsense, el cortafuegos de Windows).
-3. **Los *proxy***: intermediarios que controlan la navegación de los usuarios (*proxy* directo) o protegen los servidores publicados (*proxy* inverso).
-4. **El acceso remoto**: VPN, servidores de salto y autenticación centralizada (RADIUS) para que el personal que teletrabaja entre **solo** a lo que necesita.
+3. **Los *{{< g "proxy" "proxy" >}}***: intermediarios que controlan la navegación de los usuarios (*proxy* directo) o protegen los servidores publicados (*proxy* inverso).
+4. **El acceso remoto**: {{< g "vpn" "VPN" >}}, servidores de salto y autenticación centralizada ({{< g "aaa" "RADIUS" >}}) para que el personal que teletrabaja entre **solo** a lo que necesita.
 
 El hilo conductor es el proyecto transversal [Mediterránea Dental](/guia/proyecto-clinica/): una clínica con una sede, una delegación pequeña y dos personas en teletrabajo, que tiene que publicar su web de citas sin poner en peligro los historiales clínicos (datos de salud, categoría especial del RGPD).
 
@@ -49,11 +49,11 @@ Al terminar esta unidad serás capaz de:
 - Describir escenarios con conexión a redes públicas que exigen fortificar la red interna y justificar un plan integral de protección perimetral.
 - Clasificar las zonas de riesgo y elegir una arquitectura perimetral (subred protegida débil o fuerte), explicando su relación con el modelo de confianza cero.
 - Explicar las características, los tipos y los niveles de filtrado de un cortafuegos, y planificar su ubicación con una **matriz de flujos**.
-- Configurar un cortafuegos con `nftables` (política por defecto, estado de las conexiones, NAT, registro) aplicando los cambios con copia previa, comprobación de sintaxis y reversión automática.
+- Configurar un cortafuegos con `nftables` (política por defecto, estado de las conexiones, {{< g "nat" "NAT" >}}, registro) aplicando los cambios con copia previa, comprobación de sintaxis y reversión automática.
 - Comparar implementaciones software y hardware (`firewalld`, UFW, OPNsense, pfSense, Windows) y valorar un NGFW.
 - Revisar los registros del cortafuegos y diagnosticar problemas de conectividad con un método ordenado.
-- Instalar y configurar un *proxy*-caché (Squid) con ACL, autenticación, configuración de clientes (manual, PAC, WPAD) y modo transparente, y un *proxy* inverso (Nginx) con TLS.
-- Implantar una VPN de acceso remoto (WireGuard) y comprender la sitio a sitio (IPsec/IKEv2) y la VPN sobre TLS (OpenVPN).
+- Instalar y configurar un *proxy*-caché (Squid) con ACL, autenticación, configuración de clientes (manual, PAC, WPAD) y modo transparente, y un *proxy* inverso (Nginx) con {{< g "tls" "TLS" >}}.
+- Implantar una VPN de acceso remoto ({{< g "wireguard" "WireGuard" >}}) y comprender la sitio a sitio (IPsec/IKEv2) y la VPN sobre TLS (OpenVPN).
 - Usar SSH como pasarela y servidor de salto, con túneles y certificados.
 - Instalar un servidor RADIUS (FreeRADIUS) e integrarlo en la pasarela de acceso.
 - Verificar desde el exterior que solo se exponen los servicios previstos y documentar la instalación.
@@ -80,7 +80,7 @@ Proteger el perímetro no es instalar «un cortafuegos». Un **plan integral** r
 
 1. **Qué hay que proteger** y qué zonas existen (inventario y análisis de riesgos de la [UD01](/ud01/ud01-teoria/)).
 2. **Qué tráfico debe poder cruzar cada frontera** (matriz de flujos).
-3. **Con qué elementos** se controla: cortafuegos, *proxy*, VPN, IDS/IPS, registros.
+3. **Con qué elementos** se controla: cortafuegos, *proxy*, VPN, {{< g "ids" "IDS" >}}/IPS, registros.
 4. **Cómo se detecta** un fallo o un ataque (registros, alertas, [UD05](/ud05/ud05-teoria/)).
 5. **Cómo se cambia y se recupera** (gestión de cambios, copias, redundancia, [UD07](/ud07/ud07-teoria/)).
 6. **Quién es responsable** y cómo se documenta.
@@ -168,7 +168,7 @@ flowchart LR
 
 El modelo clásico se resume en «dentro de la red, confianza; fuera, desconfianza». Falla cuando:
 
-- el atacante **ya está dentro** (un portátil infectado, un correo de *phishing*);
+- el atacante **ya está dentro** (un portátil infectado, un correo de *{{< g "phishing" "phishing" >}}*);
 - el personal trabaja **fuera** de la sede y los datos están en la nube;
 - las aplicaciones se publican en Internet y no hay un «dentro» claro.
 
@@ -197,7 +197,7 @@ Un **cortafuegos** (*firewall*) es un sistema, software o hardware, que **contro
 - **Delimitar zonas**: es el punto donde se aplican las reglas entre WAN, LAN y DMZ.
 - **Actuar de pasarela** de VPN, de *proxy* o de IDS/IPS, según el producto.
 
-Un cortafuegos **no** protege frente a lo que no ve: tráfico cifrado que atraviesa un puerto permitido (por ejemplo, HTTPS con *malware*), ataques desde dentro o equipos infectados que llegan por un medio extraíble.
+Un cortafuegos **no** protege frente a lo que no ve: tráfico cifrado que atraviesa un puerto permitido (por ejemplo, HTTPS con *{{< g "malware" "malware" >}}*), ataques desde dentro o equipos infectados que llegan por un medio extraíble.
 
 ### 3.2 Niveles de filtrado del tráfico (RA4.b)
 
@@ -247,6 +247,8 @@ Un cortafuegos se **ubica** en cada frontera entre zonas de distinta confianza. 
 
 > [!TIP]
 > Cada fila de la matriz se traduce en **una regla** y en **dos pruebas** (una positiva que debe funcionar y una negativa que debe fallar). La matriz es además la documentación del cortafuegos (RA4.h) y la base de las pruebas de aceptación.
+
+{{< practicas "ud06/ud06-teoria#3" >}}
 
 ---
 
@@ -604,13 +606,15 @@ El tamaño de la tabla de conexiones (`net.netfilter.nf_conntrack_max`) solo exi
 
 **Direcciones imposibles (*bogons*) desde Internet.** En una WAN real, nada que llegue de Internet puede tener como origen una IP privada (RFC 1918), de *loopback* o de enlace local: se descarta con `iifname $WAN ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8, 169.254.0.0/16 } drop`. **En nuestro entorno de prácticas la WAN usa 10.0.2.0/24 (privada), por eso esa regla no se aplica.**
 
+{{< practicas "ud06/ud06-teoria#4" >}}
+
 ---
 
 ## 5. Otras plataformas de cortafuegos
 
 ### 5.1 `firewalld` y UFW: interfaces de gestión sobre el filtrado del núcleo
 
-`nftables` es el **motor**; `firewalld` y UFW son **interfaces** que escriben las reglas por ti con un lenguaje más sencillo. No son cortafuegos distintos, son otra forma de configurar el mismo filtrado.
+`nftables` es el **motor**; `firewalld` y UFW son **interfaces** que escriben las reglas por ti con un lenguaje más sencillo. No son {{< g "firewall" "cortafuegos" >}} distintos, son otra forma de configurar el mismo filtrado.
 
 **`firewalld`** (AlmaLinux, Fedora, RHEL) trabaja con **zonas** (`external`, `internal`, `dmz`, `public`...) y **servicios**. Cada interfaz pertenece a una zona; la zona `external` activa *masquerade* por defecto. Usa `nftables` por debajo.
 
@@ -637,11 +641,11 @@ sudo ufw status verbose
 ```
 
 > [!WARNING]
-> `ufw enable` activa el cortafuegos **inmediatamente**. Si administras por SSH, permite antes el puerto 22. Para que UFW reenvíe paquetes hay que activar `net/ipv4/ip_forward=1` en `/etc/ufw/sysctl.conf`, y el NAT se añade editando `/etc/ufw/before.rules`: en un cortafuegos perimetral resulta más claro `nftables`.
+> `ufw enable` activa el cortafuegos **inmediatamente**. Si administras por SSH, permite antes el puerto 22. Para que UFW reenvíe paquetes hay que activar `net/ipv4/ip_forward=1` en `/etc/ufw/sysctl.conf`, y el {{< g "nat" "NAT" >}} se añade editando `/etc/ufw/before.rules`: en un cortafuegos perimetral resulta más claro `nftables`.
 
 ### 5.2 Cortafuegos perimetral dedicado: OPNsense y pfSense CE
 
-**OPNsense** y **pfSense CE** son distribuciones de cortafuegos y *router* basadas en **FreeBSD**, con **interfaz web** y funciones integradas: filtrado con estado (**`pf`**), NAT, VPN (WireGuard, IPsec, OpenVPN), IDS/IPS (Suricata), *proxy* (Squid), DNS, DHCP, alta disponibilidad (**CARP + pfsync**), informes y registros.
+**OPNsense** y **pfSense CE** son distribuciones de cortafuegos y *router* basadas en **FreeBSD**, con **interfaz web** y funciones integradas: filtrado con estado (**`pf`**), NAT, {{< g "vpn" "VPN" >}} ({{< g "wireguard" "WireGuard" >}}, IPsec, OpenVPN), {{< g "ids" "IDS" >}}/IPS (Suricata), *{{< g "proxy" "proxy" >}}* (Squid), DNS, DHCP, {{< g "alta" "alta disponibilidad" >}} (**CARP + pfsync**), informes y registros.
 
 | | OPNsense | pfSense CE |
 |---|---|---|
@@ -656,7 +660,7 @@ Principios de las reglas en `pf` (distintos de `nftables`):
 
 - Las reglas se aplican en la **interfaz de entrada** del tráfico (no hay cadenas `input`/`forward` separadas).
 - El **orden** importa: en las reglas de interfaz se evalúa de arriba abajo y gana la **primera** coincidencia.
-- En una interfaz nueva (la DMZ) **todo está denegado** por defecto. En la WAN se bloquea la entrada; en la LAN, el asistente crea una regla que permite todo: **sustitúyela** por una política de mínimo privilegio.
+- En una interfaz nueva (la {{< g "dmz" "DMZ" >}}) **todo está denegado** por defecto. En la WAN se bloquea la entrada; en la LAN, el asistente crea una regla que permite todo: **sustitúyela** por una política de {{< g "sudo" "mínimo privilegio" >}}.
 - Se activa el **registro** en las reglas de bloqueo importantes.
 
 | Tarea | Ruta del menú (OPNsense) |
@@ -716,6 +720,8 @@ netsh advfirewall import "C:\copias\firewall.wfw"
 | Gestión | Ficheros y línea de órdenes | Interfaz web | Consola del fabricante | `wf.msc`, GPO, PowerShell |
 | Funciones extra | Las que instales | VPN, IDS, *proxy*, HA | Todo integrado, identificación de aplicaciones | Solo filtrado del equipo |
 | Mejor para | Automatizar y aprender | Pymes con perímetro dedicado | Grandes redes con soporte 24x7 | Proteger cada equipo Windows |
+
+{{< practicas "ud06/ud06-teoria#5" >}}
 
 ---
 
@@ -818,6 +824,8 @@ PORT    STATE SERVICE
 > [!WARNING]
 > Sondea **solo** equipos propios del entorno de prácticas. Escanear redes ajenas sin autorización puede constituir delito (Código Penal, arts. 197 bis y siguientes). Un sondeo contra la propia infraestructura, con permiso por escrito, es una **verificación** profesional; en el entorno de prácticas, tú das el permiso.
 
+{{< practicas "ud06/ud06-teoria#6" >}}
+
 ---
 
 ## 7. Servidores *proxy*
@@ -837,7 +845,7 @@ Un ***proxy*** es un **intermediario**: recibe las peticiones de un cliente y la
 
 {{< figura src="ud06/proxy-directo-inverso.svg" alt="Comparativa entre proxy directo y proxy inverso" caption="Figura 6.2. El proxy directo controla a los clientes que salen; el proxy inverso protege a los servidores que se publican." >}}
 
-**Funciones:** control de acceso, filtrado por dominio u horario, autenticación y trazabilidad (quién visitó qué), caché, antimalware (con ICAP), ocultación de la red interna, balanceo y terminación TLS (inverso).
+**Funciones:** control de acceso, filtrado por dominio u horario, autenticación y trazabilidad (quién visitó qué), caché, antimalware (con ICAP), ocultación de la red interna, {{< g "balanceo" "balanceo" >}} y terminación {{< g "tls" "TLS" >}} (inverso).
 
 > [!WARNING]
 > Un *proxy* ve la navegación de los usuarios: hay implicaciones de **privacidad** (RGPD, LOPDGDD, derechos de los trabajadores). Debe estar **informado** en la política de uso aceptable, registrar solo lo necesario y proteger los registros. La **inspección de HTTPS** (descifrar y volver a cifrar) exige una CA propia instalada en los clientes, justificación legal y proporcionalidad; sin ella, el *proxy* solo ve el nombre del servidor (método `CONNECT`), no el contenido.
@@ -1070,7 +1078,7 @@ Un **proxy inverso** se sitúa **delante de los servidores web**: los clientes d
 - **Terminación TLS**: gestiona los certificados ([UD03](/ud03/ud03-teoria/)) en un solo sitio; los *backends* pueden hablar HTTP interno.
 - **Publicación de varias aplicaciones** bajo un mismo dominio y puerto (por ruta o por nombre).
 - **Balanceo** entre servidores y comprobaciones de salud ([UD07](/ud07/ud07-teoria/)).
-- **Protección**: limitación de peticiones, cabeceras de seguridad, filtrado (WAF), ocultación de versiones.
+- **Protección**: limitación de peticiones, cabeceras de seguridad, filtrado ({{< g "waf" "WAF" >}}), ocultación de versiones.
 - **Caché** de contenido estático.
 
 En el entorno de prácticas, el *proxy* inverso es **`web02`** (`172.16.10.12`, actúa de `rp01`) y el servidor real es **`web01`** (`172.16.10.11`). El cortafuegos publica el *proxy*, no el servidor real. En producción, el *proxy* inverso es un equipo propio de la DMZ (o HAProxy en la [UD07](/ud07/ud07-teoria/)).
@@ -1080,7 +1088,7 @@ sudo apt install -y nginx                      # AlmaLinux: sudo dnf install -y 
 nginx -v                                       # Nginx 1.26 en Debian 13
 ```
 
-Certificado de prácticas (en la unidad de proyecto se usa el de la PKI de la [UD03](/ud03/ud03-teoria/)): `openssl req -x509` crea un certificado autofirmado; `-newkey ec -pkeyopt ec_paramgen_curve:prime256v1` genera una clave de curva elíptica P-256; `-nodes` la deja sin contraseña (para que Nginx arranque solo; protégela con permisos `600`); `-addext` añade el nombre alternativo (SAN) que exigen los navegadores.
+Certificado de prácticas (en la unidad de proyecto se usa el de la {{< g "pki" "PKI" >}} de la [UD03](/ud03/ud03-teoria/)): `openssl req -x509` crea un certificado autofirmado; `-newkey ec -pkeyopt ec_paramgen_curve:prime256v1` genera una clave de curva elíptica P-256; `-nodes` la deja sin contraseña (para que Nginx arranque solo; protégela con permisos `600`); `-addext` añade el nombre alternativo ({{< g "nas" "SAN" >}}) que exigen los navegadores.
 
 ```bash
 sudo mkdir -p /etc/ssl/lab && cd /etc/ssl/lab
@@ -1145,7 +1153,7 @@ curl -skI --resolve citas.mediterraneadental.lab:443:127.0.0.1 https://citas.med
 curl -skI --resolve citas.mediterraneadental.lab:443:127.0.0.1 https://citas.mediterraneadental.lab/ | grep -iE 'strict-transport|x-content|x-frame|server'   # cabeceras de seguridad
 ```
 
-**Aislar el *backend*.** Que el *proxy* inverso exista no basta: `web01` debe **aceptar el puerto 80 solo desde `web02`**, de modo que nadie salte el *proxy* y llegue directamente al servidor real. Dentro de la misma red (la DMZ) el cortafuegos perimetral no ve ese tráfico, así que se hace con el filtrado local de `web01` (mismo método `nftables`, tabla propia). En AlmaLinux, si SELinux impide que Nginx se conecte al *backend* (error `502`), se habilita con `sudo setsebool -P httpd_can_network_connect on`.
+**Aislar el *backend*.** Que el *proxy* inverso exista no basta: `web01` debe **aceptar el puerto 80 solo desde `web02`**, de modo que nadie salte el *proxy* y llegue directamente al servidor real. Dentro de la misma red (la DMZ) el cortafuegos perimetral no ve ese tráfico, así que se hace con el filtrado local de `web01` (mismo método `nftables`, tabla propia). En AlmaLinux, si {{< g "selinux" "SELinux" >}} impide que Nginx se conecte al *backend* (error `502`), se habilita con `sudo setsebool -P httpd_can_network_connect on`.
 
 ### 7.8 WAF: cortafuegos de aplicación web
 
@@ -1174,13 +1182,15 @@ curl -sk -o /dev/null -w '%{http_code}\n' "https://localhost/?file=../../etc/pas
 
 En modo detección ambas devuelven `200` y quedan en el registro de auditoría; con `SecRuleEngine On` devolverían `403`. Un WAF **complementa**, no sustituye, al código seguro y a las actualizaciones de la aplicación.
 
+{{< practicas "ud06/ud06-teoria#7" >}}
+
 ---
 
 ## 8. Redes privadas virtuales (VPN)
 
 ### 8.1 Qué es una VPN y para qué sirve
 
-Una **VPN** (*Virtual Private Network*) crea un **túnel cifrado** sobre una red no confiable (Internet) y hace que los equipos parezcan estar en la misma red privada. Aporta **confidencialidad** (nadie lee el tráfico), **integridad** (nadie lo modifica) y **autenticación** (se sabe quién está al otro lado).
+Una **{{< g "vpn" "VPN" >}}** (*Virtual Private Network*) crea un **túnel cifrado** sobre una red no confiable (Internet) y hace que los equipos parezcan estar en la misma red privada. Aporta **{{< g "cia" "confidencialidad" >}}** (nadie lee el tráfico), **integridad** (nadie lo modifica) y **autenticación** (se sabe quién está al otro lado).
 
 **Beneficios frente a una línea dedicada:** coste mucho menor (se aprovecha Internet), despliegue rápido, flexibilidad (cualquier ubicación) y escalabilidad. **Inconvenientes:** depende de la calidad y la disponibilidad de Internet (sin garantías de ancho de banda ni de latencia), añade carga de cifrado, y su seguridad depende de **la configuración y de la gestión de credenciales**: una VPN mal configurada es una puerta abierta.
 
@@ -1213,7 +1223,7 @@ Según el **nivel** al que operan, las VPN se clasifican (RA3.d):
 
 ### 8.3 WireGuard: VPN de acceso remoto paso a paso (RA3.d, RA3.e)
 
-**WireGuard** está integrado en el núcleo de Linux. Cada extremo (*peer*) tiene un **par de claves** (privada y pública) y declara qué direcciones aceptará de los demás (`AllowedIPs`). No hay negociación compleja: es fácil de configurar y de auditar.
+**{{< g "wireguard" "WireGuard" >}}** está integrado en el núcleo de Linux. Cada extremo (*peer*) tiene un **par de claves** (privada y pública) y declara qué direcciones aceptará de los demás (`AllowedIPs`). No hay negociación compleja: es fácil de configurar y de auditar.
 
 {{< figura src="ud06/wireguard-tunel.svg" alt="Esquema de VPN WireGuard de acceso remoto" caption="Figura 6.3. WireGuard enruta por el túnel solo las redes indicadas en AllowedIPs y autentica a los pares con claves públicas." >}}
 
@@ -1261,9 +1271,9 @@ PersistentKeepalive = 25                   # mantiene abierto el NAT del cliente
 ```
 
 > [!IMPORTANT]
-> `AllowedIPs` hace **dos cosas**: **enruta** hacia el túnel el tráfico de esas redes y **filtra** qué direcciones de origen se aceptan de ese par. Con `0.0.0.0/0` todo el tráfico del cliente pasa por la VPN (*full tunnel*, obliga a configurar NAT y DNS en la pasarela); con redes concretas solo ese tráfico va por el túnel (*split tunneling*).
+> `AllowedIPs` hace **dos cosas**: **enruta** hacia el túnel el tráfico de esas redes y **filtra** qué direcciones de origen se aceptan de ese par. Con `0.0.0.0/0` todo el tráfico del cliente pasa por la VPN (*full tunnel*, obliga a configurar {{< g "nat" "NAT" >}} y DNS en la pasarela); con redes concretas solo ese tráfico va por el túnel (*split tunneling*).
 
-**5. El cortafuegos de `fw01`** debe abrir el puerto UDP de WireGuard y permitir por la VPN **solo** lo necesario. **Se añaden a las cadenas existentes de `/etc/nftables.conf`** (no en una tabla aparte: dos cadenas `forward` con política `drop` deben aceptar *ambas* el paquete):
+**5. El {{< g "firewall" "cortafuegos" >}} de `fw01`** debe abrir el puerto UDP de WireGuard y permitir por la VPN **solo** lo necesario. **Se añaden a las cadenas existentes de `/etc/nftables.conf`** (no en una tabla aparte: dos cadenas `forward` con política `drop` deben aceptar *ambas* el paquete):
 
 ```text
 # En la cadena "entrada", antes de las reglas finales de registro:
@@ -1304,7 +1314,7 @@ sudo tcpdump -ni wg0 -c 5 icmp                 # dentro del túnel: el ping se v
 
 **IPsec** es el estándar para unir redes entre fabricantes distintos. Funciona en dos fases: **IKEv2** (RFC 7296) autentica a los extremos y negocia las claves (UDP 500 y 4500) y **ESP** (RFC 4303) cifra el tráfico. Por cada túnel se crea una **SA** (*Security Association*) que indica qué redes protege (*selectores de tráfico*).
 
-Ejemplo con **strongSwan 6.x** y su interfaz moderna `swanctl` (el antiguo `ipsec.conf` está en desuso): unión de la sede (`192.168.10.0/24`, `fw01` en 10.0.2.10) y la delegación (`192.168.20.0/24`, `fw-deleg` en 10.0.2.20). La clave precompartida (PSK) es **solo para prácticas**: en producción se usan **certificados** de la PKI de la [UD03](/ud03/ud03-teoria/).
+Ejemplo con **strongSwan 6.x** y su interfaz moderna `swanctl` (el antiguo `ipsec.conf` está en desuso): unión de la sede (`192.168.10.0/24`, `fw01` en 10.0.2.10) y la delegación (`192.168.20.0/24`, `fw-deleg` en 10.0.2.20). La clave precompartida (PSK) es **solo para prácticas**: en producción se usan **certificados** de la {{< g "pki" "PKI" >}} de la [UD03](/ud03/ud03-teoria/).
 
 ```bash
 sudo apt install -y strongswan-swanctl charon-systemd   # AlmaLinux: sudo dnf install -y strongswan (EPEL)
@@ -1353,7 +1363,7 @@ Notas de cortafuegos: hay que permitir en `entrada` el **UDP 500 y 4500** y el p
 
 ### 8.5 VPN sobre TLS: OpenVPN
 
-**OpenVPN** utiliza TLS ([UD03](/ud03/ud03-teoria/)) para autenticar con **certificados**, se ejecuta en espacio de usuario y atraviesa casi cualquier cortafuegos (UDP o TCP/443). Requiere una **PKI** (por ejemplo, con `easy-rsa`) y un servidor con su fichero de configuración. Su ventaja es la flexibilidad (usuario, contraseña y certificado a la vez; integración con RADIUS y LDAP); su inconveniente, más complejidad y menor rendimiento que WireGuard. Para instalarlo, consulta la documentación oficial de OpenVPN y usa siempre `tls-crypt` y cifrados AEAD.
+**OpenVPN** utiliza {{< g "tls" "TLS" >}} ([UD03](/ud03/ud03-teoria/)) para autenticar con **certificados**, se ejecuta en espacio de usuario y atraviesa casi cualquier cortafuegos (UDP o TCP/443). Requiere una **PKI** (por ejemplo, con `easy-rsa`) y un servidor con su fichero de configuración. Su ventaja es la flexibilidad (usuario, contraseña y certificado a la vez; integración con {{< g "aaa" "RADIUS" >}} y LDAP); su inconveniente, más complejidad y menor rendimiento que WireGuard. Para instalarlo, consulta la documentación oficial de OpenVPN y usa siempre `tls-crypt` y cifrados AEAD.
 
 ### 8.6 VPN a nivel de aplicación: túneles SSH
 
@@ -1387,6 +1397,8 @@ kill %1                                             # cierra el túnel
 
 > [!WARNING]
 > Los túneles **pueden saltarse el cortafuegos**: un empleado podría exponer un servicio interno a Internet con `-R`. Por eso en los servidores se deja `AllowTcpForwarding no` ([UD04](/ud04/ud04-teoria/)) y se habilita solo para quien lo necesita (apartado 9.2).
+
+{{< practicas "ud06/ud06-teoria#8" >}}
 
 ---
 
@@ -1491,7 +1503,7 @@ Para el **acceso remoto** de personas se combinan métodos:
 
 ### 9.4 AAA y RADIUS: servidores de autenticación remota (RA3.g)
 
-**RADIUS** (*Remote Authentication Dial-In User Service*, RFC 2865) es el protocolo estándar para centralizar AAA: la pasarela VPN, el punto de acceso Wi-Fi o el *switch* (**NAS**, *Network Access Server*) preguntan al servidor RADIUS si la persona puede entrar. Usa **UDP 1812** (autenticación) y **1813** (*accounting*) y protege con un **secreto compartido** entre el NAS y el servidor.
+**RADIUS** (*Remote Authentication Dial-In User Service*, RFC 2865) es el protocolo estándar para centralizar AAA: la pasarela VPN, el punto de acceso Wi-Fi o el *switch* (**{{< g "nas" "NAS" >}}**, *Network Access Server*) preguntan al servidor RADIUS si la persona puede entrar. Usa **UDP 1812** (autenticación) y **1813** (*accounting*) y protege con un **secreto compartido** entre el NAS y el servidor.
 
 ```mermaid
 sequenceDiagram
@@ -1603,6 +1615,8 @@ La persona debe tener además una **cuenta local** (`ana`): PAM autentica, pero 
 | Caducidad de certificados (`-V`) | CA SSH y PKI | Vigencia limitada de los accesos |
 | Revocación | Eliminar el `[Peer]`, `RevokedKeys`, CRL | Retirada inmediata de un acceso |
 | Registros y *accounting* | `journald`, RADIUS 1813 | Trazabilidad de quién entró y cuándo |
+
+{{< practicas "ud06/ud06-teoria#9" >}}
 
 ---
 

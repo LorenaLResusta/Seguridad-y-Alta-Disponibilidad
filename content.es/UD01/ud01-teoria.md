@@ -6,7 +6,7 @@ bookToc: true
 
 # UD01 · Introducción a la seguridad informática, gestión de riesgos y marco legal
 
-Conceptos fundamentales para comprender, analizar y gestionar la seguridad de los sistemas de información: principios, activos, amenazas, vulnerabilidades, riesgos, autenticación, incidentes, análisis forense y marco legal.
+Conceptos fundamentales para comprender, analizar y gestionar la seguridad de los sistemas de información: principios, {{< g "activo" "activos" >}}, {{< g "amenaza" "amenazas" >}}, vulnerabilidades, {{< g "riesgo" "riesgos" >}}, autenticación, incidentes, {{< g "forense" "análisis forense" >}} y marco legal.
 
 {{< ra "RA1:a,b,c,d,e,f,h,i" "RA7" >}}
 
@@ -35,7 +35,7 @@ La **seguridad informática** es el conjunto de técnicas, procedimientos, herra
 Hay dos ideas que acompañarán todo el módulo:
 
 1. **La seguridad absoluta no existe.** Todo sistema tiene software con errores, personas que se equivocan y proveedores que fallan. El objetivo es reducir el riesgo hasta un nivel **aceptable** y con un coste **proporcionado**.
-2. **La seguridad es un proceso, no un producto.** Instalar un antivirus o un cortafuegos no hace segura una organización. Se necesita un ciclo continuo de *evaluar → proteger → comprobar → mejorar*.
+2. **La seguridad es un proceso, no un producto.** Instalar un antivirus o un {{< g "firewall" "cortafuegos" >}} no hace segura una organización. Se necesita un ciclo continuo de *evaluar → proteger → comprobar → mejorar*.
 
 ```mermaid
 flowchart LR
@@ -57,8 +57,8 @@ Al finalizar esta unidad serás capaz de:
 - Diferenciar **activo**, **amenaza**, **vulnerabilidad**, **riesgo**, **impacto** y **salvaguarda**.
 - Distinguir la seguridad **física** de la **lógica**, y la **activa** de la **pasiva**.
 - Clasificar vulnerabilidades por su tipología y su origen, e interpretar identificadores **CVE** y puntuaciones **CVSS**.
-- Reconocer los ataques más habituales: *malware*, ingeniería social, *phishing*, fuerza bruta y denegación de servicio.
-- Diseñar una **política de contraseñas** actual y valorar los sistemas **biométricos** y la **autenticación multifactor**.
+- Reconocer los ataques más habituales: *{{< g "malware" "malware" >}}*, ingeniería social, *{{< g "phishing" "phishing" >}}*, fuerza bruta y denegación de servicio.
+- Diseñar una **política de contraseñas** actual y valorar los sistemas **biométricos** y la **autenticación {{< g "mfa" "multifactor" >}}**.
 - Realizar un **análisis de riesgos** básico.
 - Identificar las **fases de gestión de un incidente** y del **análisis forense**.
 - Conocer la **legislación** y las **normas** sobre seguridad y protección de datos aplicables en España.
@@ -90,6 +90,8 @@ La información puede estar en muchos estados y en todos ellos debe protegerse:
 | **En tránsito** (*in transit*) | Formulario web enviado al servidor | TLS/HTTPS, VPN |
 | **En uso** (*in use*) | Datos cargados en la memoria RAM mientras se procesan | Control de procesos, aislamiento, mínimo privilegio |
 
+{{< practicas "ud01/ud01-teoria#3" >}}
+
 ---
 
 ## 4. Principios de la seguridad
@@ -110,7 +112,7 @@ flowchart TB
 
 ### 4.1. Confidencialidad
 
-La **confidencialidad** garantiza que la información solo pueda ser consultada por las personas, procesos o sistemas **autorizados**.
+La **{{< g "cia" "confidencialidad" >}}** garantiza que la información solo pueda ser consultada por las personas, procesos o sistemas **autorizados**.
 
 **Ejemplo.** Las nóminas deben poder verlas el personal de Recursos Humanos, pero no el de mantenimiento.
 
@@ -148,7 +150,7 @@ La **integridad** garantiza que la información no ha sido **modificada** de for
 
 **Ejemplo.** En una base de datos aparece `Saldo = 1.500 €`. Un atacante no debe poder cambiarlo a `Saldo = 15.000 €` sin que el sistema lo detecte.
 
-La herramienta básica para comprobar la integridad es una **función hash**, que se estudia en profundidad en la UD03. Un hash es una «huella digital» del fichero: si cambia un solo bit del contenido, la huella cambia completamente.
+La herramienta básica para comprobar la integridad es una **función {{< g "hash" "hash" >}}**, que se estudia en profundidad en la UD03. Un hash es una «huella digital» del fichero: si cambia un solo bit del contenido, la huella cambia completamente.
 
 ```bash
 # Creamos el fichero original y calculamos su huella SHA-256
@@ -174,15 +176,15 @@ sha256sum -c cuenta.sha256
 - La opción `-c` (*check*) lee un fichero de huellas y comprueba si coinciden con el contenido actual.
 
 > [!NOTE]
-> El hash **detecta** la modificación, pero no la **impide**. Para impedirla se combinan permisos, control de acceso y registros de auditoría. Para saber además **quién** generó la huella se usa la firma digital (UD03).
+> El hash **detecta** la modificación, pero no la **impide**. Para impedirla se combinan permisos, control de acceso y registros de auditoría. Para saber además **quién** generó la huella se usa la {{< g "firma" "firma digital" >}} (UD03).
 
-Otras medidas de integridad: firmas digitales, control de versiones (Git), sistemas de detección de cambios en ficheros (AIDE, Wazuh), transacciones en bases de datos, RAID con comprobación de paridad.
+Otras medidas de integridad: firmas digitales, control de versiones (Git), sistemas de detección de cambios en ficheros (AIDE, {{< g "wazuh" "Wazuh" >}}), transacciones en bases de datos, {{< g "raid" "RAID" >}} con comprobación de paridad.
 
 ### 4.3. Disponibilidad
 
 La **disponibilidad** garantiza que los usuarios autorizados pueden acceder a la información y a los servicios **cuando los necesitan**.
 
-Un servidor apagado es muy confidencial (nadie puede leer sus datos)… pero completamente inútil. La disponibilidad es el principio que se trabaja en la UD02 (seguridad pasiva) y en la UD05 (alta disponibilidad).
+Un servidor apagado es muy confidencial (nadie puede leer sus datos)… pero completamente inútil. La disponibilidad es el principio que se trabaja en la UD02 (seguridad pasiva) y en la UD05 ({{< g "alta" "alta disponibilidad" >}}).
 
 Un administrador comprueba la disponibilidad de un servicio con órdenes como estas:
 
@@ -205,7 +207,7 @@ curl -I http://localhost
 - `systemctl status` consulta el estado de un servicio gestionado por **systemd**, el gestor de servicios de la mayoría de distribuciones Linux actuales.
 - `curl -I` hace una petición HTTP y muestra solo las cabeceras de la respuesta; `200 OK` indica que el servicio responde.
 
-Medidas de disponibilidad: copias de seguridad, RAID, SAI, redundancia de servidores y enlaces, balanceadores de carga, monitorización y planes de recuperación.
+Medidas de disponibilidad: copias de seguridad, RAID, {{< g "sai" "SAI" >}}, redundancia de servidores y enlaces, balanceadores de carga, monitorización y planes de recuperación.
 
 ### 4.4. Autenticidad
 
@@ -250,7 +252,7 @@ El **no repudio** impide que alguien pueda **negar** haber realizado una acción
 - **No repudio en origen**: el emisor no puede negar haber enviado un mensaje (por ejemplo, una factura electrónica firmada).
 - **No repudio en destino**: el receptor no puede negar haberlo recibido (por ejemplo, un acuse de recibo firmado, como en las notificaciones electrónicas de la Administración).
 
-La tecnología que lo hace posible es la **firma digital** basada en criptografía asimétrica (UD03).
+La tecnología que lo hace posible es la **firma digital** basada en {{< g "asimetrica" "criptografía asimétrica" >}} (UD03).
 
 <!-- enr:u1b -->
 > [!WARNING]
@@ -258,7 +260,7 @@ La tecnología que lo hace posible es la **firma digital** basada en criptograf�
 
 {{% details title="🧠 Comprueba lo que has aprendido: los principios" open=false %}}
 **1.** Un empleado envía por error una nómina a otra persona. ¿Qué principio se ha violado?
-**2.** Un ransomware cifra el servidor de ficheros y nadie puede trabajar. ¿Y ahora?
+**2.** Un {{< g "ransomware" "ransomware" >}} cifra el servidor de ficheros y nadie puede trabajar. ¿Y ahora?
 **3.** Un atacante cambia el IBAN de una factura en la base de datos. ¿Y aquí?
 
 **Respuestas:** 1 → confidencialidad. 2 → disponibilidad (y también integridad, porque los ficheros han sido alterados). 3 → integridad.
@@ -289,6 +291,8 @@ Indica qué principio se ve comprometido en cada caso.
 Lee cada incidente, marca la propiedad (o propiedades) afectadas y comprueba la explicación. Te ayuda a distinguir confidencialidad, integridad y disponibilidad antes de analizar riesgos.
 
 {{< explora "cid" >}}
+
+{{< practicas "ud01/ud01-teoria#4" >}}
 
 ## 5. Activos, amenazas, vulnerabilidades y riesgos
 
@@ -579,8 +583,10 @@ Identifica: activo, amenaza, vulnerabilidad(es), posible incidente, impacto y do
 - **Vulnerabilidades**: RDP expuesto a Internet; contraseña débil y predecible; cuenta con nombre conocido (`Administrador`).
 - **Incidente**: acceso por RDP con la contraseña adivinada y cifrado de los datos.
 - **Impacto**: pérdida de disponibilidad de las notas, posible filtración (confidencialidad), sanción RGPD, daño reputacional.
-- **Salvaguardas**: cerrar RDP a Internet y acceder por VPN con MFA; contraseña robusta y renombrar/deshabilitar la cuenta por defecto; copias de seguridad desconectadas (regla 3-2-1-1-0).
+- **Salvaguardas**: cerrar RDP a Internet y acceder por {{< g "vpn" "VPN" >}} con MFA; contraseña robusta y renombrar/deshabilitar la cuenta por defecto; copias de seguridad desconectadas ({{< g "321" "regla 3-2-1" >}}-1-0).
 {{% /details %}}
+
+{{< practicas "ud01/ud01-teoria#5" >}}
 
 ---
 
@@ -635,11 +641,11 @@ Ninguna medida es perfecta. La **defensa en profundidad** consiste en superponer
 *Figura 1.2. Defensa en profundidad: el atacante debe superar varias capas, y cada capa detecta o frena lo que la anterior no ha parado.*
 
 > [!IMPORTANT]
-> Ninguna medida es infalible. Por eso la seguridad se diseña **por capas**: si falla el cortafuegos, el antimalware del host y los permisos de ficheros siguen protegiendo el dato.
+> Ninguna medida es infalible. Por eso la seguridad se diseña **por capas**: si falla el {{< g "firewall" "cortafuegos" >}}, el antimalware del host y los permisos de ficheros siguen protegiendo el dato.
 
 ### 6.5. Ejercicio: clasifica las medidas
 
-Clasifica cada medida como **física o lógica** y como **activa o pasiva**: RAID 1, cortafuegos, SAI, antivirus, copia de seguridad, lector de tarjetas en la puerta del CPD, IDS, cifrado de disco, extintor de gas, actualización del sistema operativo.
+Clasifica cada medida como **física o lógica** y como **activa o pasiva**: {{< g "raid" "RAID" >}} 1, cortafuegos, {{< g "sai" "SAI" >}}, antivirus, copia de seguridad, lector de tarjetas en la puerta del CPD, {{< g "ids" "IDS" >}}, cifrado de disco, extintor de gas, actualización del sistema operativo.
 
 {{% details "Solución" %}}
 | Medida | Física / lógica | Activa / pasiva |
@@ -664,7 +670,7 @@ Algunas medidas admiten matices (por ejemplo, el RAID se considera seguridad fí
 
 ![Representación visual de un candado digital para proteger una red](/images/ud01/network-protection.jpg)
 
-*Figura 4. La protección frente a amenazas combina controles técnicos, actualización y vigilancia.*
+*Figura 4. La protección frente a {{< g "amenaza" "amenazas" >}} combina controles técnicos, actualización y vigilancia.*
 
 ### 7.1. Anatomía de un ataque
 
@@ -732,7 +738,7 @@ sudo find /usr/bin /usr/sbin -mtime -2 -type f
 - `ss -tupn` muestra sockets TCP (`t`) y UDP (`u`), el proceso asociado (`p`) y direcciones numéricas (`n`). `ss` es la herramienta actual; sustituye a `netstat`, que está obsoleta.
 - `find -mtime -2` busca ficheros modificados hace menos de 2 días.
 
-**Medidas de protección**: actualizaciones, antimalware/EDR, mínimo privilegio, filtrado de correo y web, bloqueo de macros, control de aplicaciones, segmentación de red y copias de seguridad **desconectadas** y verificadas.
+**Medidas de protección**: actualizaciones, antimalware/EDR, {{< g "sudo" "mínimo privilegio" >}}, filtrado de correo y web, bloqueo de macros, control de aplicaciones, segmentación de red y copias de seguridad **desconectadas** y verificadas.
 
 ### 7.4. Ingeniería social
 
@@ -768,7 +774,7 @@ verifique sus datos inmediatamente en el siguiente enlace:
 https://bancosantandr-verify.com/login
 ```
 
-Indicadores de *phishing*:
+Indicadores de *{{< g "phishing" "phishing" >}}*:
 
 1. **Dominio del remitente** que imita al real (`bancosantandr-verify.com`).
 2. **Urgencia** y amenaza («24 horas», «bloqueo»).
@@ -804,7 +810,7 @@ Pulsa sobre las partes del mensaje que te parezcan señales de alarma y comprueb
 {{< explora "phishing" >}}
 
 > [!NOTE]
-> **Comentario.** El *phishing* funciona porque ataca a la persona, no a la máquina: un cortafuegos perfecto no impide que alguien escriba su contraseña en una web falsa. Por eso la defensa combina **formación** (reconocer las señales), **técnica** (filtrado de correo, MFA) y **procedimiento** (canal alternativo para confirmar peticiones urgentes). Si tu MFA es una llave FIDO2, la web falsa ni siquiera puede reutilizar tu factor.
+> **Comentario.** El *phishing* funciona porque ataca a la persona, no a la máquina: un cortafuegos perfecto no impide que alguien escriba su contraseña en una web falsa. Por eso la defensa combina **formación** (reconocer las señales), **técnica** (filtrado de correo, {{< g "mfa" "MFA" >}}) y **procedimiento** (canal alternativo para confirmar peticiones urgentes). Si tu MFA es una llave FIDO2, la web falsa ni siquiera puede reutilizar tu factor.
 
 ### 7.6. Ataques a contraseñas
 
@@ -864,7 +870,7 @@ Un ataque de **denegación de servicio** intenta que un servicio deje de estar d
 | De protocolo | Transporte | Inundación SYN que agota la tabla de conexiones |
 | De aplicación | Aplicación | Miles de peticiones HTTP a una búsqueda costosa |
 
-Contramedidas: limitación de peticiones (*rate limiting*), SYN cookies, servicios de mitigación DDoS del proveedor o de una CDN, redundancia y balanceo (UD05), y un plan de respuesta con contactos del proveedor.
+Contramedidas: limitación de peticiones (*rate limiting*), SYN cookies, servicios de mitigación DDoS del proveedor o de una CDN, redundancia y {{< g "balanceo" "balanceo" >}} (UD05), y un plan de respuesta con contactos del proveedor.
 
 ### 7.8. Otros ataques que estudiaremos
 
@@ -875,6 +881,8 @@ Contramedidas: limitación de peticiones (*rate limiting*), SYN cookies, servici
 | Inyección SQL / XSS | Ataques a aplicaciones web por falta de validación | UD07 (WAF) |
 | Escalada de privilegios | Pasar de usuario normal a administrador | UD04 |
 | Ataques a la cadena de suministro | Comprometer un proveedor o una dependencia | UD04 |
+
+{{< practicas "ud01/ud01-teoria#7" >}}
 
 ---
 
@@ -1021,6 +1029,8 @@ Una **política de seguridad** es un documento aprobado por la dirección que es
 
 Una política de seguridad típica incluye: uso aceptable de los equipos, contraseñas y MFA, control de acceso, copias de seguridad, actualizaciones, teletrabajo y acceso remoto, uso del correo y de Internet, dispositivos móviles y BYOD, clasificación de la información, gestión de incidentes, y protección de datos.
 
+{{< practicas "ud01/ud01-teoria#8" >}}
+
 ---
 
 ## 9. Gestión de incidentes
@@ -1029,7 +1039,7 @@ Una política de seguridad típica incluye: uso aceptable de los equipos, contra
 
 *Figura 6. Las auditorías, la monitorización y la respuesta documentada permiten mejorar la seguridad de forma continua.*
 
-Un **incidente de seguridad** es un suceso que compromete (o puede comprometer) la confidencialidad, integridad o disponibilidad de la información. Un **evento** es cualquier suceso observable; solo algunos eventos son incidentes.
+Un **incidente de seguridad** es un suceso que compromete (o puede comprometer) la {{< g "cia" "confidencialidad" >}}, integridad o disponibilidad de la información. Un **evento** es cualquier suceso observable; solo algunos eventos son incidentes.
 
 ```text
 Evento:     Un usuario introduce mal su contraseña.             → normal
@@ -1087,7 +1097,7 @@ echo "Información guardada en $SALIDA"
 
 - `set -euo pipefail` hace que el script se detenga ante cualquier error, en lugar de continuar con datos incompletos.
 - La información se guarda en un **soporte externo** para no alterar el disco del sistema investigado.
-- Al final se calcula el hash de cada fichero para demostrar después que no se han modificado.
+- Al final se calcula el {{< g "hash" "hash" >}} de cada fichero para demostrar después que no se han modificado.
 
 > [!NOTE]
 > **Ejemplo.** Un martes a las 9:10 el antivirus avisa de un ejecutable sospechoso en un puesto de recepción. **Detección:** se abre el incidente y se anota la hora. **Contención:** se desconecta el equipo de la red (cable o aislamiento en el conmutador) sin apagarlo, para no perder la memoria volátil. **Erradicación:** se identifica y elimina la causa. **Recuperación:** se reinstala o restaura desde una copia limpia y se vigila. **Lecciones aprendidas:** se añade una regla de filtrado de adjuntos y se actualiza el plan. Cada fase deja **evidencias escritas**, aunque el incidente parezca pequeño.
@@ -1111,7 +1121,7 @@ echo "Información guardada en $SALIDA"
 {{% details title="🧠 Comprueba lo que has aprendido: gestión de incidentes" open=false %}}
 **¿En qué fase estás si aíslas de la red un equipo infectado para que no contagie a otros?**
 
-Contención. La erradicación (eliminar el malware) y la recuperación (volver a servicio) vienen después; la preparación y la detección vienen antes.
+Contención. La erradicación (eliminar el {{< g "malware" "malware" >}}) y la recuperación (volver a servicio) vienen después; la preparación y la detección vienen antes.
 {{% /details %}}
 
 ## 10. Auditoría de seguridad y equipos de ciberseguridad
@@ -1126,7 +1136,7 @@ Una **auditoría de seguridad** es una revisión sistemática e independiente pa
 | Test de intrusión (*pentesting*) | Explotación controlada de vulnerabilidades | Metasploit, Burp Suite (con autorización) |
 | Forense | Investigación tras un incidente | Autopsy, Volatility |
 
-Ejemplo de **auditoría local** rápida con Lynis (se verá en la UD04):
+Ejemplo de **auditoría local** rápida con {{< g "lynis" "Lynis" >}} (se verá en la UD04):
 
 ```bash
 sudo apt install -y lynis       # Debian/Ubuntu
@@ -1137,7 +1147,7 @@ sudo lynis audit system --quick
 #   Tests performed : 268
 ```
 
-El resultado de una auditoría es un **informe** que, para cada hallazgo, indica: descripción, activo afectado, evidencia, riesgo y recomendación priorizada.
+El resultado de una auditoría es un **informe** que, para cada hallazgo, indica: descripción, {{< g "activo" "activo" >}} afectado, evidencia, {{< g "riesgo" "riesgo" >}} y recomendación priorizada.
 
 ### 10.1. Equipos de ciberseguridad
 
@@ -1155,13 +1165,13 @@ El resultado de una auditoría es un **informe** que, para cada hallazgo, indica
 
 ## 11. Introducción al análisis forense
 
-El **análisis forense informático** consiste en identificar, adquirir, preservar, analizar y presentar evidencias digitales de forma que tengan **validez** en un procedimiento interno o judicial.
+El **{{< g "forense" "análisis forense" >}} informático** consiste en identificar, adquirir, preservar, analizar y presentar evidencias digitales de forma que tengan **validez** en un procedimiento interno o judicial.
 
 ### 11.1. Principios
 
 - **No alterar la evidencia original**: se trabaja siempre sobre **copias**.
 - **Cadena de custodia**: documento que registra quién ha tenido la evidencia, cuándo, dónde y para qué.
-- **Integridad demostrable**: se calcula el **hash** del original y de la copia; deben coincidir.
+- **Integridad demostrable**: se calcula el **{{< g "hash" "hash" >}}** del original y de la copia; deben coincidir.
 - **Orden de volatilidad** (RFC 3227): se recoge primero lo que antes desaparece.
 
 | Orden | Fuente de evidencia | Volatilidad |
@@ -1210,6 +1220,8 @@ sudo mount -o ro,loop,noexec,nodev /evidencias/caso01_sdb.img /mnt/caso01
 - `mount -o ro,loop` monta el fichero de imagen como si fuera un disco, en **solo lectura** (`ro`); `noexec` impide ejecutar programas de la imagen y `nodev` ignora ficheros de dispositivo.
 
 En entornos profesionales se usan bloqueadores de escritura por hardware y herramientas específicas (`dc3dd`, `ewfacquire`, FTK Imager) y normas como **ISO/IEC 27037** o **UNE 71506**.
+
+{{< practicas "ud01/ud01-teoria#11" >}}
 
 ---
 
@@ -1290,7 +1302,7 @@ Relacionadas: la **Ley 6/2020** de servicios electrónicos de confianza y el **R
 El **Real Decreto 311/2022** regula el **ENS**, obligatorio para el sector público y para las empresas que le prestan servicios. Establece:
 
 - **Principios básicos**: seguridad como proceso integral, gestión basada en riesgos, prevención-detección-respuesta-conservación, líneas de defensa, vigilancia continua, reevaluación periódica y diferenciación de responsabilidades.
-- **Dimensiones**: confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad.
+- **Dimensiones**: {{< g "cia" "confidencialidad" >}}, integridad, trazabilidad, autenticidad y disponibilidad.
 - **Categorías de los sistemas**: **BÁSICA**, **MEDIA** y **ALTA**, que determinan las medidas a aplicar.
 - Medidas en tres marcos: organizativo, operacional y de protección.
 - Las guías **CCN-STIC** del Centro Criptológico Nacional desarrollan su aplicación técnica.
@@ -1299,7 +1311,7 @@ El **Real Decreto 311/2022** regula el **ENS**, obligatorio para el sector públ
 
 La **Directiva (UE) 2022/2555 (NIS2)** amplía las obligaciones de ciberseguridad a muchos sectores (energía, transporte, salud, agua, infraestructura digital, administración, fabricación, servicios postales, proveedores de servicios gestionados…). Exige:
 
-- Medidas de gestión de riesgos (incluida la seguridad de la cadena de suministro, MFA, cifrado, continuidad de negocio y copias).
+- Medidas de gestión de riesgos (incluida la seguridad de la cadena de suministro, {{< g "mfa" "MFA" >}}, cifrado, continuidad de negocio y copias).
 - **Notificación de incidentes significativos**: alerta temprana en **24 horas**, notificación en **72 horas** e informe final en **un mes**.
 - **Responsabilidad de la dirección**, que debe aprobar las medidas y formarse.
 
@@ -1350,7 +1362,7 @@ Una academia de idiomas detecta que un portátil robado contenía, sin cifrar, u
 1. Sí, es una brecha de confidencialidad. Se ha incumplido el principio de integridad y confidencialidad (art. 5.1.f) y la obligación de seguridad del art. 32.
 2. Sí, a la AEPD, sin dilación indebida y como máximo en 72 horas desde que se tuvo conocimiento (art. 33).
 3. Probablemente sí: hay datos de menores y DNI, lo que supone un alto riesgo para sus derechos (art. 34). Si los datos hubieran estado cifrados con una clave no comprometida, la comunicación a los afectados podría no ser necesaria (art. 34.3.a).
-4. El cifrado del disco del portátil (BitLocker, LUKS, FileVault). También la minimización (¿era necesario guardar el DNI en ese portátil?).
+4. El cifrado del disco del portátil (BitLocker, {{< g "luks" "LUKS" >}}, FileVault). También la minimización (¿era necesario guardar el DNI en ese portátil?).
 {{% /details %}}
 
 ---
@@ -1361,10 +1373,10 @@ Una academia de idiomas detecta que un portátil robado contenía, sin cifrar, u
 ## 13. Buenas prácticas de seguridad
 
 1. Inventariar los activos: no se puede proteger lo que no se conoce.
-2. Aplicar el **mínimo privilegio** y separar cuentas de uso diario y de administración.
+2. Aplicar el **{{< g "sudo" "mínimo privilegio" >}}** y separar cuentas de uso diario y de administración.
 3. Usar **MFA** en todos los accesos remotos y cuentas privilegiadas.
-4. **Actualizar** sistemas y aplicaciones de forma planificada; priorizar las vulnerabilidades explotadas activamente.
-5. Hacer **copias de seguridad** siguiendo la regla 3-2-1-1-0 y **probar la restauración**.
+4. **Actualizar** sistemas y aplicaciones de forma planificada; priorizar las {{< g "amenaza" "vulnerabilidades" >}} explotadas activamente.
+5. Hacer **copias de seguridad** siguiendo la {{< g "321" "regla 3-2-1" >}}-1-0 y **probar la restauración**.
 6. **Cifrar** portátiles, soportes extraíbles y comunicaciones.
 7. **Registrar** y **monitorizar** la actividad, con relojes sincronizados.
 8. **Formar** periódicamente al personal frente a la ingeniería social.
@@ -1387,7 +1399,7 @@ Una academia de idiomas detecta que un portátil robado contenía, sin cifrar, u
 2. Calcula el riesgo (escala 1-3) de cinco amenazas sobre la red de tu casa y propón una salvaguarda para cada una.
 3. Busca en la NVD la CVE-2024-6387. Indica qué software afecta, su puntuación CVSS, qué versiones son vulnerables y cómo comprobarías si tu máquina virtual está afectada.
 4. Analiza la contraseña `empresa2026`: estima su resistencia y redacta una política de contraseñas mejor para esa empresa.
-5. Redacta cinco indicadores que permitan reconocer un correo de *phishing* y explica qué significan `spf=fail` y `dmarc=fail`.
+5. Redacta cinco indicadores que permitan reconocer un correo de *{{< g "phishing" "phishing" >}}* y explica qué significan `spf=fail` y `dmarc=fail`.
 6. Compara la seguridad de un SMS, una app TOTP y una llave FIDO2 como segundo factor.
 7. Ordena según el orden de volatilidad: disco duro, memoria RAM, copia de seguridad en cinta, conexiones de red activas, *swap*.
 8. ¿Qué diferencia hay entre el responsable y el encargado del tratamiento? Pon un ejemplo de cada uno en un instituto.

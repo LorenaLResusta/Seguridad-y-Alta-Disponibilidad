@@ -1,0 +1,1154 @@
+{
+ "teoria": {
+  "ud01/ud01-teoria#1": {
+   "t": "Introducción",
+   "a": "1-introducción",
+   "p": "ud01/ud01-teoria",
+   "n": "1"
+  },
+  "ud01/ud01-teoria#2": {
+   "t": "Objetivos",
+   "a": "2-objetivos",
+   "p": "ud01/ud01-teoria",
+   "n": "2"
+  },
+  "ud01/ud01-teoria#3": {
+   "t": "Seguridad informática y seguridad de la información",
+   "a": "3-seguridad-informática-y-seguridad-de-la-información",
+   "p": "ud01/ud01-teoria",
+   "n": "3"
+  },
+  "ud01/ud01-teoria#4": {
+   "t": "Principios de la seguridad",
+   "a": "4-principios-de-la-seguridad",
+   "p": "ud01/ud01-teoria",
+   "n": "4"
+  },
+  "ud01/ud01-teoria#5": {
+   "t": "Activos, amenazas, vulnerabilidades y riesgos",
+   "a": "5-activos-amenazas-vulnerabilidades-y-riesgos",
+   "p": "ud01/ud01-teoria",
+   "n": "5"
+  },
+  "ud01/ud01-teoria#6": {
+   "t": "Tipos de seguridad",
+   "a": "6-tipos-de-seguridad",
+   "p": "ud01/ud01-teoria",
+   "n": "6"
+  },
+  "ud01/ud01-teoria#7": {
+   "t": "Amenazas y ataques más habituales",
+   "a": "7-amenazas-y-ataques-más-habituales",
+   "p": "ud01/ud01-teoria",
+   "n": "7"
+  },
+  "ud01/ud01-teoria#8": {
+   "t": "Autenticación y control de acceso",
+   "a": "8-autenticación-y-control-de-acceso",
+   "p": "ud01/ud01-teoria",
+   "n": "8"
+  },
+  "ud01/ud01-teoria#9": {
+   "t": "Gestión de incidentes",
+   "a": "9-gestión-de-incidentes",
+   "p": "ud01/ud01-teoria",
+   "n": "9"
+  },
+  "ud01/ud01-teoria#10": {
+   "t": "Auditoría de seguridad y equipos de ciberseguridad",
+   "a": "10-auditoría-de-seguridad-y-equipos-de-ciberseguridad",
+   "p": "ud01/ud01-teoria",
+   "n": "10"
+  },
+  "ud01/ud01-teoria#11": {
+   "t": "Introducción al análisis forense",
+   "a": "11-introducción-al-análisis-forense",
+   "p": "ud01/ud01-teoria",
+   "n": "11"
+  },
+  "ud01/ud01-teoria#12": {
+   "t": "Legislación y normativa",
+   "a": "12-legislación-y-normativa",
+   "p": "ud01/ud01-teoria",
+   "n": "12"
+  },
+  "ud01/ud01-teoria#13": {
+   "t": "Buenas prácticas de seguridad",
+   "a": "13-buenas-prácticas-de-seguridad",
+   "p": "ud01/ud01-teoria",
+   "n": "13"
+  },
+  "ud01/ud01-teoria#14": {
+   "t": "Ejercicios de repaso",
+   "a": "14-ejercicios-de-repaso",
+   "p": "ud01/ud01-teoria",
+   "n": "14"
+  },
+  "ud01/ud01-teoria#15": {
+   "t": "Resumen",
+   "a": "15-resumen",
+   "p": "ud01/ud01-teoria",
+   "n": "15"
+  },
+  "ud01/ud01-teoria#16": {
+   "t": "Referencias y documentación oficial",
+   "a": "16-referencias-y-documentación-oficial",
+   "p": "ud01/ud01-teoria",
+   "n": "16"
+  },
+  "ud02/ud02-teoria#1": {
+   "t": "Seguridad pasiva: concepto y contexto",
+   "a": "1-seguridad-pasiva-concepto-y-contexto",
+   "p": "ud02/ud02-teoria",
+   "n": "1"
+  },
+  "ud02/ud02-teoria#2": {
+   "t": "Seguridad física y centro de proceso de datos",
+   "a": "2-seguridad-física-y-centro-de-proceso-de-datos",
+   "p": "ud02/ud02-teoria",
+   "n": "2"
+  },
+  "ud02/ud02-teoria#3": {
+   "t": "Alimentación eléctrica y SAI",
+   "a": "3-alimentación-eléctrica-y-sai",
+   "p": "ud02/ud02-teoria",
+   "n": "3"
+  },
+  "ud02/ud02-teoria#4": {
+   "t": "El almacenamiento y sus fallos",
+   "a": "4-el-almacenamiento-y-sus-fallos",
+   "p": "ud02/ud02-teoria",
+   "n": "4"
+  },
+  "ud02/ud02-teoria#5": {
+   "t": "Redundancia de almacenamiento: RAID y LVM",
+   "a": "5-redundancia-de-almacenamiento-raid-y-lvm",
+   "p": "ud02/ud02-teoria",
+   "n": "5"
+  },
+  "ud02/ud02-teoria#6": {
+   "t": "Almacenamiento en red: DAS, NAS y SAN",
+   "a": "6-almacenamiento-en-red-das-nas-y-san",
+   "p": "ud02/ud02-teoria",
+   "n": "6"
+  },
+  "ud02/ud02-teoria#7": {
+   "t": "Copias de seguridad: estrategia",
+   "a": "7-copias-de-seguridad-estrategia",
+   "p": "ud02/ud02-teoria",
+   "n": "7"
+  },
+  "ud02/ud02-teoria#8": {
+   "t": "Herramientas de copia y automatización",
+   "a": "8-herramientas-de-copia-y-automatización",
+   "p": "ud02/ud02-teoria",
+   "n": "8"
+  },
+  "ud02/ud02-teoria#9": {
+   "t": "Continuidad: plan de contingencia y recuperación",
+   "a": "9-continuidad-plan-de-contingencia-y-recuperación",
+   "p": "ud02/ud02-teoria",
+   "n": "9"
+  },
+  "ud02/ud02-teoria#10": {
+   "t": "Borrado seguro y ciclo de vida de los soportes",
+   "a": "10-borrado-seguro-y-ciclo-de-vida-de-los-soportes",
+   "p": "ud02/ud02-teoria",
+   "n": "10"
+  },
+  "ud03/ud03-teoria#1": {
+   "t": "Conceptos fundamentales",
+   "a": "1-conceptos-fundamentales",
+   "p": "ud03/ud03-teoria",
+   "n": "1"
+  },
+  "ud03/ud03-teoria#2": {
+   "t": "Criptografía simétrica",
+   "a": "2-criptografía-simétrica",
+   "p": "ud03/ud03-teoria",
+   "n": "2"
+  },
+  "ud03/ud03-teoria#3": {
+   "t": "Criptografía asimétrica",
+   "a": "3-criptografía-asimétrica",
+   "p": "ud03/ud03-teoria",
+   "n": "3"
+  },
+  "ud03/ud03-teoria#4": {
+   "t": "Funciones hash, MAC y contraseñas",
+   "a": "4-funciones-hash-mac-y-contraseñas",
+   "p": "ud03/ud03-teoria",
+   "n": "4"
+  },
+  "ud03/ud03-teoria#5": {
+   "t": "Firma digital y marco legal",
+   "a": "5-firma-digital-y-marco-legal",
+   "p": "ud03/ud03-teoria",
+   "n": "5"
+  },
+  "ud03/ud03-teoria#6": {
+   "t": "Certificados digitales y PKI",
+   "a": "6-certificados-digitales-y-pki",
+   "p": "ud03/ud03-teoria",
+   "n": "6"
+  },
+  "ud03/ud03-teoria#7": {
+   "t": "Protocolos seguros: TLS, HTTPS y ACME",
+   "a": "7-protocolos-seguros-tls-https-y-acme",
+   "p": "ud03/ud03-teoria",
+   "n": "7"
+  },
+  "ud03/ud03-teoria#8": {
+   "t": "Cifrado de datos en reposo y gestión de claves",
+   "a": "8-cifrado-de-datos-en-reposo-y-gestión-de-claves",
+   "p": "ud03/ud03-teoria",
+   "n": "8"
+  },
+  "ud03/ud03-teoria#9": {
+   "t": "Tendencias: criptografía post-cuántica y cifrado homomórfico",
+   "a": "9-tendencias-criptografía-post-cuántica-y-cifrado-homomórfico",
+   "p": "ud03/ud03-teoria",
+   "n": "9"
+  },
+  "ud04/ud04-teoria#1": {
+   "t": "Superficie de ataque, principios y ciclo del hardening",
+   "a": "1-superficie-de-ataque-principios-y-ciclo-del-hardening",
+   "p": "ud04/ud04-teoria",
+   "n": "1"
+  },
+  "ud04/ud04-teoria#2": {
+   "t": "Amenazas lógicas y anatomía de un ataque",
+   "a": "2-amenazas-lógicas-y-anatomía-de-un-ataque",
+   "p": "ud04/ud04-teoria",
+   "n": "2"
+  },
+  "ud04/ud04-teoria#3": {
+   "t": "Identificación, autenticación y autorización",
+   "a": "3-identificación-autenticación-y-autorización",
+   "p": "ud04/ud04-teoria",
+   "n": "3"
+  },
+  "ud04/ud04-teoria#4": {
+   "t": "Control de acceso y gestión de permisos",
+   "a": "4-control-de-acceso-y-gestión-de-permisos",
+   "p": "ud04/ud04-teoria",
+   "n": "4"
+  },
+  "ud04/ud04-teoria#5": {
+   "t": "Fortificación del sistema",
+   "a": "5-fortificación-del-sistema",
+   "p": "ud04/ud04-teoria",
+   "n": "5"
+  },
+  "ud04/ud04-teoria#6": {
+   "t": "Actualizaciones, origen del software y gestión de vulnerabilidades",
+   "a": "6-actualizaciones-origen-del-software-y-gestión-de-vulnerabilidades",
+   "p": "ud04/ud04-teoria",
+   "n": "6"
+  },
+  "ud04/ud04-teoria#7": {
+   "t": "Seguridad de red del host: cortafuegos local, SSH y Fail2ban",
+   "a": "7-seguridad-de-red-del-host-cortafuegos-local-ssh-y-fail2ban",
+   "p": "ud04/ud04-teoria",
+   "n": "7"
+  },
+  "ud04/ud04-teoria#8": {
+   "t": "Control de acceso obligatorio: SELinux y AppArmor",
+   "a": "8-control-de-acceso-obligatorio-selinux-y-apparmor",
+   "p": "ud04/ud04-teoria",
+   "n": "8"
+  },
+  "ud04/ud04-teoria#9": {
+   "t": "Antimalware e integridad de ficheros",
+   "a": "9-antimalware-e-integridad-de-ficheros",
+   "p": "ud04/ud04-teoria",
+   "n": "9"
+  },
+  "ud04/ud04-teoria#10": {
+   "t": "Registros (logs) y auditoría",
+   "a": "10-registros-logs-y-auditoría",
+   "p": "ud04/ud04-teoria",
+   "n": "10"
+  },
+  "ud04/ud04-teoria#11": {
+   "t": "Respuesta a incidentes y análisis forense",
+   "a": "11-respuesta-a-incidentes-y-análisis-forense",
+   "p": "ud04/ud04-teoria",
+   "n": "11"
+  },
+  "ud05/ud05-teoria#1": {
+   "t": "Introducción",
+   "a": "1-introducción",
+   "p": "ud05/ud05-teoria",
+   "n": "1"
+  },
+  "ud05/ud05-teoria#2": {
+   "t": "Objetivos",
+   "a": "2-objetivos",
+   "p": "ud05/ud05-teoria",
+   "n": "2"
+  },
+  "ud05/ud05-teoria#3": {
+   "t": "Amenazas de red por capas",
+   "a": "3-amenazas-de-red-por-capas",
+   "p": "ud05/ud05-teoria",
+   "n": "3"
+  },
+  "ud05/ud05-teoria#4": {
+   "t": "Protección de la LAN",
+   "a": "4-protección-de-la-lan",
+   "p": "ud05/ud05-teoria",
+   "n": "4"
+  },
+  "ud05/ud05-teoria#5": {
+   "t": "Seguridad Wi-Fi",
+   "a": "5-seguridad-wi-fi",
+   "p": "ud05/ud05-teoria",
+   "n": "5"
+  },
+  "ud05/ud05-teoria#6": {
+   "t": "Protocolos seguros",
+   "a": "6-protocolos-seguros",
+   "p": "ud05/ud05-teoria",
+   "n": "6"
+  },
+  "ud05/ud05-teoria#7": {
+   "t": "Detección de intrusiones: IDS e IPS",
+   "a": "7-detección-de-intrusiones-ids-e-ips",
+   "p": "ud05/ud05-teoria",
+   "n": "7"
+  },
+  "ud05/ud05-teoria#8": {
+   "t": "Análisis de tráfico: tcpdump y Wireshark",
+   "a": "8-análisis-de-tráfico-tcpdump-y-wireshark",
+   "p": "ud05/ud05-teoria",
+   "n": "8"
+  },
+  "ud05/ud05-teoria#9": {
+   "t": "Ejemplo integrado: ciclo defensivo completo",
+   "a": "9-ejemplo-integrado-ciclo-defensivo-completo",
+   "p": "ud05/ud05-teoria",
+   "n": "9"
+  },
+  "ud05/ud05-teoria#10": {
+   "t": "Problemas habituales",
+   "a": "10-problemas-habituales",
+   "p": "ud05/ud05-teoria",
+   "n": "10"
+  },
+  "ud05/ud05-teoria#11": {
+   "t": "Buenas prácticas",
+   "a": "11-buenas-prácticas",
+   "p": "ud05/ud05-teoria",
+   "n": "11"
+  },
+  "ud05/ud05-teoria#12": {
+   "t": "Ejercicios",
+   "a": "12-ejercicios",
+   "p": "ud05/ud05-teoria",
+   "n": "12"
+  },
+  "ud05/ud05-teoria#13": {
+   "t": "Actividad práctica: supuesto profesional",
+   "a": "13-actividad-práctica-supuesto-profesional",
+   "p": "ud05/ud05-teoria",
+   "n": "13"
+  },
+  "ud05/ud05-teoria#14": {
+   "t": "Resumen",
+   "a": "14-resumen",
+   "p": "ud05/ud05-teoria",
+   "n": "14"
+  },
+  "ud05/ud05-teoria#15": {
+   "t": "Referencias y documentación oficial",
+   "a": "15-referencias-y-documentación-oficial",
+   "p": "ud05/ud05-teoria",
+   "n": "15"
+  },
+  "ud06/ud06-teoria#1": {
+   "t": "Introducción: escenarios que exigen fortificar la red",
+   "a": "1-introducción-escenarios-que-exigen-fortificar-la-red",
+   "p": "ud06/ud06-teoria",
+   "n": "1"
+  },
+  "ud06/ud06-teoria#2": {
+   "t": "Seguridad perimetral: zonas, DMZ y arquitecturas",
+   "a": "2-seguridad-perimetral-zonas-dmz-y-arquitecturas",
+   "p": "ud06/ud06-teoria",
+   "n": "2"
+  },
+  "ud06/ud06-teoria#3": {
+   "t": "Cortafuegos: tipos, niveles y planificación",
+   "a": "3-cortafuegos-tipos-niveles-y-planificación",
+   "p": "ud06/ud06-teoria",
+   "n": "3"
+  },
+  "ud06/ud06-teoria#4": {
+   "t": "Filtrado en Linux con nftables y NAT",
+   "a": "4-filtrado-en-linux-con-nftables-y-nat",
+   "p": "ud06/ud06-teoria",
+   "n": "4"
+  },
+  "ud06/ud06-teoria#5": {
+   "t": "Otras plataformas de cortafuegos",
+   "a": "5-otras-plataformas-de-cortafuegos",
+   "p": "ud06/ud06-teoria",
+   "n": "5"
+  },
+  "ud06/ud06-teoria#6": {
+   "t": "Registros, diagnóstico y pruebas",
+   "a": "6-registros-diagnóstico-y-pruebas",
+   "p": "ud06/ud06-teoria",
+   "n": "6"
+  },
+  "ud06/ud06-teoria#7": {
+   "t": "Servidores proxy",
+   "a": "7-servidores-proxy",
+   "p": "ud06/ud06-teoria",
+   "n": "7"
+  },
+  "ud06/ud06-teoria#8": {
+   "t": "Redes privadas virtuales (VPN)",
+   "a": "8-redes-privadas-virtuales-vpn",
+   "p": "ud06/ud06-teoria",
+   "n": "8"
+  },
+  "ud06/ud06-teoria#9": {
+   "t": "Acceso remoto seguro y AAA",
+   "a": "9-acceso-remoto-seguro-y-aaa",
+   "p": "ud06/ud06-teoria",
+   "n": "9"
+  },
+  "ud07/ud07-teoria#1": {
+   "t": "Introducción y objetivos",
+   "a": "1-introducción-y-objetivos",
+   "p": "ud07/ud07-teoria",
+   "n": "1"
+  },
+  "ud07/ud07-teoria#2": {
+   "t": "Conceptos fundamentales",
+   "a": "2-conceptos-fundamentales",
+   "p": "ud07/ud07-teoria",
+   "n": "2"
+  },
+  "ud07/ud07-teoria#3": {
+   "t": "Configuraciones de alta disponibilidad y escalabilidad",
+   "a": "3-configuraciones-de-alta-disponibilidad-y-escalabilidad",
+   "p": "ud07/ud07-teoria",
+   "n": "3"
+  },
+  "ud07/ud07-teoria#4": {
+   "t": "Redundancia de hardware y de red",
+   "a": "4-redundancia-de-hardware-y-de-red",
+   "p": "ud07/ud07-teoria",
+   "n": "4"
+  },
+  "ud07/ud07-teoria#5": {
+   "t": "Virtualización y alta disponibilidad",
+   "a": "5-virtualización-y-alta-disponibilidad",
+   "p": "ud07/ud07-teoria",
+   "n": "5"
+  }
+ },
+ "practicas": {
+  "1.1": {
+   "t": "Preparación del entorno de prácticas",
+   "a": "práctica-11--preparación-del-entorno-de-prácticas",
+   "p": "ud01/ud01-practicas",
+   "n": "1.1"
+  },
+  "1.2": {
+   "t": "Inventario y revisión básica de seguridad",
+   "a": "práctica-12--inventario-y-revisión-básica-de-seguridad",
+   "p": "ud01/ud01-practicas",
+   "n": "1.2"
+  },
+  "1.3": {
+   "t": "Integridad y trazabilidad",
+   "a": "práctica-13--integridad-y-trazabilidad",
+   "p": "ud01/ud01-practicas",
+   "n": "1.3"
+  },
+  "1.4": {
+   "t": "Contraseñas y detección de fuerza bruta",
+   "a": "práctica-14--contraseñas-y-detección-de-fuerza-bruta",
+   "p": "ud01/ud01-practicas",
+   "n": "1.4"
+  },
+  "1.5": {
+   "t": "Análisis de un correo de phishing",
+   "a": "práctica-15--análisis-de-un-correo-de-phishing",
+   "p": "ud01/ud01-practicas",
+   "n": "1.5"
+  },
+  "1.6": {
+   "t": "Vulnerabilidades conocidas del sistema",
+   "a": "práctica-16--vulnerabilidades-conocidas-del-sistema",
+   "p": "ud01/ud01-practicas",
+   "n": "1.6"
+  },
+  "1.7": {
+   "t": "Iniciación al análisis forense",
+   "a": "práctica-17--iniciación-al-análisis-forense",
+   "p": "ud01/ud01-practicas",
+   "n": "1.7"
+  },
+  "1.8": {
+   "t": "Plan de gestión de riesgos",
+   "a": "práctica-18--plan-de-gestión-de-riesgos",
+   "p": "ud01/ud01-practicas",
+   "n": "1.8"
+  },
+  "2.1": {
+   "t": "Corte eléctrico: SAI simulado y apagado ordenado con NUT",
+   "a": "práctica-21--corte-eléctrico-sai-simulado-y-apagado-ordenado-con-nut",
+   "p": "ud02/ud02-practicas",
+   "n": "2.1"
+  },
+  "2.2": {
+   "t": "Disco averiado: diagnóstico y RAID 5 con disco de reserva",
+   "a": "práctica-22--disco-averiado-diagnóstico-y-raid-5-con-disco-de-reserva",
+   "p": "ud02/ud02-practicas",
+   "n": "2.2"
+  },
+  "2.3": {
+   "t": "Instantáneas LVM y copias incrementales con tar",
+   "a": "práctica-23--instantáneas-lvm-y-copias-incrementales-con-tar",
+   "p": "ud02/ud02-practicas",
+   "n": "2.3"
+  },
+  "2.4": {
+   "t": "Copias remotas con historial usando rsync",
+   "a": "práctica-24--copias-remotas-con-historial-usando-rsync",
+   "p": "ud02/ud02-practicas",
+   "n": "2.4"
+  },
+  "2.5": {
+   "t": "Ransomware: copias cifradas con restic y recuperación",
+   "a": "práctica-25--ransomware-copias-cifradas-con-restic-y-recuperación",
+   "p": "ud02/ud02-practicas",
+   "n": "2.5"
+  },
+  "2.6": {
+   "t": "Borrado seguro de soportes",
+   "a": "práctica-26--borrado-seguro-de-soportes",
+   "p": "ud02/ud02-practicas",
+   "n": "2.6"
+  },
+  "3.1": {
+   "t": "Funciones hash e integridad",
+   "a": "práctica-31--funciones-hash-e-integridad",
+   "p": "ud03/ud03-practicas",
+   "n": "3.1"
+  },
+  "3.2": {
+   "t": "Cifrado simétrico",
+   "a": "práctica-32--cifrado-simétrico",
+   "p": "ud03/ud03-practicas",
+   "n": "3.2"
+  },
+  "3.3": {
+   "t": "Claves asimétricas, cifrado y firma con GnuPG",
+   "a": "práctica-33--claves-asimétricas-cifrado-y-firma-con-gnupg",
+   "p": "ud03/ud03-practicas",
+   "n": "3.3"
+  },
+  "3.4": {
+   "t": "Almacenamiento seguro de contraseñas",
+   "a": "práctica-34--almacenamiento-seguro-de-contraseñas",
+   "p": "ud03/ud03-practicas",
+   "n": "3.4"
+  },
+  "3.5": {
+   "t": "Autoridad de certificación propia",
+   "a": "práctica-35--autoridad-de-certificación-propia",
+   "p": "ud03/ud03-practicas",
+   "n": "3.5"
+  },
+  "3.6": {
+   "t": "Servidor HTTPS con Nginx",
+   "a": "práctica-36--servidor-https-con-nginx",
+   "p": "ud03/ud03-practicas",
+   "n": "3.6"
+  },
+  "3.7": {
+   "t": "Análisis de la configuración TLS",
+   "a": "práctica-37--análisis-de-la-configuración-tls",
+   "p": "ud03/ud03-practicas",
+   "n": "3.7"
+  },
+  "3.8": {
+   "t": "Revocación de un certificado",
+   "a": "práctica-38--revocación-de-un-certificado",
+   "p": "ud03/ud03-practicas",
+   "n": "3.8"
+  },
+  "4.1": {
+   "t": "Inventario y línea base",
+   "a": "práctica-41--inventario-y-línea-base",
+   "p": "ud04/ud04-practicas",
+   "n": "4.1"
+  },
+  "4.2": {
+   "t": "Usuarios, sudo, ACL y contraseñas",
+   "a": "práctica-42--usuarios-sudo-acl-y-contraseñas",
+   "p": "ud04/ud04-practicas",
+   "n": "4.2"
+  },
+  "4.3": {
+   "t": "SSH seguro y Fail2ban",
+   "a": "práctica-43--ssh-seguro-y-fail2ban",
+   "p": "ud04/ud04-practicas",
+   "n": "4.3"
+  },
+  "4.4": {
+   "t": "Cortafuegos local y verificación con Nmap",
+   "a": "práctica-44--cortafuegos-local-y-verificación-con-nmap",
+   "p": "ud04/ud04-practicas",
+   "n": "4.4"
+  },
+  "4.5": {
+   "t": "Cifrado de datos con LUKS",
+   "a": "práctica-45--cifrado-de-datos-con-luks",
+   "p": "ud04/ud04-practicas",
+   "n": "4.5"
+  },
+  "4.6": {
+   "t": "Control de acceso obligatorio",
+   "a": "práctica-46--control-de-acceso-obligatorio",
+   "p": "ud04/ud04-practicas",
+   "n": "4.6"
+  },
+  "4.7": {
+   "t": "Auditoría, integridad y antimalware",
+   "a": "práctica-47--auditoría-integridad-y-antimalware",
+   "p": "ud04/ud04-practicas",
+   "n": "4.7"
+  },
+  "4.8": {
+   "t": "Auditoría con Lynis (antes y después)",
+   "a": "práctica-48--auditoría-con-lynis-antes-y-después",
+   "p": "ud04/ud04-practicas",
+   "n": "4.8"
+  },
+  "4.9": {
+   "t": "Monitorización centralizada con Wazuh",
+   "a": "práctica-49--monitorización-centralizada-con-wazuh",
+   "p": "ud04/ud04-practicas",
+   "n": "4.9"
+  },
+  "4.10": {
+   "t": "Windows Server 2025 (opcional)",
+   "a": "práctica-410--windows-server-2025-opcional",
+   "p": "ud04/ud04-practicas",
+   "n": "4.10"
+  },
+  "5.1": {
+   "t": "Observar ARP y DHCP, y detectar anomalías",
+   "a": "práctica-51--observar-arp-y-dhcp-y-detectar-anomalías",
+   "p": "ud05/ud05-practicas",
+   "n": "5.1"
+  },
+  "5.2": {
+   "t": "VLAN y ACL entre segmentos",
+   "a": "práctica-52--vlan-y-acl-entre-segmentos",
+   "p": "ud05/ud05-practicas",
+   "n": "5.2"
+  },
+  "5.3": {
+   "t": "Detección de intrusiones con Suricata",
+   "a": "práctica-53--detección-de-intrusiones-con-suricata",
+   "p": "ud05/ud05-practicas",
+   "n": "5.3"
+  },
+  "5.4": {
+   "t": "Captura y análisis de tráfico",
+   "a": "práctica-54--captura-y-análisis-de-tráfico",
+   "p": "ud05/ud05-practicas",
+   "n": "5.4"
+  },
+  "6.1": {
+   "t": "Perímetro, zonas y matriz de flujos",
+   "a": "práctica-61--perímetro-zonas-y-matriz-de-flujos",
+   "p": "ud06/ud06-practicas",
+   "n": "6.1"
+  },
+  "6.2": {
+   "t": "Cortafuegos con nftables y política drop",
+   "a": "práctica-62--cortafuegos-con-nftables-y-política-drop",
+   "p": "ud06/ud06-practicas",
+   "n": "6.2"
+  },
+  "6.3": {
+   "t": "NAT y publicación de un servicio en la DMZ",
+   "a": "práctica-63--nat-y-publicación-de-un-servicio-en-la-dmz",
+   "p": "ud06/ud06-practicas",
+   "n": "6.3"
+  },
+  "6.4": {
+   "t": "Endurecimiento TCP/IP, registro y diagnóstico",
+   "a": "práctica-64--endurecimiento-tcpip-registro-y-diagnóstico",
+   "p": "ud06/ud06-practicas",
+   "n": "6.4"
+  },
+  "6.5": {
+   "t": "Proxy directo con Squid",
+   "a": "práctica-65--proxy-directo-con-squid",
+   "p": "ud06/ud06-practicas",
+   "n": "6.5"
+  },
+  "6.6": {
+   "t": "Proxy inverso con Nginx, TLS y WAF",
+   "a": "práctica-66--proxy-inverso-con-nginx-tls-y-waf",
+   "p": "ud06/ud06-practicas",
+   "n": "6.6"
+  },
+  "6.7": {
+   "t": "Cortafuegos dedicado: OPNsense (opcional)",
+   "a": "práctica-67--cortafuegos-dedicado-opnsense-opcional",
+   "p": "ud06/ud06-practicas",
+   "n": "6.7"
+  },
+  "6.8": {
+   "t": "Alta disponibilidad y recuperación del perímetro",
+   "a": "práctica-68--alta-disponibilidad-y-recuperación-del-perímetro",
+   "p": "ud06/ud06-practicas",
+   "n": "6.8"
+  },
+  "6.9": {
+   "t": "Protocolos seguros y SSH avanzado",
+   "a": "práctica-69--protocolos-seguros-y-ssh-avanzado",
+   "p": "ud06/ud06-practicas",
+   "n": "6.9"
+  },
+  "6.10": {
+   "t": "VPN de acceso remoto con WireGuard",
+   "a": "práctica-610--vpn-de-acceso-remoto-con-wireguard",
+   "p": "ud06/ud06-practicas",
+   "n": "6.10"
+  },
+  "6.11": {
+   "t": "Autenticación centralizada con FreeRADIUS",
+   "a": "práctica-611--autenticación-centralizada-con-freeradius",
+   "p": "ud06/ud06-practicas",
+   "n": "6.11"
+  },
+  "6.12": {
+   "t": "VPN sitio a sitio con IPsec (opcional)",
+   "a": "práctica-612--vpn-sitio-a-sitio-con-ipsec-opcional",
+   "p": "ud06/ud06-practicas",
+   "n": "6.12"
+  },
+  "7.1": {
+   "t": "Diagnóstico y cálculo de disponibilidad",
+   "a": "práctica-71--diagnóstico-y-cálculo-de-disponibilidad",
+   "p": "ud07/ud07-practicas",
+   "n": "7.1"
+  },
+  "7.2": {
+   "t": "RAID 1 y fallo de un disco",
+   "a": "práctica-72--raid-1-y-fallo-de-un-disco",
+   "p": "ud07/ud07-practicas",
+   "n": "7.2"
+  },
+  "7.3": {
+   "t": "Servicio web de dos nodos con base de datos",
+   "a": "práctica-73--servicio-web-de-dos-nodos-con-base-de-datos",
+   "p": "ud07/ud07-practicas",
+   "n": "7.3"
+  },
+  "7.4": {
+   "t": "Balanceo con HAProxy",
+   "a": "práctica-74--balanceo-con-haproxy",
+   "p": "ud07/ud07-practicas",
+   "n": "7.4"
+  },
+  "7.5": {
+   "t": "IP virtual con Keepalived",
+   "a": "práctica-75--ip-virtual-con-keepalived",
+   "p": "ud07/ud07-practicas",
+   "n": "7.5"
+  },
+  "7.6": {
+   "t": "Replicación de MariaDB",
+   "a": "práctica-76--replicación-de-mariadb",
+   "p": "ud07/ud07-practicas",
+   "n": "7.6"
+  },
+  "7.7": {
+   "t": "Fallo bajo carga",
+   "a": "práctica-77--fallo-bajo-carga",
+   "p": "ud07/ud07-practicas",
+   "n": "7.7"
+  },
+  "7.8": {
+   "t": "Clúster Pacemaker/Corosync (activo-pasivo)",
+   "a": "práctica-78--clúster-pacemakercorosync-activo-pasivo",
+   "p": "ud07/ud07-practicas",
+   "n": "7.8"
+  },
+  "7.9": {
+   "t": "Proxmox VE: alta disponibilidad de máquinas virtuales (opcional)",
+   "a": "práctica-79--proxmox-ve-alta-disponibilidad-de-máquinas-virtuales-opcional",
+   "p": "ud07/ud07-practicas",
+   "n": "7.9"
+  }
+ },
+ "pra2teo": {
+  "1.1": [
+   "ud01/ud01-teoria#3"
+  ],
+  "1.2": [
+   "ud01/ud01-teoria#5"
+  ],
+  "1.3": [
+   "ud01/ud01-teoria#4"
+  ],
+  "1.4": [
+   "ud01/ud01-teoria#8",
+   "ud01/ud01-teoria#7"
+  ],
+  "1.5": [
+   "ud01/ud01-teoria#7"
+  ],
+  "1.6": [
+   "ud01/ud01-teoria#5"
+  ],
+  "1.7": [
+   "ud01/ud01-teoria#11"
+  ],
+  "1.8": [
+   "ud01/ud01-teoria#5"
+  ],
+  "2.1": [
+   "ud02/ud02-teoria#3"
+  ],
+  "2.2": [
+   "ud02/ud02-teoria#5",
+   "ud02/ud02-teoria#4"
+  ],
+  "2.3": [
+   "ud02/ud02-teoria#5",
+   "ud02/ud02-teoria#8"
+  ],
+  "2.4": [
+   "ud02/ud02-teoria#8"
+  ],
+  "2.5": [
+   "ud02/ud02-teoria#8"
+  ],
+  "2.6": [
+   "ud02/ud02-teoria#10"
+  ],
+  "3.1": [
+   "ud03/ud03-teoria#4"
+  ],
+  "3.2": [
+   "ud03/ud03-teoria#2"
+  ],
+  "3.3": [
+   "ud03/ud03-teoria#5",
+   "ud03/ud03-teoria#3"
+  ],
+  "3.4": [
+   "ud03/ud03-teoria#4"
+  ],
+  "3.5": [
+   "ud03/ud03-teoria#6"
+  ],
+  "3.6": [
+   "ud03/ud03-teoria#7"
+  ],
+  "3.7": [
+   "ud03/ud03-teoria#7",
+   "ud03/ud03-teoria#6"
+  ],
+  "3.8": [
+   "ud03/ud03-teoria#6"
+  ],
+  "4.1": [
+   "ud04/ud04-teoria#5"
+  ],
+  "4.2": [
+   "ud04/ud04-teoria#4",
+   "ud04/ud04-teoria#3"
+  ],
+  "4.3": [
+   "ud04/ud04-teoria#7"
+  ],
+  "4.4": [
+   "ud04/ud04-teoria#7",
+   "ud04/ud04-teoria#5"
+  ],
+  "4.5": [
+   "ud04/ud04-teoria#5",
+   "ud03/ud03-teoria#8"
+  ],
+  "4.6": [
+   "ud04/ud04-teoria#8"
+  ],
+  "4.7": [
+   "ud04/ud04-teoria#10",
+   "ud04/ud04-teoria#9"
+  ],
+  "4.8": [
+   "ud04/ud04-teoria#5"
+  ],
+  "4.9": [
+   "ud04/ud04-teoria#10",
+   "ud04/ud04-teoria#5"
+  ],
+  "4.10": [
+   "ud04/ud04-teoria#5"
+  ],
+  "5.1": [
+   "ud05/ud05-teoria#3"
+  ],
+  "5.2": [
+   "ud05/ud05-teoria#4",
+   "ud05/ud05-teoria#3"
+  ],
+  "5.3": [
+   "ud05/ud05-teoria#7"
+  ],
+  "5.4": [
+   "ud05/ud05-teoria#8"
+  ],
+  "6.1": [
+   "ud06/ud06-teoria#3"
+  ],
+  "6.2": [
+   "ud06/ud06-teoria#4"
+  ],
+  "6.3": [
+   "ud06/ud06-teoria#6",
+   "ud06/ud06-teoria#4"
+  ],
+  "6.4": [
+   "ud06/ud06-teoria#6",
+   "ud06/ud06-teoria#4"
+  ],
+  "6.5": [
+   "ud06/ud06-teoria#7"
+  ],
+  "6.6": [
+   "ud06/ud06-teoria#7"
+  ],
+  "6.7": [
+   "ud06/ud06-teoria#5",
+   "ud06/ud06-teoria#3"
+  ],
+  "6.8": [
+   "ud06/ud06-teoria#4",
+   "ud06/ud06-teoria#5"
+  ],
+  "6.9": [
+   "ud06/ud06-teoria#9",
+   "ud06/ud06-teoria#8"
+  ],
+  "6.10": [
+   "ud06/ud06-teoria#8",
+   "ud06/ud06-teoria#4"
+  ],
+  "6.11": [
+   "ud06/ud06-teoria#9"
+  ],
+  "6.12": [
+   "ud06/ud06-teoria#8"
+  ],
+  "7.1": [
+   "ud07/ud07-teoria#2"
+  ],
+  "7.2": [
+   "ud07/ud07-teoria#4",
+   "ud07/ud07-teoria#1"
+  ],
+  "7.3": [
+   "ud07/ud07-teoria#3"
+  ],
+  "7.4": [
+   "ud07/ud07-teoria#3"
+  ],
+  "7.5": [
+   "ud07/ud07-teoria#3",
+   "ud07/ud07-teoria#2"
+  ],
+  "7.6": [
+   "ud07/ud07-teoria#4",
+   "ud07/ud07-teoria#3"
+  ],
+  "7.7": [
+   "ud07/ud07-teoria#3"
+  ],
+  "7.8": [
+   "ud07/ud07-teoria#5",
+   "ud07/ud07-teoria#3"
+  ],
+  "7.9": [
+   "ud07/ud07-teoria#5"
+  ]
+ },
+ "teo2pra": {
+  "ud01/ud01-teoria#3": [
+   "1.1"
+  ],
+  "ud01/ud01-teoria#5": [
+   "1.2",
+   "1.6",
+   "1.8"
+  ],
+  "ud01/ud01-teoria#4": [
+   "1.3"
+  ],
+  "ud01/ud01-teoria#8": [
+   "1.4"
+  ],
+  "ud01/ud01-teoria#7": [
+   "1.4",
+   "1.5"
+  ],
+  "ud01/ud01-teoria#11": [
+   "1.7"
+  ],
+  "ud02/ud02-teoria#3": [
+   "2.1"
+  ],
+  "ud02/ud02-teoria#5": [
+   "2.2",
+   "2.3"
+  ],
+  "ud02/ud02-teoria#4": [
+   "2.2"
+  ],
+  "ud02/ud02-teoria#8": [
+   "2.3",
+   "2.4",
+   "2.5"
+  ],
+  "ud02/ud02-teoria#10": [
+   "2.6"
+  ],
+  "ud03/ud03-teoria#4": [
+   "3.1",
+   "3.4"
+  ],
+  "ud03/ud03-teoria#2": [
+   "3.2"
+  ],
+  "ud03/ud03-teoria#5": [
+   "3.3"
+  ],
+  "ud03/ud03-teoria#3": [
+   "3.3"
+  ],
+  "ud03/ud03-teoria#6": [
+   "3.5",
+   "3.7",
+   "3.8"
+  ],
+  "ud03/ud03-teoria#7": [
+   "3.6",
+   "3.7"
+  ],
+  "ud04/ud04-teoria#5": [
+   "4.1",
+   "4.4",
+   "4.5",
+   "4.8",
+   "4.9",
+   "4.10"
+  ],
+  "ud04/ud04-teoria#4": [
+   "4.2"
+  ],
+  "ud04/ud04-teoria#3": [
+   "4.2"
+  ],
+  "ud04/ud04-teoria#7": [
+   "4.3",
+   "4.4"
+  ],
+  "ud03/ud03-teoria#8": [
+   "4.5"
+  ],
+  "ud04/ud04-teoria#8": [
+   "4.6"
+  ],
+  "ud04/ud04-teoria#10": [
+   "4.7",
+   "4.9"
+  ],
+  "ud04/ud04-teoria#9": [
+   "4.7"
+  ],
+  "ud05/ud05-teoria#3": [
+   "5.1",
+   "5.2"
+  ],
+  "ud05/ud05-teoria#4": [
+   "5.2"
+  ],
+  "ud05/ud05-teoria#7": [
+   "5.3"
+  ],
+  "ud05/ud05-teoria#8": [
+   "5.4"
+  ],
+  "ud06/ud06-teoria#3": [
+   "6.1",
+   "6.7"
+  ],
+  "ud06/ud06-teoria#4": [
+   "6.2",
+   "6.3",
+   "6.4",
+   "6.8",
+   "6.10"
+  ],
+  "ud06/ud06-teoria#6": [
+   "6.3",
+   "6.4"
+  ],
+  "ud06/ud06-teoria#7": [
+   "6.5",
+   "6.6"
+  ],
+  "ud06/ud06-teoria#5": [
+   "6.7",
+   "6.8"
+  ],
+  "ud06/ud06-teoria#9": [
+   "6.9",
+   "6.11"
+  ],
+  "ud06/ud06-teoria#8": [
+   "6.9",
+   "6.10",
+   "6.12"
+  ],
+  "ud07/ud07-teoria#2": [
+   "7.1",
+   "7.5"
+  ],
+  "ud07/ud07-teoria#4": [
+   "7.2",
+   "7.6"
+  ],
+  "ud07/ud07-teoria#1": [
+   "7.2"
+  ],
+  "ud07/ud07-teoria#3": [
+   "7.3",
+   "7.4",
+   "7.5",
+   "7.6",
+   "7.7",
+   "7.8"
+  ],
+  "ud07/ud07-teoria#5": [
+   "7.8",
+   "7.9"
+  ]
+ }
+}

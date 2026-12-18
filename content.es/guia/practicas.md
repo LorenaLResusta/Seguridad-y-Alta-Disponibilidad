@@ -33,7 +33,7 @@ Cada práctica tiene siempre los mismos apartados, para que sepas dónde buscar:
 7. **Ampliación** opcional.
 
 > [!IMPORTANT]
-> En las prácticas de seguridad se sigue el ciclo **amenaza → vulnerabilidad → ataque → detección → mitigación → comprobación**. En las de alta disponibilidad hay siempre una **prueba de fallo** y la **comprobación de la recuperación**.
+> En las prácticas de seguridad se sigue el ciclo **amenaza → vulnerabilidad → ataque → detección → mitigación → comprobación**. En las de {{< g "alta" "alta disponibilidad" >}} hay siempre una **prueba de fallo** y la **comprobación de la recuperación**.
 
 ## Normas de seguridad en las prácticas
 

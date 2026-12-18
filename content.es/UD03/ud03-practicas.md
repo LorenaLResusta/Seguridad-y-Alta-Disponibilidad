@@ -8,7 +8,7 @@ bookToc: true
 
 {{< ra "RA1:e,g" "RA2:f" "RA3:c" >}}
 
-Hashes e integridad, cifrado simétrico y autenticado, claves asimétricas y firma con GnuPG, almacenamiento seguro de contraseñas, creación de una PKI propia, publicación de un servicio HTTPS y análisis de TLS.
+Hashes e integridad, {{< g "simetrica" "cifrado simétrico" >}} y autenticado, claves asimétricas y firma con GnuPG, almacenamiento seguro de contraseñas, creación de una {{< g "pki" "PKI" >}} propia, publicación de un servicio {{< g "tls" "HTTPS" >}} y análisis de TLS.
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
@@ -35,9 +35,9 @@ Estos son los contenidos de las prácticas que se preguntan (no hace falta memor
 - **Hash** (SHA-256 frente a MD5): propiedades, para qué sirve y por qué no es cifrado (3.1).
 - **Cifrado simétrico** (AES) y por qué el modo **ECB** deja ver patrones frente a otros modos (3.2).
 - **Cifrado asimétrico** (RSA, GnuPG): qué se cifra con la clave pública y qué se firma con la privada (3.3).
-- Por qué las contraseñas se guardan con **sal** y un algoritmo con **coste**, y no con un *hash* simple (3.4).
-- Los elementos de una **PKI**: CA, CSR, certificado, cadena de confianza y *subjectAltName* (3.5).
-- Cómo se configura **HTTPS** con Nginx, qué versiones de TLS se permiten y cómo se comprueba con `openssl s_client` (3.6, 3.7).
+- Por qué las contraseñas se guardan con **sal** y un algoritmo con **coste**, y no con un *{{< g "hash" "hash" >}}* simple (3.4).
+- Los elementos de una **{{< g "pki" "PKI" >}}**: CA, CSR, certificado, cadena de confianza y *subjectAltName* (3.5).
+- Cómo se configura **{{< g "tls" "HTTPS" >}}** con Nginx, qué versiones de TLS se permiten y cómo se comprueba con `openssl s_client` (3.6, 3.7).
 - Qué es la **revocación** y qué hace una CRL (3.8).
 - Para qué se usa el cifrado de volúmenes (LUKS2) y la firma de documentos.
 
@@ -48,7 +48,7 @@ Estos son los contenidos de las prácticas que se preguntan (no hace falta memor
 - Gestionar pares de claves, cifrar y firmar con GnuPG, y verificar huellas.
 - Comprobar cómo almacena Linux las contraseñas y por qué importan la sal y el coste del algoritmo.
 - Crear una autoridad de certificación, emitir y revocar certificados.
-- Publicar un servidor web HTTPS con TLS 1.2/1.3 y comprobar su configuración.
+- Publicar un servidor web {{< g "tls" "HTTPS" >}} con TLS 1.2/1.3 y comprobar su configuración.
 
 ## Preparación
 
@@ -94,6 +94,8 @@ mkdir -p ~/ud03 && cd ~/ud03
 
 {{< practica num="3.1" tipo="Guiada" duracion="1 h" nivel="1" ra="RA1:g" entorno="Debian 13 · VirtualBox 7" entrega="salidas de las órdenes" >}}
 
+{{< teoria "3.1" >}}
+
 #### Propiedades de un hash
 
 ```bash
@@ -110,7 +112,7 @@ head -c 100M /dev/urandom | sha256sum
 
 <!-- hint:h1 -->
 {{% details title="💡 Pista" open=false %}}
-`echo` añade un **salto de línea** al final, así que `echo 'hola'` y `printf 'hola'` no producen el mismo hash. Este detalle causa muchos «el hash no coincide» en la vida real: asegúrate siempre de qué bytes estás calculando.
+`echo` añade un **salto de línea** al final, así que `echo 'hola'` y `printf 'hola'` no producen el mismo {{< g "hash" "hash" >}}. Este detalle causa muchos «el hash no coincide» en la vida real: asegúrate siempre de qué bytes estás calculando.
 {{% /details %}}
 
 #### Comparar algoritmos
@@ -157,7 +159,7 @@ Huellas dactilares de la clave primaria: DF9B 9C49 EAA9 2984 3258  9D76 DA87 E80
 ```
 
 > [!NOTE]
-> El aviso «no está certificada» indica que **tú** no has confirmado personalmente esa clave. Comprueba que la huella coincide con la publicada en [debian.org/CD/verify](https://www.debian.org/CD/verify) por un canal distinto (HTTPS).
+> El aviso «no está certificada» indica que **tú** no has confirmado personalmente esa clave. Comprueba que la huella coincide con la publicada en [debian.org/CD/verify](https://www.debian.org/CD/verify) por un canal distinto ({{< g "tls" "HTTPS" >}}).
 
 Simula una manipulación del fichero de hashes:
 
@@ -193,6 +195,8 @@ openssl dgst -sha256 -hmac "$CLAVE" pedido.json      # distinto del original
 ## Práctica 3.2 · Cifrado simétrico
 
 {{< practica num="3.2" tipo="Guiada" duracion="1 h" nivel="2" ra="RA1:g" entorno="Debian 13 · VirtualBox 7" entrega="capturas y análisis del modo ECB" >}}
+
+{{< teoria "3.2" >}}
 
 #### Cifrado con contraseña: OpenSSL, GnuPG y age
 
@@ -288,6 +292,8 @@ En modo CTR, cambiar un byte del cifrado cambia **exactamente ese byte** del tex
 ## Práctica 3.3 · Claves asimétricas, cifrado y firma con GnuPG
 
 {{< practica num="3.3" tipo="Guiada" duracion="1 h" nivel="2" ra="RA2:f" entorno="Debian 13 · VirtualBox 7" entrega="claves, mensaje cifrado y firma verificada" >}}
+
+{{< teoria "3.3" >}}
 
 > [!TIP]
 > **Consejo.** Con GnuPG identifica siempre las claves por su **huella** (`gpg --fingerprint`), no por el nombre. Dos claves pueden llamarse igual. Al importar la clave de otra persona, compara la huella por un canal distinto (por voz, en persona): es el equivalente manual de lo que hace una autoridad de certificación.
@@ -427,6 +433,8 @@ Repite el cifrado y la firma con OpenSSL y claves RSA de 3072 bits (apartados 5.
 
 {{< practica num="3.4" tipo="Guiada" duracion="1 h" nivel="2" ra="RA1:e,g" entorno="Debian 13 · VirtualBox 7" entrega="comparativa de costes y sales" >}}
 
+{{< teoria "3.4" >}}
+
 **Objetivo**: comprobar cómo guarda Linux las contraseñas, por qué la sal y el coste del algoritmo protegen frente al robo del fichero de hashes, y cómo se valora la calidad de una contraseña antes de aceptarla.
 
 #### Formato de `/etc/shadow`
@@ -438,7 +446,7 @@ ls -l /etc/shadow            # ¿quién puede leerlo?
 grep -E '^ENCRYPT_METHOD|^YESCRYPT_COST_FACTOR|^SHA_CRYPT' /etc/login.defs
 ```
 
-Identifica en la línea de `/etc/shadow` el **algoritmo** (`$y$`, `$6$`…), los **parámetros de coste**, la **sal** y el **hash**. Indica qué algoritmo usa tu distribución.
+Identifica en la línea de `/etc/shadow` el **algoritmo** (`$y$`, `$6$`…), los **parámetros de coste**, la **sal** y el **{{< g "hash" "hash" >}}**. Indica qué algoritmo usa tu distribución.
 
 #### El efecto de la sal
 
@@ -498,6 +506,8 @@ sudo userdel -r prueba_ud03; sudo userdel -r prueba_ud03b
 ## Práctica 3.5 · Autoridad de certificación propia
 
 {{< practica num="3.5" tipo="Guiada" duracion="2 h" nivel="3" ra="RA2:f;RA3:c" entorno="Debian 13 · VirtualBox 7" entrega="CA propia y certificados emitidos" >}}
+
+{{< teoria "3.5" >}}
 
 > [!WARNING]
 > **Atención.** La clave privada de la autoridad de certificación (`ca.key`) es el activo más valioso de esta práctica. Debe tener permisos `600`, no estar en el servidor web y, en un entorno real, guardarse **sin conexión**. Quien la tenga puede emitir certificados válidos para cualquier nombre. Aquí la CA es solo de prácticas: no instales su certificado raíz en equipos reales.
@@ -593,7 +603,7 @@ openssl x509 -in certs/ca.crt -noout -subject -issuer -dates -ext basicConstrain
 Observa que en un certificado raíz el **sujeto** y el **emisor** coinciden.
 
 > [!WARNING]
-> La clave privada de la CA es el activo más crítico de una PKI: con ella se pueden emitir certificados válidos para cualquier nombre. En producción se guarda en un HSM o en un equipo desconectado.
+> La clave privada de la CA es el activo más crítico de una {{< g "pki" "PKI" >}}: con ella se pueden emitir certificados válidos para cualquier nombre. En producción se guarda en un HSM o en un equipo desconectado.
 
 <!-- hint:h8 -->
 > [!WARNING]
@@ -638,7 +648,7 @@ scp certs/sad-web.crt certs/ca.crt USUARIO@sad-web:/tmp/
 {{% details title="🔧 Si algo falla" open=false %}}
 - **`TXT_DB error number 2`:** ya existe un certificado emitido con el mismo *subject*. Revoca el anterior o cambia el nombre del *subject*.
 - **`I am unable to access the ./newcerts directory` / `index.txt: No such file`:** falta preparar la estructura de la CA (`index.txt` vacío y `serial` con `1000`). Revisa el apartado 7.1.
-- **El certificado no incluye el nombre:** comprueba con `openssl x509 -in certs/sad-web.crt -noout -ext subjectAltName`. El nombre debe estar en el SAN.
+- **El certificado no incluye el nombre:** comprueba con `openssl x509 -in certs/sad-web.crt -noout -ext subjectAltName`. El nombre debe estar en el {{< g "nas" "SAN" >}}.
 {{% /details %}}
 
 ---
@@ -646,6 +656,8 @@ scp certs/sad-web.crt certs/ca.crt USUARIO@sad-web:/tmp/
 ## Práctica 3.6 · Servidor HTTPS con Nginx
 
 {{< practica num="3.6" tipo="Guiada" duracion="2 h" nivel="2" ra="RA2:f;RA3:c" entorno="Debian 13 · VirtualBox 7" entrega="servidor HTTPS verificado" >}}
+
+{{< teoria "3.6" >}}
 
 #### Instalar Nginx
 
@@ -789,8 +801,10 @@ Para probarlo con un navegador del equipo anfitrión, añade `sad-web.lab` al fi
 
 {{< practica num="3.7" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="2" ra="RA3:c" entorno="Debian 13 · VirtualBox 7" entrega="informe de la configuración TLS" >}}
 
+{{< teoria "3.7" >}}
+
 > [!NOTE]
-> **Comentario.** Analizar la configuración TLS es el equivalente en cifrado a pasar Lynis por un sistema: no demuestra que seas seguro, pero encuentra lo que **has dejado abierto**. Comprueba las tres capas: versiones de protocolo, suites de cifrado y certificado. Anota qué debería cambiar y por qué, no solo la nota que obtienes.
+> **Comentario.** Analizar la configuración {{< g "tls" "TLS" >}} es el equivalente en cifrado a pasar {{< g "lynis" "Lynis" >}} por un sistema: no demuestra que seas seguro, pero encuentra lo que **has dejado abierto**. Comprueba las tres capas: versiones de protocolo, suites de cifrado y certificado. Anota qué debería cambiar y por qué, no solo la nota que obtienes.
 
 #### Con OpenSSL
 
@@ -861,6 +875,8 @@ Puedes analizar de forma pasiva un dominio público con [SSL Labs](https://www.s
 
 {{< practica num="3.8" tipo="Guiada" duracion="1 h" nivel="2" ra="RA2:f" entorno="Debian 13 · VirtualBox 7" entrega="CRL y comprobación de la revocación" >}}
 
+{{< teoria "3.8" >}}
+
 > [!TIP]
 > **Consejo.** Cuando un cliente sigue aceptando un certificado que ya has revocado, no es un fallo de la revocación: **el cliente no consulta la lista**. La CRL es un fichero que hay que publicar y descargar; OCSP es una consulta en línea. En el entorno de prácticas comprueba con `openssl verify -crl_check` que, de hecho, el certificado deja de ser válido cuando se aporta la CRL.
 
@@ -910,7 +926,7 @@ Para comprobar que la revocación surte efecto: `openssl verify -crl_check -CAfi
 1. Compara en una tabla OpenSSL `enc`, GnuPG y age: algoritmos, cifrado autenticado, facilidad de uso.
 2. Investiga qué es un HSM y un TPM y en qué casos usarías cada uno.
 3. Firma un PDF con AutoFirma usando un certificado de pruebas y verifica la firma en VALIDe. Explica qué tipo de firma electrónica (simple, avanzada o cualificada) has generado.
-4. Investiga cómo obtiene una empresa un certificado TLS público con Certbot y el desafío DNS-01.
+4. Investiga cómo obtiene una empresa un certificado {{< g "tls" "TLS" >}} público con Certbot y el desafío DNS-01.
 5. Comprueba si tu cliente OpenSSH usa un intercambio de claves post-cuántico (`ssh -Q kex`, `ssh -v`) y explica qué significa.
 
 ## Preguntas de autoevaluación
@@ -928,7 +944,7 @@ Que contraseñas iguales tengan hashes distintos e impide usar tablas precalcula
 {{% /details %}}
 
 {{% details "4. ¿Qué extensión del certificado comprueba el navegador para el nombre del servidor?" %}}
-La extensión SAN (*Subject Alternative Name*).
+La extensión {{< g "nas" "SAN" >}} (*Subject Alternative Name*).
 {{% /details %}}
 
 {{% details "5. ¿Qué diferencia hay entre `nginx -s reload` / `systemctl reload` y `restart`?" %}}
@@ -944,15 +960,15 @@ Para que nunca tenga que viajar por la red ni salir del equipo que la usa. A la 
 > [!IMPORTANT]
 > Esta tarea **no se entrega ni se puntúa**. Es el ensayo de la parte de esta unidad en la práctica integradora obligatoria **INT-1** ([qué se entrega y cómo se corrige](/guia/practicas-integradoras/)). Hazla para llegar a INT-1 con las piezas montadas; sus conceptos básicos también entran en la prueba de la unidad.
 
-**Supuesto**: la empresa *Construcciones Mediterráneo* necesita publicar internamente su intranet (`intranet.cmed.lab`) y su aplicación de fichajes (`fichajes.cmed.lab`) con HTTPS, y que la dirección pueda enviar documentos firmados y cifrados al departamento jurídico.
+**Supuesto**: la empresa *Construcciones Mediterráneo* necesita publicar internamente su intranet (`intranet.cmed.lab`) y su aplicación de fichajes (`fichajes.cmed.lab`) con {{< g "tls" "HTTPS" >}}, y que la dirección pueda enviar documentos firmados y cifrados al departamento jurídico.
 
 Para comprobar tu trabajo, redacta un informe (no se entrega) con:
 
-1. **Diseño de la PKI**: jerarquía (raíz e intermedia, opcional), algoritmos, validez, custodia de la clave raíz y procedimiento de revocación.
-2. **Implantación**: CA, certificados con SAN para ambos servicios, Nginx con TLS 1.2/1.3, redirección y HSTS. Evidencias de `nginx -t`, `curl -v` y Nmap.
+1. **Diseño de la {{< g "pki" "PKI" >}}**: jerarquía (raíz e intermedia, opcional), algoritmos, validez, custodia de la clave raíz y procedimiento de revocación.
+2. **Implantación**: CA, certificados con {{< g "nas" "SAN" >}} para ambos servicios, Nginx con TLS 1.2/1.3, redirección y HSTS. Evidencias de `nginx -t`, `curl -v` y Nmap.
 3. **Revocación**: revocación de un certificado comprometido, CRL publicada y comprobación con `openssl verify -crl_check`.
 4. **Correo seguro**: procedimiento con GnuPG para que la dirección firme y cifre documentos para jurídico, incluida la verificación de huellas.
-5. **Contraseñas**: algoritmo de hash usado por los servidores y recomendaciones de política.
+5. **Contraseñas**: algoritmo de {{< g "hash" "hash" >}} usado por los servidores y recomendaciones de política.
 6. **Marco legal**: diferencias entre firma simple, avanzada y cualificada y cuál necesitaría la empresa para firmar contratos con clientes.
 
 | Criterio | Peso |

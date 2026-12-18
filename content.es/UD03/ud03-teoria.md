@@ -18,7 +18,7 @@ Cada vez que entras en la web de tu banco, te conectas por SSH a un servidor, pr
 | Que el autor **no pueda negar** lo que firmó (no repudio) | **Firma digital** | Presentar impuestos con certificado |
 | **Acordar** una clave secreta por una red insegura | **Intercambio de claves** (Diffie-Hellman) | El inicio de una conexión HTTPS |
 
-Esta unidad conecta con todas las demás: las copias cifradas ([UD02](/ud02/)), el cifrado de disco y SSH ([UD04](/UD04/)), las VPN y los certificados de cliente ([UD06](/ud06/)) y el *proxy* inverso con TLS ([UD07](/ud07/)).
+Esta unidad conecta con todas las demás: las copias cifradas ([UD02](/ud02/)), el cifrado de disco y SSH ([UD04](/UD04/)), las {{< g "vpn" "VPN" >}} y los certificados de cliente ([UD06](/ud06/)) y el *{{< g "proxy" "proxy" >}}* inverso con {{< g "tls" "TLS" >}} ([UD07](/ud07/)).
 
 {{< ra "RA1:g" "RA2:f" "RA3:c" >}}
 
@@ -50,9 +50,9 @@ Al terminar esta unidad serás capaz de:
 
 - Explicar los conceptos de texto en claro, texto cifrado, clave, algoritmo y criptoanálisis, y el **principio de Kerckhoffs**.
 - Diferenciar la criptografía **simétrica**, la **asimétrica** y los sistemas **híbridos**, y decidir cuál usar en cada caso.
-- Usar **funciones *hash*** y **HMAC** para verificar la integridad, y explicar cómo se almacenan las contraseñas de forma segura.
+- Usar **funciones *{{< g "hash" "hash" >}}*** y **HMAC** para verificar la integridad, y explicar cómo se almacenan las contraseñas de forma segura.
 - Firmar y verificar documentos, y distinguir **cifrar** de **firmar**.
-- Interpretar un **certificado X.509**, explicar el funcionamiento de una **PKI** y montar una autoridad de certificación propia.
+- Interpretar un **certificado X.509**, explicar el funcionamiento de una **{{< g "pki" "PKI" >}}** y montar una autoridad de certificación propia.
 - Describir el funcionamiento de **TLS 1.3**, publicar un servicio HTTPS y comprobar su configuración.
 - Cifrar un volumen de datos con **LUKS2** y gestionar sus claves.
 - Reconocer los algoritmos y protocolos **obsoletos** y explicar la transición a la criptografía **post-cuántica**.
@@ -80,7 +80,7 @@ flowchart LR
     B -->|descifrar con clave| C[Texto en claro]
 ```
 
-Los objetivos que persigue la criptografía son los de la tabla del resumen: **confidencialidad**, **integridad**, **autenticidad** y **no repudio**. Ningún mecanismo los ofrece todos a la vez: por eso se combinan (apartado 7).
+Los objetivos que persigue la criptografía son los de la tabla del resumen: **{{< g "cia" "confidencialidad" >}}**, **integridad**, **autenticidad** y **no repudio**. Ningún mecanismo los ofrece todos a la vez: por eso se combinan (apartado 7).
 
 ### 1.2 Un ejemplo histórico: el cifrado César
 
@@ -278,6 +278,8 @@ Las personas recuerdan **contraseñas**, pero los algoritmos necesitan **claves*
 
 LUKS2 usa Argon2id para proteger sus claves (apartado 8.1).
 
+{{< practicas "ud03/ud03-teoria#2" >}}
+
 ---
 
 ## 3. Criptografía asimétrica
@@ -399,7 +401,7 @@ openssl pkeyutl -decrypt -inkey rsa_privada.pem \
 
 ### 3.5 Intercambio de claves Diffie-Hellman
 
-El protocolo **Diffie-Hellman** (1976) permite que dos partes **acuerden un secreto compartido** a través de una red pública sin enviarlo nunca. Es la base del establecimiento de claves de TLS, SSH, WireGuard e IPsec. Ejemplo con números pequeños:
+El protocolo **Diffie-Hellman** (1976) permite que dos partes **acuerden un secreto compartido** a través de una red pública sin enviarlo nunca. Es la base del establecimiento de claves de TLS, SSH, {{< g "wireguard" "WireGuard" >}} e IPsec. Ejemplo con números pequeños:
 
 ```text
 Parámetros públicos: primo p = 23, generador g = 5
@@ -452,6 +454,8 @@ Así funcionan **TLS**, **SSH**, **OpenPGP/GnuPG**, **S/MIME**, **age** y las **
 
 Copia → simétrica (AES-256-GCM, p. ej. con `age` o `restic`). Enviar una clave a un desconocido → asimétrica (con su clave pública) o intercambio de claves tipo Diffie-Hellman; en la práctica, un sistema híbrido.
 {{% /details %}}
+
+{{< practicas "ud03/ud03-teoria#3" >}}
 
 ---
 
@@ -582,13 +586,15 @@ Los campos numéricos posteriores indican la fecha del último cambio y la polí
 > [!WARNING]
 > **Guardar contraseñas con MD5 o SHA-256 simples es un error grave**, y desarrollar tu propio sistema de contraseñas también. Usa las bibliotecas del sistema o del *framework* con yescrypt, Argon2id o bcrypt.
 
+{{< practicas "ud03/ud03-teoria#4" >}}
+
 ---
 
 ## 5. Firma digital y marco legal
 
 ### 5.1 Funcionamiento
 
-La **firma digital** usa la criptografía asimétrica «al revés»: se **firma con la clave privada** y **cualquiera verifica con la clave pública**. No se firma el documento entero sino su *hash*:
+La **{{< g "firma" "firma digital" >}}** usa la {{< g "asimetrica" "criptografía asimétrica" >}} «al revés»: se **firma con la clave privada** y **cualquiera verifica con la clave pública**. No se firma el documento entero sino su *{{< g "hash" "hash" >}}*:
 
 ```mermaid
 flowchart LR
@@ -612,7 +618,7 @@ flowchart LR
 | **Autenticidad** | Solo el dueño de la clave privada pudo generar la firma |
 | **No repudio** | El firmante no puede negar haber firmado (si su clave privada estaba bajo su control exclusivo) |
 
-La firma **no** proporciona confidencialidad: el documento firmado se puede leer. Si hace falta, se **firma y además se cifra**.
+La firma **no** proporciona {{< g "cia" "confidencialidad" >}}: el documento firmado se puede leer. Si hace falta, se **firma y además se cifra**.
 
 | Objetivo | Clave del **emisor** | Clave del **receptor** | Propiedad |
 |---|---|---|---|
@@ -680,6 +686,8 @@ En España los medios habituales son:
 
 Formatos de firma de documentos: **PAdES** (PDF), **XAdES** (XML, factura electrónica) y **CAdES** (cualquier fichero). Para un contrato con clientes externos que deba tener plena validez, la firma **cualificada** (o una avanzada con certificado cualificado y política acordada) es lo adecuado; la firma con una CA propia sirve para **uso interno** y no es reconocida por terceros.
 
+{{< practicas "ud03/ud03-teoria#5" >}}
+
 ---
 
 ## 6. Certificados digitales y PKI
@@ -720,11 +728,11 @@ openssl s_client -connect www.boe.es:443 -servername www.boe.es </dev/null 2>/de
   | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
 ```
 
-- `s_client` abre una conexión TLS como lo haría un navegador; `-servername` envía el nombre del servidor (SNI), necesario cuando un servidor aloja varios dominios.
+- `s_client` abre una conexión {{< g "tls" "TLS" >}} como lo haría un navegador; `-servername` envía el nombre del servidor (SNI), necesario cuando un servidor aloja varios dominios.
 - `x509 -noout` muestra campos del certificado sin imprimir el certificado codificado; `-ext` selecciona extensiones.
 
 > [!TIP]
-> **Consejo.** Para inspeccionar un certificado sin abrir un navegador usa `openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName`. Fíjate en cuatro cosas: **quién lo emitió**, **para qué nombres es válido** (SAN; el campo CN ya no basta), **cuándo caduca** y **para qué se puede usar**. Un certificado perfecto pero emitido para otro nombre da el mismo error que uno caducado.
+> **Consejo.** Para inspeccionar un certificado sin abrir un navegador usa `openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName`. Fíjate en cuatro cosas: **quién lo emitió**, **para qué nombres es válido** ({{< g "nas" "SAN" >}}; el campo CN ya no basta), **cuándo caduca** y **para qué se puede usar**. Un certificado perfecto pero emitido para otro nombre da el mismo error que uno caducado.
 
 ### 6.3 Autoridades de certificación y cadena de confianza
 
@@ -748,7 +756,7 @@ trust list | head                  # AlmaLinux / Rocky (p11-kit)
 
 ### 6.4 Infraestructura de clave pública (PKI)
 
-Una **PKI** es el conjunto de hardware, software, personas, políticas y procedimientos necesarios para crear, gestionar, distribuir, usar, almacenar y revocar certificados.
+Una **{{< g "pki" "PKI" >}}** es el conjunto de hardware, software, personas, políticas y procedimientos necesarios para crear, gestionar, distribuir, usar, almacenar y revocar certificados.
 
 | Componente | Función |
 |---|---|
@@ -834,13 +842,15 @@ Un certificado se **revoca** antes de su caducidad si se compromete la clave pri
 
 La tendencia actual es combinar certificados de **corta duración** con CRL: Let's Encrypt, por ejemplo, dejó de ofrecer OCSP en 2025 y publica CRL. **Un servidor no consulta por sí mismo si su certificado está revocado**: la comprobación la hacen los clientes, de ahí la importancia de distribuir la CRL.
 
+{{< practicas "ud03/ud03-teoria#6" >}}
+
 ---
 
 ## 7. Protocolos seguros: TLS, HTTPS y ACME
 
 ### 7.1 TLS
 
-**TLS** (*Transport Layer Security*) protege las comunicaciones sobre TCP. Proporciona **confidencialidad** (cifrado simétrico), **integridad** (AEAD) y **autenticación** del servidor (y opcionalmente del cliente) mediante certificados. **HTTPS** es HTTP sobre TLS (puerto 443).
+**TLS** (*Transport Layer Security*) protege las comunicaciones sobre TCP. Proporciona **confidencialidad** ({{< g "simetrica" "cifrado simétrico" >}}), **integridad** (AEAD) y **autenticación** del servidor (y opcionalmente del cliente) mediante certificados. **HTTPS** es HTTP sobre TLS (puerto 443).
 
 | Versión | Estado |
 |---|---|
@@ -907,7 +917,7 @@ Buenas prácticas de un servidor HTTPS:
 
 ### 7.4 Otros protocolos seguros y sus equivalentes inseguros
 
-RA3.c pide identificar los protocolos seguros y sus ámbitos de uso. Estos protocolos se configuran en la [UD04](/UD04/) (SSH) y la [UD06](/ud06/) (acceso remoto y VPN).
+RA3.c pide identificar los protocolos seguros y sus ámbitos de uso. Estos protocolos se configuran en la [UD04](/UD04/) (SSH) y la [UD06](/ud06/) (acceso remoto y {{< g "vpn" "VPN" >}}).
 
 | Inseguro (texto en claro) | Seguro | Ámbito | Puerto seguro |
 |---|---|---|---|
@@ -942,6 +952,8 @@ systemctl list-timers | grep certbot           # temporizador systemd que renuev
 ```
 
 Let's Encrypt **no sirve en un entorno de prácticas sin dominio público**, ni para dominios internos como `.internal`: allí se usa una **CA propia** (prácticas 3.5 y 3.6). Si una organización quiere automatización también dentro, puede desplegar una CA interna con soporte ACME (por ejemplo `step-ca`, de Smallstep, software libre): el mismo protocolo, otra autoridad.
+
+{{< practicas "ud03/ud03-teoria#7" >}}
 
 ---
 
@@ -1009,7 +1021,7 @@ En la [práctica 3.9](/ud03/ud03-practicas/) cifras el volumen de los **datos cl
 | Servicios web y balanceadores | TLS en Nginx, HAProxy | UD03, [UD07](/ud07/) |
 
 > [!WARNING]
-> **Atención.** El cifrado de disco solo protege mientras **no pierdas la clave**. En un volumen LUKS, si se daña la cabecera, los datos son irrecuperables aunque recuerdes la contraseña. Guarda una copia de la cabecera (`cryptsetup luksHeaderBackup`) **fuera** del equipo cifrado y custodia la frase de paso en un gestor de contraseñas o un sobre sellado. Haz una prueba de recuperación como parte de la práctica.
+> **Atención.** El cifrado de disco solo protege mientras **no pierdas la clave**. En un volumen {{< g "luks" "LUKS" >}}, si se daña la cabecera, los datos son irrecuperables aunque recuerdes la contraseña. Guarda una copia de la cabecera (`cryptsetup luksHeaderBackup`) **fuera** del equipo cifrado y custodia la frase de paso en un gestor de contraseñas o un sobre sellado. Haz una prueba de recuperación como parte de la práctica.
 
 ### 8.4 Gestión de claves
 
@@ -1045,6 +1057,8 @@ openssl rand -base64 15     # contraseña aleatoria de 20 caracteres
 | Claves SSH | **Ed25519** | DSA, RSA < 3072 bits |
 
 Fuentes: guías **CCN-STIC** (en especial la de criptología de empleo en el ENS), recomendaciones del NIST y de ENISA. Revisa siempre la versión vigente: las recomendaciones cambian con el tiempo.
+
+{{< practicas "ud03/ud03-teoria#8" >}}
 
 ---
 

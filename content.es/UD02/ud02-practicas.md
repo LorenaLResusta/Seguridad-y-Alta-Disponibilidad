@@ -8,7 +8,7 @@ bookToc: true
 
 {{< ra "RA1:a,b,g" "RA6:b,f,i" >}}
 
-En estas prácticas aplicas la [teoría de la UD02](/ud02/ud02-teoria/) en un entorno de prácticas virtual aislado: provocas un **corte eléctrico**, un **disco averiado** y un ***ransomware*** simulado, y compruebas que sabes **recuperar** el servicio y los datos. Cada práctica de fallo incluye la prueba explícita del fallo y la verificación de la recuperación.
+En estas prácticas aplicas la [teoría de la UD02](/ud02/ud02-teoria/) en un entorno de prácticas virtual aislado: provocas un **corte eléctrico**, un **disco averiado** y un ***{{< g "ransomware" "ransomware" >}}*** simulado, y compruebas que sabes **recuperar** el servicio y los datos. Cada práctica de fallo incluye la prueba explícita del fallo y la verificación de la recuperación.
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
@@ -22,7 +22,7 @@ En estas prácticas aplicas la [teoría de la UD02](/ud02/ud02-teoria/) en un en
 | **Total** | | | **9 h** | |
 
 > [!CAUTION]
-> Las prácticas de RAID, LVM y borrado seguro **destruyen** datos de los dispositivos indicados. Hazlas solo en los discos virtuales creados para ello y comprueba siempre el nombre del dispositivo con `lsblk` antes de ejecutar una orden. Haz una **instantánea** de cada máquina virtual antes de empezar cada práctica.
+> Las prácticas de {{< g "raid" "RAID" >}}, {{< g "lvm" "LVM" >}} y borrado seguro **destruyen** datos de los dispositivos indicados. Hazlas solo en los discos virtuales creados para ello y comprueba siempre el nombre del dispositivo con `lsblk` antes de ejecutar una orden. Haz una **instantánea** de cada máquina virtual antes de empezar cada práctica.
 
 > [!IMPORTANT]
 > **Estas prácticas no se entregan.** Sirven para aprender haciendo en el entorno de prácticas. Pero los **conceptos básicos y las órdenes principales** que aparecen en ellas **entran en la prueba teórico-práctica de la unidad**, así que conviene haberlas hecho. Lo único entregable del módulo son las [dos prácticas integradoras](/guia/practicas-integradoras/); esta unidad contribuye a **INT-1**.
@@ -31,12 +31,12 @@ En estas prácticas aplicas la [teoría de la UD02](/ud02/ud02-teoria/) en un en
 
 Estos son los contenidos de las prácticas que se preguntan (no hace falta memorizar comandos largos, sí saber **qué hacen y cómo interpretar su resultado**):
 
-- Estados de un **SAI/UPS** (en línea, en batería, batería baja) y qué debe hacer el servidor en cada uno (2.1).
-- **Niveles RAID** (0, 1, 5, 6 y 10): capacidad útil, discos que tolera perder y cuándo elegir cada uno. Leer `/proc/mdstat` y reconocer un RAID degradado (2.2).
-- Para qué sirven las **instantáneas LVM** y por qué una copia coherente necesita una instantánea (2.3).
+- Estados de un **{{< g "sai" "SAI" >}}/UPS** (en línea, en batería, batería baja) y qué debe hacer el servidor en cada uno (2.1).
+- **Niveles {{< g "raid" "RAID" >}}** (0, 1, 5, 6 y 10): capacidad útil, discos que tolera perder y cuándo elegir cada uno. Leer `/proc/mdstat` y reconocer un RAID degradado (2.2).
+- Para qué sirven las **instantáneas {{< g "lvm" "LVM" >}}** y por qué una copia coherente necesita una instantánea (2.3).
 - Diferencia entre copia **completa, incremental y diferencial**, y qué hace `rsync` (2.4).
 - Qué ofrece `restic` (cifrado, deduplicación, instantáneas) y cómo se **restaura** y se comprueba una copia (2.5).
-- **RPO y RTO**: definirlos, calcularlos a partir de la frecuencia de copia y del tiempo de restauración medido.
+- **{{< g "rpo" "RPO" >}} y RTO**: definirlos, calcularlos a partir de la frecuencia de copia y del tiempo de restauración medido.
 - La regla de copias **3-2-1** y por qué una copia no probada no es una copia.
 - Diferencia entre borrar, **borrar de forma segura** (`shred`) y cifrar el disco (LUKS2) (2.6).
 
@@ -107,13 +107,15 @@ Rutas distintas a Debian: `/etc/ups/` en lugar de `/etc/nut/`, `/etc/mdadm.conf`
 
 {{< practica num="2.1" tipo="Guiada" duracion="1 h" nivel="2" ra="RA6: b" entorno="Debian 13 · NUT 2.8" entrega="capturas del registro con los tres estados" >}}
 
+{{< teoria "2.1" >}}
+
 #### Objetivo
 
-Comprobar que un servidor se apaga de forma **ordenada** cuando el SAI informa de batería baja, sin necesidad de un SAI real, y reconocer los estados `OL`, `OB` y `LB`.
+Comprobar que un servidor se apaga de forma **ordenada** cuando el {{< g "sai" "SAI" >}} informa de batería baja, sin necesidad de un SAI real, y reconocer los estados `OL`, `OB` y `LB`.
 
 #### Contexto
 
-Un corte de luz en mitad de una escritura puede corromper el sistema de ficheros (le ocurrió a la asesoría del supuesto de la teoría). El SAI da minutos de autonomía; **NUT** (*Network UPS Tools*) es el software que lee el estado del SAI y ordena al servidor apagarse antes de que se agote la batería. El *driver* `dummy-ups` lee el estado de un fichero de texto, de modo que el corte eléctrico se simula editando ese fichero. Ciclo: *amenaza* (corte) → *vulnerabilidad* (servidor sin apagado ordenado) → *fallo provocado* → *detección* (`upsmon`) → *mitigación* (apagado ordenado) → *comprobación* (registro).
+Un corte de luz en mitad de una escritura puede corromper el sistema de ficheros (le ocurrió a la asesoría del supuesto de la teoría). El SAI da minutos de autonomía; **NUT** (*Network UPS Tools*) es el software que lee el estado del SAI y ordena al servidor apagarse antes de que se agote la batería. El *driver* `dummy-ups` lee el estado de un fichero de texto, de modo que el corte eléctrico se simula editando ese fichero. Ciclo: *{{< g "amenaza" "amenaza" >}}* (corte) → *vulnerabilidad* (servidor sin apagado ordenado) → *fallo provocado* → *detección* (`upsmon`) → *mitigación* (apagado ordenado) → *comprobación* (registro).
 
 #### Requisitos previos
 
@@ -257,7 +259,7 @@ NUT espera a `LB` porque el objetivo es **aprovechar toda la autonomía** posibl
 
 #### Consideraciones de seguridad
 
-`upsd` escucha por defecto solo en `localhost`; no lo expongas a la red sin restringir el acceso con el cortafuegos. Las contraseñas de `upsd.users` se guardan en claro: por eso el fichero es `640` y la contraseña debe ser distinta en producción. Un `SHUTDOWNCMD` mal probado puede apagar un servidor por error: prueba siempre primero con `logger`.
+`upsd` escucha por defecto solo en `localhost`; no lo expongas a la red sin restringir el acceso con el {{< g "firewall" "cortafuegos" >}}. Las contraseñas de `upsd.users` se guardan en claro: por eso el fichero es `640` y la contraseña debe ser distinta en producción. Un `SHUTDOWNCMD` mal probado puede apagar un servidor por error: prueba siempre primero con `logger`.
 
 #### Ampliación
 
@@ -269,16 +271,18 @@ Configura un segundo servidor (`srv-copias`) como `secondary` de `srv-ficheros` 
 
 {{< practica num="2.2" tipo="Guiada" duracion="2 h" nivel="2" ra="RA6: b, f" entorno="Debian 13 · mdadm" entrega="informe con salidas de /proc/mdstat antes, durante y después" >}}
 
+{{< teoria "2.2" >}}
+
 > [!TIP]
 > **Consejo.** Para simular un fallo de disco sin romper nada, usa primero la orden de marcado de fallo de `mdadm` sobre un miembro y observa cómo cambia `/proc/mdstat`. Es un fallo *lógico* y reversible. Haz una instantánea de la máquina virtual antes: si el conjunto se queda inconsistente, vuelves atrás en segundos y no pierdes la sesión de prácticas.
 
 #### Objetivo
 
-Identificar los dispositivos de almacenamiento, consultar su estado de salud, y crear, supervisar y reparar un **RAID 5 por software con disco de reserva** (*hot spare*), demostrando que los datos sobreviven a la avería de un disco.
+Identificar los dispositivos de almacenamiento, consultar su estado de salud, y crear, supervisar y reparar un **{{< g "raid" "RAID" >}} 5 por software con disco de reserva** (*hot spare*), demostrando que los datos sobreviven a la avería de un disco.
 
 #### Contexto
 
-Los discos se averían y, si los datos viven en uno solo, esa avería es una pérdida. RAID 5 reparte los datos y la paridad entre varios discos y tolera la pérdida de uno; el disco de reserva inicia la reconstrucción automáticamente. Ciclo: *amenaza* (avería de un disco) → *vulnerabilidad* (datos en un único disco) → *fallo provocado* (`--fail`) → *detección* (`/proc/mdstat`, `mdadm --monitor`) → *mitigación* (RAID 5 + reserva) → *comprobación* (datos íntegros y array reconstruido). Es el almacenamiento redundante de `srv-ficheros` que se amplía en la [UD07](/ud07/).
+Los discos se averían y, si los datos viven en uno solo, esa avería es una pérdida. RAID 5 reparte los datos y la paridad entre varios discos y tolera la pérdida de uno; el disco de reserva inicia la reconstrucción automáticamente. Ciclo: *{{< g "amenaza" "amenaza" >}}* (avería de un disco) → *vulnerabilidad* (datos en un único disco) → *fallo provocado* (`--fail`) → *detección* (`/proc/mdstat`, `mdadm --monitor`) → *mitigación* (RAID 5 + reserva) → *comprobación* (datos íntegros y array reconstruido). Es el almacenamiento redundante de `srv-ficheros` que se amplía en la [UD07](/ud07/).
 
 #### Requisitos previos
 
@@ -433,7 +437,7 @@ Los discos se averían y, si los datos viven en uno solo, esa avería es una pé
 **Análisis.** (1) ¿Por qué la capacidad útil es de unos 2 GB con tres discos de 1 GB? (2) ¿Qué ventaja ha aportado el disco de reserva? (3) ¿Qué habría pasado sin él si fallase un segundo disco durante la sustitución? (4) Explica con un ejemplo por qué este RAID no sustituye a una copia de seguridad.
 
 {{% details title="Pista" %}}
-Piensa en el *peor momento posible*: ¿qué pasaría si falla otro disco justo durante la reconstrucción? ¿Y si un *ransomware* cifra los datos? ¿Los protege el RAID? Relaciónalo con la regla 3-2-1-1-0.
+Piensa en el *peor momento posible*: ¿qué pasaría si falla otro disco justo durante la reconstrucción? ¿Y si un *{{< g "ransomware" "ransomware" >}}* cifra los datos? ¿Los protege el RAID? Relaciónalo con la {{< g "321" "regla 3-2-1" >}}-1-0.
 {{% /details %}}
 
 {{% details title="Solución" %}}
@@ -474,9 +478,11 @@ Compara en una tabla RAID 1, RAID 5, RAID 6 y RAID 10 para un servidor de base d
 
 {{< practica num="2.3" tipo="Guiada" duracion="1 h" nivel="2" ra="RA1: a; RA6: f" entorno="Debian 13 · LVM2 · GNU tar" entrega="salidas de lvs y de la restauración de la cadena" >}}
 
+{{< teoria "2.3" >}}
+
 #### Objetivo
 
-Usar **instantáneas LVM** para obtener copias coherentes de un volumen en uso y realizar copias **completas e incrementales** con `tar`, restaurando la cadena completa.
+Usar **instantáneas {{< g "lvm" "LVM" >}}** para obtener copias coherentes de un volumen en uso y realizar copias **completas e {{< g "incremental" "incrementales" >}}** con `tar`, restaurando la cadena completa.
 
 #### Contexto
 
@@ -491,7 +497,7 @@ Copiar ficheros mientras una aplicación los modifica puede producir una copia i
 
 {{% steps %}}
 
-1. **Convierte el RAID en volumen físico LVM.** Esta operación **borra** el sistema de ficheros de `/dev/md0`: los datos se regeneran al final.
+1. **Convierte el {{< g "raid" "RAID" >}} en volumen físico LVM.** Esta operación **borra** el sistema de ficheros de `/dev/md0`: los datos se regeneran al final.
 
    > [!WARNING]
    > Haz antes una copia de los datos de prueba o vuelve a ejecutarlos después. Deja espacio libre en el grupo de volúmenes para las instantáneas.
@@ -616,6 +622,8 @@ Haz una copia **diferencial** (nuevo `.snar` copiado del nivel 0 antes de cada e
 
 {{< practica num="2.4" tipo="Autónoma" duracion="1 h" nivel="2" ra="RA1: a" entorno="Debian 13 · rsync · OpenSSH" entrega="script, salida de du/ls -li y restauración de un fichero" >}}
 
+{{< teoria "2.4" >}}
+
 > [!NOTE]
 > **Comentario.** `rsync` es muy eficiente porque solo transfiere las diferencias, pero eso no lo convierte en una copia con historial: si copias un fichero corrupto o borras algo por error, la siguiente sincronización lo replica. Por eso esta práctica usa enlaces duros para conservar versiones anteriores. Compáralo mentalmente con `restic`, que sí guarda instantáneas.
 
@@ -625,7 +633,7 @@ Implantar una copia diaria remota con **historial** mediante `rsync --link-dest`
 
 #### Contexto
 
-`rsync` transfiere solo las diferencias. Con `--link-dest`, cada carpeta diaria parece una copia completa pero los ficheros sin cambios son **enlaces duros** al mismo dato, de modo que se conserva el historial ocupando poco espacio. Esta copia se hace a otro equipo (`srv-copias`), requisito de la regla 3-2-1-1-0.
+`rsync` transfiere solo las diferencias. Con `--link-dest`, cada carpeta diaria parece una copia completa pero los ficheros sin cambios son **enlaces duros** al mismo dato, de modo que se conserva el historial ocupando poco espacio. Esta copia se hace a otro equipo (`srv-copias`), requisito de la {{< g "321" "regla 3-2-1" >}}-1-0.
 
 #### Requisitos previos
 
@@ -732,13 +740,15 @@ Programa el script con un temporizador de systemd (como el de la práctica 2.5) 
 
 {{< practica num="2.5" tipo="Reto" duracion="2 h" nivel="3" ra="RA1: a, g" entorno="Debian 13 · restic 0.18" entrega="informe con tiempos medidos y comparación con el RTO" >}}
 
+{{< teoria "2.5" >}}
+
 #### Objetivo
 
-Implantar copias **cifradas y deduplicadas** con `restic`, automatizarlas, simular un *ransomware* en el entorno de prácticas, **detectarlo y recuperar** los datos midiendo el tiempo frente al RTO.
+Implantar copias **cifradas y deduplicadas** con `restic`, automatizarlas, simular un *{{< g "ransomware" "ransomware" >}}* en el entorno de prácticas, **detectarlo y recuperar** los datos midiendo el tiempo frente al {{< g "rpo" "RTO" >}}.
 
 #### Contexto
 
-`restic` guarda copias cifradas (el servidor de copias no ve el contenido), con deduplicación e historial. Ciclo: *amenaza* (*ransomware*) → *vulnerabilidad* (datos solo en el servidor) → *ataque* (cifrado masivo simulado) → *detección* (ficheros ilegibles, extensión nueva, nota de rescate) → *mitigación* (restauración desde `restic`) → *comprobación* (hashes y tiempo de recuperación frente al RTO). Se espera que diseñes el orden de la respuesta; las pistas están al final.
+`restic` guarda copias cifradas (el servidor de copias no ve el contenido), con deduplicación e historial. Ciclo: *{{< g "amenaza" "amenaza" >}}* (*ransomware*) → *vulnerabilidad* (datos solo en el servidor) → *ataque* (cifrado masivo simulado) → *detección* (ficheros ilegibles, extensión nueva, nota de rescate) → *mitigación* (restauración desde `restic`) → *comprobación* (hashes y tiempo de recuperación frente al RTO). Se espera que diseñes el orden de la respuesta; las pistas están al final.
 
 #### Requisitos previos
 
@@ -902,17 +912,19 @@ Orden recomendado: (1) **aislar** (parar el temporizador y desconectar la red si
 
 #### Consideraciones de seguridad
 
-La contraseña del repositorio es el único modo de leer las copias: guárdala fuera del servidor y protege el fichero con permisos `600`. El equipo origen **no debe poder borrar** el histórico: valora `--append-only`, modelo *pull* o copias inmutables (regla 3-2-1-**1**-0). Una copia no restaurada nunca está comprobada: restaura en una carpeta temporal con regularidad.
+La contraseña del repositorio es el único modo de leer las copias: guárdala fuera del servidor y protege el fichero con permisos `600`. El equipo origen **no debe poder borrar** el histórico: valora `--append-only`, modelo *pull* o copias inmutables ({{< g "321" "regla 3-2-1" >}}-**1**-0). Una copia no restaurada nunca está comprobada: restaura en una carpeta temporal con regularidad.
 
 #### Ampliación
 
-Sustituye `restic` por BorgBackup y compara tiempos y tamaño (teoría 8.4). Calcula el tiempo de restauración de 1 TB desde la nube con 300 Mbit/s y desde un NAS local con 1 Gbit/s, e indica qué implica para el RTO. Investiga qué es una copia **inmutable** (S3 Object Lock) y en qué se diferencia de una copia desconectada. Investiga cómo se hace una copia del estado del sistema en Windows Server con `wbadmin` y qué papel tiene VSS.
+Sustituye `restic` por BorgBackup y compara tiempos y tamaño (teoría 8.4). Calcula el tiempo de restauración de 1 TB desde la nube con 300 Mbit/s y desde un {{< g "nas" "NAS" >}} local con 1 Gbit/s, e indica qué implica para el RTO. Investiga qué es una copia **inmutable** (S3 Object Lock) y en qué se diferencia de una copia desconectada. Investiga cómo se hace una copia del estado del sistema en Windows Server con `wbadmin` y qué papel tiene VSS.
 
 ---
 
 ## Práctica 2.6 · Borrado seguro de soportes
 
 {{< practica num="2.6" tipo="Guiada" duracion="1 h" nivel="1" ra="RA1: b, g" entorno="Debian 13 · shred · cryptsetup (LUKS2)" entrega="resultados de las tres pruebas y procedimiento de retirada" >}}
+
+{{< teoria "2.6" >}}
 
 > [!WARNING]
 > **Atención.** El borrado por sobrescritura (`shred`, `dd`) es fiable en discos magnéticos, pero **no garantiza** el borrado en SSD ni en sistemas de ficheros con registro o copia al escribir, porque el controlador remapea los bloques. En un SSD se usa la orden de borrado del propio dispositivo o, mejor, **cifrado de disco desde el principio** y destrucción de la clave. Practica solo sobre ficheros o discos virtuales del entorno de prácticas.
@@ -927,7 +939,7 @@ Al borrar un fichero con `rm` solo se libera el espacio; los datos permanecen en
 
 #### Requisitos previos
 
-- `srv-ficheros` con `cryptsetup` instalado. Tener presente que LUKS se estudia a fondo en la UD04.
+- `srv-ficheros` con `cryptsetup` instalado. Tener presente que {{< g "luks" "LUKS" >}} se estudia a fondo en la UD04.
 
 #### Desarrollo
 
@@ -1022,7 +1034,7 @@ Investiga `nvme format` y `hdparm --security-erase` para un borrado real de SSD 
 ---
 
 > [!TIP]
-> **Consejo.** Cuando termines, comprueba tu trabajo con una sola pregunta: *«si mañana desaparece este servidor, ¿puedo demostrar con una prueba reciente que recupero los datos, cuánto tiempo tardo y cuánta información pierdo?»*. Si la respuesta es sí, has cumplido el objetivo de la unidad. Ese razonamiento (RTO y RPO medidos) es el que se pregunta en la prueba.
+> **Consejo.** Cuando termines, comprueba tu trabajo con una sola pregunta: *«si mañana desaparece este servidor, ¿puedo demostrar con una prueba reciente que recupero los datos, cuánto tiempo tardo y cuánta información pierdo?»*. Si la respuesta es sí, has cumplido el objetivo de la unidad. Ese razonamiento ({{< g "rpo" "RTO" >}} y RPO medidos) es el que se pregunta en la prueba.
 
 ## Tarea de repaso del proyecto (no se entrega)
 
@@ -1037,7 +1049,7 @@ Elabora el **plan de almacenamiento y copias** de [Mediterránea Dental](/guia/p
 
 #### Contexto
 
-El servidor de ficheros guarda los historiales clínicos (datos de salud, categoría especial del RGPD), citas y facturación. La dirección fija un **RPO de 4 horas y un RTO de 8 horas** para los ficheros clínicos, y de **1 hora / 4 horas** para la base de datos de gestión. La clínica no tiene copias verificadas y ha motivado el encargo el *ransomware* sufrido por otra clínica del sector.
+El servidor de ficheros guarda los historiales clínicos (datos de salud, categoría especial del RGPD), citas y facturación. La dirección fija un **{{< g "rpo" "RPO" >}} de 4 horas y un RTO de 8 horas** para los ficheros clínicos, y de **1 hora / 4 horas** para la base de datos de gestión. La clínica no tiene copias verificadas y ha motivado el encargo el *{{< g "ransomware" "ransomware" >}}* sufrido por otra clínica del sector.
 
 #### Requisitos previos
 
@@ -1047,7 +1059,7 @@ Prácticas 2.1 a 2.6 realizadas en el entorno de prácticas.
 
 {{% steps %}}
 
-1. **Diseño**: esquema del almacenamiento con el nivel RAID justificado, SAI dimensionado y ubicación de las copias, con un diagrama de la solución.
+1. **Diseño**: esquema del almacenamiento con el nivel {{< g "raid" "RAID" >}} justificado, {{< g "sai" "SAI" >}} dimensionado y ubicación de las copias, con un diagrama de la solución.
 2. **Política de copias**: qué se copia, cuándo, tipo, retención, cifrado, ubicaciones según 3-2-1-1-0, verificación y responsables, coherente con los RPO/RTO.
 3. **Implantación en el entorno de prácticas** con evidencias: RAID funcionando, fallo y reconstrucción, copias automáticas con `restic` y NUT configurado.
 4. **Prueba de recuperación**: restauración tras el *ransomware* simulado, con tiempos medidos y comparación con el RTO.

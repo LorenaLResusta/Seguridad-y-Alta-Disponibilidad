@@ -8,16 +8,16 @@ bookToc: true
 
 ## Resumen del tema
 
-Un servidor recién instalado **no es un servidor seguro**. Las instalaciones por defecto priorizan la comodidad: traen servicios que nadie ha pedido, aceptan contraseñas débiles, no filtran el tráfico y no guardan los registros que harían falta para investigar un incidente. **Fortificar** (en inglés, *hardening* o bastionado) es el proceso de **reducir la superficie de ataque** de un equipo: eliminar lo que no se necesita, restringir lo que sí se necesita y vigilar lo que queda.
+Un servidor recién instalado **no es un servidor seguro**. Las instalaciones por defecto priorizan la comodidad: traen servicios que nadie ha pedido, aceptan contraseñas débiles, no filtran el tráfico y no guardan los registros que harían falta para investigar un incidente. **Fortificar** (en inglés, *{{< g "hardening" "hardening" >}}* o bastionado) es el proceso de **reducir la superficie de ataque** de un equipo: eliminar lo que no se necesita, restringir lo que sí se necesita y vigilar lo que queda.
 
 En esta unidad aprendes a hacerlo sobre un servidor Linux (Debian 13 «trixie» como sistema de referencia, con las diferencias para AlmaLinux 10) y sobre Windows Server 2025. El hilo conductor es el ciclo defensivo que seguirás en todas las prácticas:
 
 **amenaza → vulnerabilidad → ataque → detección → mitigación → comprobación**
 
-Primero se entiende **qué amenaza** al sistema y cómo es un ataque por dentro (*Cyber Kill Chain*, MITRE ATT&CK); después se controla **quién entra** (autenticación, MFA, permisos, `sudo`), se **reduce lo expuesto** (arranque, servicios, cortafuegos, SSH, actualizaciones), se **confina y vigila** lo que queda (SELinux/AppArmor, antimalware, integridad, auditoría) y, si algo falla, se **responde** con método (análisis forense). Todo se mide: antes y después de cada cambio, con herramientas como Lynis u OpenSCAP.
+Primero se entiende **qué amenaza** al sistema y cómo es un ataque por dentro (*Cyber Kill Chain*, MITRE ATT&CK); después se controla **quién entra** (autenticación, {{< g "mfa" "MFA" >}}, permisos, `sudo`), se **reduce lo expuesto** (arranque, servicios, {{< g "firewall" "cortafuegos" >}}, SSH, actualizaciones), se **confina y vigila** lo que queda ({{< g "selinux" "SELinux" >}}/AppArmor, antimalware, integridad, auditoría) y, si algo falla, se **responde** con método ({{< g "forense" "análisis forense" >}}). Todo se mide: antes y después de cada cambio, con herramientas como {{< g "lynis" "Lynis" >}} u OpenSCAP.
 
 > [!NOTE]
-> Esta unidad es la primera del bloque de **seguridad activa** y es la más extensa del módulo (22 h). En el proyecto transversal [Mediterránea Dental](/guia/proyecto-clinica/) aplicarás todo a `srv-gestion`, el servidor con los historiales clínicos (datos de salud, categoría especial del RGPD). Lo que fortificas aquí se complementa con la [seguridad en redes (UD05)](/ud05/ud05-teoria/), el perímetro (UD06) y la alta disponibilidad (UD07).
+> Esta unidad es la primera del bloque de **seguridad activa** y es la más extensa del módulo (22 h). En el proyecto transversal [Mediterránea Dental](/guia/proyecto-clinica/) aplicarás todo a `srv-gestion`, el servidor con los historiales clínicos (datos de salud, categoría especial del RGPD). Lo que fortificas aquí se complementa con la [seguridad en redes (UD05)](/ud05/ud05-teoria/), el perímetro (UD06) y la {{< g "alta" "alta disponibilidad" >}} (UD07).
 
 {{< ra "RA1:c,e,f,i" "RA2:a,b,c,d,e,h" "RA7:b" >}}
 
@@ -49,13 +49,13 @@ Primero se entiende **qué amenaza** al sistema y cómo es un ataque por dentro 
 
 Al terminar esta unidad serás capaz de:
 
-- Explicar qué es la superficie de ataque y aplicar los principios de mínimo privilegio, mínima exposición y defensa en profundidad (RA2.h).
+- Explicar qué es la superficie de ataque y aplicar los principios de {{< g "sudo" "mínimo privilegio" >}}, mínima exposición y defensa en profundidad (RA2.h).
 - Clasificar las amenazas lógicas y describir la anatomía de un ataque con la *Cyber Kill Chain* y MITRE ATT&CK, relacionando cada fase con medidas preventivas y paliativas (RA2.a, RA2.c).
 - Adoptar una política de contraseñas razonada y valorar el uso de MFA y de sistemas biométricos con sus tasas FAR/FRR (RA1.e, RA1.f).
 - Gestionar usuarios, permisos, ACL y `sudo` con el mínimo privilegio (RA7.b).
 - Fortificar el arranque, los servicios, el cortafuegos local y el acceso SSH de un servidor, y comprobar el resultado desde fuera con Nmap (RA2.h).
 - Verificar el origen del software y el estado de actualización de un equipo (RA2.b).
-- Confinar procesos con SELinux o AppArmor, detectar *malware* y cambios no autorizados (ClamAV, `rkhunter`, AIDE) y registrar y auditar la actividad (`journald`, `auditd`) (RA2.d, RA2.e).
+- Confinar procesos con SELinux o AppArmor, detectar *{{< g "malware" "malware" >}}* y cambios no autorizados (ClamAV, `rkhunter`, AIDE) y registrar y auditar la actividad (`journald`, `auditd`) (RA2.d, RA2.e).
 - Medir el nivel de bastionado con Lynis y OpenSCAP y aplicar guías como los CIS Benchmarks o las CCN-STIC (RA2.c).
 - Describir las fases del análisis forense y adquirir una evidencia preservando su integridad (RA1.i).
 
@@ -106,7 +106,7 @@ flowchart LR
   F -->|se repite| A
 ```
 
-Ejemplo con SSH en `srv-gestion`: la **amenaza** es un atacante remoto; la **vulnerabilidad**, que `sshd` acepta contraseñas; el **ataque**, miles de intentos automáticos de acceso (técnica T1110 de MITRE ATT&CK); la **detección**, los registros de `journald` y los contadores de Fail2ban; la **mitigación**, exigir clave pública y segundo factor y bloquear las IP abusivas; y la **comprobación**, intentar entrar con contraseña y verificar que se rechaza.
+Ejemplo con SSH en `srv-gestion`: la **amenaza** es un atacante remoto; la **vulnerabilidad**, que `sshd` acepta contraseñas; el **ataque**, miles de intentos automáticos de acceso (técnica T1110 de MITRE ATT&CK); la **detección**, los registros de `journald` y los contadores de {{< g "fail2ban" "Fail2ban" >}}; la **mitigación**, exigir clave pública y segundo factor y bloquear las IP abusivas; y la **comprobación**, intentar entrar con contraseña y verificar que se rechaza.
 
 ### 1.4 Entorno de trabajo y convenciones
 
@@ -122,7 +122,7 @@ Los ejemplos usan el entorno de prácticas del [proyecto transversal](/guia/proy
 
 ## 2. Amenazas lógicas y anatomía de un ataque
 
-Una **amenaza lógica** es cualquier programa, instrucción o técnica que, sin ser un fallo físico, puede dañar la confidencialidad, la integridad o la disponibilidad de un sistema. Para defenderse hay que saber cómo se clasifican y cómo se desarrolla un ataque real.
+Una **amenaza lógica** es cualquier programa, instrucción o técnica que, sin ser un fallo físico, puede dañar la {{< g "cia" "confidencialidad" >}}, la integridad o la disponibilidad de un sistema. Para defenderse hay que saber cómo se clasifican y cómo se desarrolla un ataque real.
 
 ### 2.1 Clasificación de las amenazas lógicas (RA2.a)
 
@@ -255,7 +255,7 @@ Las credenciales son el objetivo más habitual. Estos son los ataques que debes 
 | ***Credential stuffing*** | Usar pares usuario/contraseña filtrados de otros servicios | No reutilizar contraseñas, MFA |
 | **Ataque *offline* al hash** | Si se roba el fichero de hashes, se prueban contraseñas sin límite de intentos | Algoritmos lentos con sal (yescrypt, Argon2): [UD03](/ud03/ud03-teoria/) |
 
-¿Por qué es tan importante la **longitud**? El número de combinaciones posibles es `N^L`, siendo `N` el número de símbolos posibles y `L` la longitud. Este *script* estima cuánto tardaría un atacante con un equipo de varias GPU contra un *hash* rápido (10 000 millones de intentos por segundo):
+¿Por qué es tan importante la **longitud**? El número de combinaciones posibles es `N^L`, siendo `N` el número de símbolos posibles y `L` la longitud. Este *script* estima cuánto tardaría un atacante con un equipo de varias GPU contra un *{{< g "hash" "hash" >}}* rápido (10 000 millones de intentos por segundo):
 
 ```python
 #!/usr/bin/env python3
@@ -363,7 +363,7 @@ POLÍTICA DE CONTRASEÑAS - Versión 1.0
 {{< explora "contrasena" >}}
 
 > [!TIP]
-> **Consejo.** Ten claro qué cuenta como **factor**: algo que *sabes* (contraseña), algo que *tienes* (llave FIDO2, app TOTP) o algo que *eres* (huella). Dos contraseñas no son MFA, porque son el mismo factor. Y no todos los segundos factores valen igual: SMS < código TOTP < llave física FIDO2, que además resiste al *phishing* porque está ligada al sitio legítimo.
+> **Consejo.** Ten claro qué cuenta como **factor**: algo que *sabes* (contraseña), algo que *tienes* (llave FIDO2, app TOTP) o algo que *eres* (huella). Dos contraseñas no son MFA, porque son el mismo factor. Y no todos los segundos factores valen igual: SMS < código TOTP < llave física FIDO2, que además resiste al *{{< g "phishing" "phishing" >}}* porque está ligada al sitio legítimo.
 
 ### 3.4 Autenticación multifactor (MFA)
 
@@ -532,6 +532,8 @@ En Windows las mismas ideas se configuran en **Directivas de cuenta** (*Account 
 
 En un servidor independiente (sin dominio), `net accounts` y la consola `secpol.msc` actúan sobre la directiva local. Verás los comandos en el apartado 5.6.
 
+{{< practicas "ud04/ud04-teoria#3" >}}
+
 ---
 
 ## 4. Control de acceso y gestión de permisos
@@ -686,7 +688,7 @@ sudo journalctl _COMM=sudo           # registro de usos de sudo
 **UAC** (*User Account Control*) es el mecanismo equivalente en Windows. Cuando una persona administradora inicia sesión, Windows le da **dos *tokens***: uno filtrado (de usuario estándar) con el que corre todo por defecto y otro completo que solo se usa tras una confirmación (el aviso de elevación). Así, un programa malicioso lanzado por error no hereda privilegios de administración sin que alguien lo apruebe. El comportamiento se ajusta por directiva (*Control de cuentas de usuario: comportamiento de la petición de elevación para los administradores*) y no debe desactivarse.
 
 > [!TIP]
-> **Consejo.** Edita siempre `sudoers` con `visudo`, que valida la sintaxis antes de guardar: un error en ese fichero puede dejarte sin `sudo` y sin la posibilidad de arreglarlo. Mejor aún, no toques el fichero principal y añade tus reglas en `/etc/sudoers.d/` comprobándolas con `visudo -cf`. Aplica el mínimo privilegio: autoriza **órdenes concretas** a grupos concretos, no `ALL` a todos.
+> **Consejo.** Edita siempre `sudoers` con `visudo`, que valida la sintaxis antes de guardar: un error en ese fichero puede dejarte sin `sudo` y sin la posibilidad de arreglarlo. Mejor aún, no toques el fichero principal y añade tus reglas en `/etc/sudoers.d/` comprobándolas con `visudo -cf`. Aplica el {{< g "sudo" "mínimo privilegio" >}}: autoriza **órdenes concretas** a grupos concretos, no `ALL` a todos.
 
 ### 4.8 Ajustes del *kernel* con `sysctl`
 
@@ -717,6 +719,8 @@ sysctl net.ipv4.tcp_syncookies  # comprueba un valor concreto
 > [!NOTE]
 > Un servidor que actúe como **router** necesita `net.ipv4.ip_forward = 1`. No lo desactives en esos casos (lo verás en las unidades 6 y 7).
 
+{{< practicas "ud04/ud04-teoria#4" >}}
+
 ---
 
 ## 5. Fortificación del sistema
@@ -734,7 +738,7 @@ No hay que inventar qué endurecer. Existen guías elaboradas por expertos y, en
 | **Lynis** | CISOfy (proyecto libre) | Auditoría local con puntuación (*hardening index*) y sugerencias |
 
 > [!TIP]
-> Antes de aplicar una recomendación pregúntate: *¿qué ataque evita? ¿qué puede dejar de funcionar si la aplico?* Una guía no sustituye al criterio del administrador: documenta las medidas que decides **no** aplicar y por qué. Los CIS Benchmarks se descargan en PDF previo registro gratuito; en un entorno de prácticas sirven como lista de comprobación, y OpenSCAP o Lynis automatizan gran parte de ella.
+> Antes de aplicar una recomendación pregúntate: *¿qué ataque evita? ¿qué puede dejar de funcionar si la aplico?* Una guía no sustituye al criterio del administrador: documenta las medidas que decides **no** aplicar y por qué. Los CIS Benchmarks se descargan en PDF previo registro gratuito; en un entorno de prácticas sirven como lista de comprobación, y OpenSCAP o {{< g "lynis" "Lynis" >}} automatizan gran parte de ella.
 
 ### 5.2 Inventario: conocer lo que hay antes de endurecer
 
@@ -771,7 +775,7 @@ Si un atacante tiene acceso físico o a la consola, puede arrancar otro sistema 
 mokutil --sb-state             # SecureBoot enabled / disabled
 ```
 
-Contraseña de GRUB (Debian). Genera primero el *hash* PBKDF2, que evita guardar la contraseña en claro:
+Contraseña de GRUB (Debian). Genera primero el *{{< g "hash" "hash" >}}* PBKDF2, que evita guardar la contraseña en claro:
 
 ```bash
 grub-mkpasswd-pbkdf2          # pide la contraseña dos veces y devuelve "grub.pbkdf2.sha512.10000...."
@@ -791,7 +795,7 @@ sudo update-grub                 # Debian: regenera grub.cfg
 > [!NOTE]
 > En Debian las entradas de arranque normales siguen arrancando sin pedir la contraseña (llevan `--unrestricted`); esta solo se exige para **editar** una entrada o abrir la línea de órdenes de GRUB, que es lo que interesa. En AlmaLinux la contraseña de GRUB se establece con `sudo grub2-setpassword`.
 
-**Cifrado de disco.** Sin cifrado, la contraseña de GRUB **no basta**: quien extraiga el disco lo lee entero desde otro equipo. **LUKS** (*Linux Unified Key Setup*) es el estándar de cifrado de volúmenes en Linux, gestionado con `cryptsetup` sobre `dm-crypt`; en Windows el equivalente es **BitLocker** (apartado 5.6). Cifra los bloques con AES-XTS y protege la clave maestra con una o varias contraseñas (*keyslots*). Aquí solo interesa su papel en el bastionado: protege los **datos en reposo** (un portátil robado, un disco retirado sin borrar) pero **no** protege con el equipo encendido y la sesión abierta, ni frente a un atacante que ya tenga privilegios en el sistema.
+**Cifrado de disco.** Sin cifrado, la contraseña de GRUB **no basta**: quien extraiga el disco lo lee entero desde otro equipo. **{{< g "luks" "LUKS" >}}** (*Linux Unified Key Setup*) es el estándar de cifrado de volúmenes en Linux, gestionado con `cryptsetup` sobre `dm-crypt`; en Windows el equivalente es **BitLocker** (apartado 5.6). Cifra los bloques con AES-XTS y protege la clave maestra con una o varias contraseñas (*keyslots*). Aquí solo interesa su papel en el bastionado: protege los **datos en reposo** (un portátil robado, un disco retirado sin borrar) pero **no** protege con el equipo encendido y la sesión abierta, ni frente a un atacante que ya tenga privilegios en el sistema.
 
 > [!CAUTION]
 > Con LUKS, si se corrompe la cabecera o se pierden todas las contraseñas, los datos son irrecuperables. Haz copia de la cabecera (`cryptsetup luksHeaderBackup`) y guárdala **fuera** del equipo y protegida.
@@ -865,7 +869,7 @@ sudo systemctl restart nginx && systemctl is-active nginx    # comprueba que sig
 {{% /details %}}
 
 > [!NOTE]
-> **Comentario.** Verificar «desde fuera» importa porque **tu cortafuegos y tu servicio ven cosas distintas**. `ss` te dice qué está escuchando en el servidor; `nmap` desde otra máquina te dice qué puede alcanzar de verdad un atacante. Si coinciden, la regla funciona; si el puerto escucha pero Nmap lo ve «filtrado», el cortafuegos hace su trabajo. Guarda siempre las dos salidas, antes y después.
+> **Comentario.** Verificar «desde fuera» importa porque **tu {{< g "firewall" "cortafuegos" >}} y tu servicio ven cosas distintas**. `ss` te dice qué está escuchando en el servidor; `nmap` desde otra máquina te dice qué puede alcanzar de verdad un atacante. Si coinciden, la regla funciona; si el puerto escucha pero Nmap lo ve «filtrado», el cortafuegos hace su trabajo. Guarda siempre las dos salidas, antes y después.
 
 ### 5.5 Verificar desde fuera con Nmap
 
@@ -1002,6 +1006,8 @@ sudo oscap xccdf eval --profile PERFIL \
 > [!NOTE]
 > Los paquetes y los contenidos disponibles cambian entre versiones de Debian y de AlmaLinux (en esta última, el paquete es `scap-security-guide`). **Consulta la documentación del proyecto** y el contenido de `/usr/share/xml/scap/ssg/content/` para ver para qué versión del sistema hay perfil. Si no existe uno para tu versión exacta, úsalo solo como orientación y anótalo en el informe.
 
+{{< practicas "ud04/ud04-teoria#5" >}}
+
 ---
 
 ## 6. Actualizaciones, origen del software y gestión de vulnerabilidades
@@ -1117,7 +1123,7 @@ La detección centralizada de vulnerabilidades en toda la flota se estudia en la
 
 ### 7.1 Cortafuegos local
 
-Un **cortafuegos de *host*** filtra el tráfico que entra y sale del propio equipo. Aunque haya un cortafuegos perimetral (UD06), el local aporta defensa en profundidad: protege frente a un atacante que ya está dentro de la red (movimiento lateral) y frente a errores del perímetro. Política recomendada: **denegar por defecto** el tráfico entrante y permitir solo lo necesario.
+Un **{{< g "firewall" "cortafuegos" >}} de *host*** filtra el tráfico que entra y sale del propio equipo. Aunque haya un cortafuegos perimetral (UD06), el local aporta defensa en profundidad: protege frente a un atacante que ya está dentro de la red (movimiento lateral) y frente a errores del perímetro. Política recomendada: **denegar por defecto** el tráfico entrante y permitir solo lo necesario.
 
 | Herramienta | Qué es | Cuándo usarla |
 |---|---|---|
@@ -1130,7 +1136,7 @@ Un **cortafuegos de *host*** filtra el tráfico que entra y sale del propio equi
 
 #### nftables directamente
 
-Un conjunto de reglas completo para un servidor con SSH (solo desde la LAN) y HTTP/HTTPS. Se guarda en `/etc/nftables.conf`, que es el fichero que lee el servicio `nftables` de Debian al arrancar:
+Un conjunto de reglas completo para un servidor con SSH (solo desde la LAN) y HTTP/{{< g "tls" "HTTPS" >}}. Se guarda en `/etc/nftables.conf`, que es el fichero que lee el servicio `nftables` de Debian al arrancar:
 
 ```text
 #!/usr/sbin/nft -f
@@ -1178,7 +1184,7 @@ sudo systemctl enable --now nftables                   # persiste tras el reinic
 > **Red de seguridad antes de aplicar reglas por SSH**: programa un «deshacer» automático. Si te quedas sin acceso, en 2 minutos se vacía el cortafuegos.
 >
 > ```bash
-> sudo systemd-run --on-active=120 --unit=deshacer-fw nft flush ruleset   # cuenta atrás de 120 s
+> {{< g "sudo" "sudo" >}} systemd-run --on-active=120 --unit=deshacer-fw nft flush ruleset   # cuenta atrás de 120 s
 > # ...aplicas las reglas y compruebas que sigues conectado...
 > sudo systemctl stop deshacer-fw.timer                                   # cancelas el deshacer
 > ```
@@ -1212,7 +1218,7 @@ sudo firewall-cmd --reload                            # aplica lo "permanent"
 
 ### 7.2 Cómo funciona SSH
 
-**SSH** (*Secure Shell*) da acceso remoto cifrado. Usa criptografía asimétrica (UD03): el servidor se identifica con su **clave de *host*** y el cliente con contraseña o, mejor, con un **par de claves**.
+**SSH** (*Secure Shell*) da acceso remoto cifrado. Usa {{< g "asimetrica" "criptografía asimétrica" >}} (UD03): el servidor se identifica con su **clave de *host*** y el cliente con contraseña o, mejor, con un **par de claves**.
 
 ```mermaid
 sequenceDiagram
@@ -1295,7 +1301,7 @@ Si la configuración dejara de funcionar, vuelve atrás: `sudo rm /etc/ssh/sshd_
 
 **Explora: audita un `sshd_config`**
 
-Pega o modifica la configuración y comprueba qué controles de bastionado cumple. Es un ejemplo ficticio: no sustituye a `sshd -T` ni a Lynis en el servidor real.
+Pega o modifica la configuración y comprueba qué controles de bastionado cumple. Es un ejemplo ficticio: no sustituye a `sshd -T` ni a {{< g "lynis" "Lynis" >}} en el servidor real.
 
 {{< explora "sshd" >}}
 
@@ -1322,7 +1328,7 @@ La coma significa «**y**»: hay que superar ambos métodos en ese orden (un esp
 
 ### 7.6 Fail2ban: bloqueo automático de IP abusivas
 
-**Fail2ban** lee los registros, detecta patrones de fallo (por ejemplo, autenticaciones SSH fallidas) y **bloquea la IP** con el cortafuegos durante un tiempo. Es un sistema de **prevención** reactivo: actúa después de los primeros fallos.
+**{{< g "fail2ban" "Fail2ban" >}}** lee los registros, detecta patrones de fallo (por ejemplo, autenticaciones SSH fallidas) y **bloquea la IP** con el cortafuegos durante un tiempo. Es un sistema de **prevención** reactivo: actúa después de los primeros fallos.
 
 {{< tabs >}}
 {{% tab "Debian / Ubuntu" %}}
@@ -1369,6 +1375,8 @@ sudo fail2ban-client set sshd unbanip 192.168.10.66    # desbloquear una IP
 > [!NOTE]
 > En AlmaLinux, para que Fail2ban use el cortafuegos de la distribución usa `banaction = firewallcmd-rich-rules` (lo aporta el paquete `fail2ban-firewalld`). Si recargas `/etc/nftables.conf` con `flush ruleset`, desaparecen también las tablas que crea Fail2ban: reinicia el servicio después (`sudo systemctl restart fail2ban`).
 
+{{< practicas "ud04/ud04-teoria#7" >}}
+
 ---
 
 ## 8. Control de acceso obligatorio: SELinux y AppArmor
@@ -1383,7 +1391,7 @@ El control de acceso clásico (permisos `rwx`) es **discrecional**: el propietar
 | Modos | `enforcing`, `permissive`, `disabled` | `enforce`, `complain` |
 
 > [!CAUTION]
-> **No desactives SELinux «para que funcione»** (`setenforce 0` de forma permanente). Es perder una capa de defensa completa. Si algo falla, **se diagnostica y se ajusta**: lee el mensaje de `ausearch`/`audit2why` y corrige el contexto o el *boolean* adecuado.
+> **No desactives {{< g "selinux" "SELinux" >}} «para que funcione»** (`setenforce 0` de forma permanente). Es perder una capa de defensa completa. Si algo falla, **se diagnostica y se ajusta**: lee el mensaje de `ausearch`/`audit2why` y corrige el contexto o el *boolean* adecuado.
 
 ### 8.1 SELinux (AlmaLinux)
 
@@ -1447,6 +1455,8 @@ Un perfil de AppArmor es un fichero legible. Ejemplo mínimo para un programa pr
 sudo apparmor_parser -r /etc/apparmor.d/usr.local.bin.informe   # carga o recarga el perfil
 ```
 
+{{< practicas "ud04/ud04-teoria#8" >}}
+
 ---
 
 ## 9. Antimalware e integridad de ficheros
@@ -1493,7 +1503,7 @@ Análisis programado con `cron`: fichero `/etc/cron.d/clamav-scan`:
 
 ### 9.2 Detección de *rootkits* con `rkhunter`
 
-Un ***rootkit*** oculta su presencia modificando binarios del sistema, bibliotecas o el *kernel*, de modo que `ls`, `ps` o `ss` no muestran lo que hay. **`rkhunter`** (*Rootkit Hunter*) busca indicios: compara el *hash* de binarios importantes con valores conocidos y con su propia base de propiedades, revisa ficheros y directorios ocultos típicos de *rootkits* conocidos, permisos anómalos y configuraciones de riesgo (como `PermitRootLogin` en `sshd`).
+Un ***rootkit*** oculta su presencia modificando binarios del sistema, bibliotecas o el *kernel*, de modo que `ls`, `ps` o `ss` no muestran lo que hay. **`rkhunter`** (*Rootkit Hunter*) busca indicios: compara el *{{< g "hash" "hash" >}}* de binarios importantes con valores conocidos y con su propia base de propiedades, revisa ficheros y directorios ocultos típicos de *rootkits* conocidos, permisos anómalos y configuraciones de riesgo (como `PermitRootLogin` en `sshd`).
 
 ```bash
 sudo apt install -y rkhunter             # AlmaLinux: sudo dnf install -y rkhunter (repositorio EPEL)
@@ -1540,7 +1550,9 @@ sudo rm /etc/fichero-sospechoso.conf
 
 ### 9.4 Microsoft Defender y EDR
 
-En Windows Server 2025, **Microsoft Defender Antivirus** viene incluido (apartado 5.6) y combina firmas, heurística y protección en la nube. Un **EDR** (*Endpoint Detection and Response*) va un paso más allá: recoge de forma continua la actividad del equipo (procesos, conexiones, cambios de ficheros) para detectar comportamientos y permitir la respuesta (aislar el equipo, matar un proceso). En el ámbito del software libre, **Wazuh** cumple esa función de forma centralizada; se estudia en la [UD05](/ud05/ud05-teoria/).
+En Windows Server 2025, **Microsoft Defender Antivirus** viene incluido (apartado 5.6) y combina firmas, heurística y protección en la nube. Un **EDR** (*Endpoint Detection and Response*) va un paso más allá: recoge de forma continua la actividad del equipo (procesos, conexiones, cambios de ficheros) para detectar comportamientos y permitir la respuesta (aislar el equipo, matar un proceso). En el ámbito del software libre, **{{< g "wazuh" "Wazuh" >}}** cumple esa función de forma centralizada; se estudia en la [UD05](/ud05/ud05-teoria/).
+
+{{< practicas "ud04/ud04-teoria#9" >}}
 
 ---
 
@@ -1631,13 +1643,15 @@ Un evento de `auditd` indica **quién** (`auid`, el usuario original aunque haya
 
 Reunir los registros y alertas de todos los equipos en un único panel (SIEM/XDR) corresponde a la [UD05. Seguridad en redes](/ud05/ud05-teoria/), donde se instala Wazuh. Aquí te interesa lo que cada *host* debe aportar: registros persistentes, auditoría y comprobaciones de integridad.
 
+{{< practicas "ud04/ud04-teoria#10" >}}
+
 ---
 
 ## 11. Respuesta a incidentes y análisis forense
 
 ### 11.1 Fases de la gestión de un incidente
 
-Un **incidente** es un evento que compromete la confidencialidad, integridad o disponibilidad de un activo. Aunque el detalle de la gestión (notificación, roles, comunicación) se estudió en la [UD01](/ud01/ud01-teoria/), recuerda el ciclo clásico de referencia (NIST SP 800-61, revisión 2; la revisión 3, de 2025, lo reorganiza según el marco NIST CSF 2.0, pero las actividades son las mismas):
+Un **incidente** es un evento que compromete la {{< g "cia" "confidencialidad" >}}, integridad o disponibilidad de un activo. Aunque el detalle de la gestión (notificación, roles, comunicación) se estudió en la [UD01](/ud01/ud01-teoria/), recuerda el ciclo clásico de referencia (NIST SP 800-61, revisión 2; la revisión 3, de 2025, lo reorganiza según el marco NIST CSF 2.0, pero las actividades son las mismas):
 
 | Fase | Qué se hace | Ejemplo en `srv-gestion` |
 |---|---|---|
@@ -1646,7 +1660,7 @@ Un **incidente** es un evento que compromete la confidencialidad, integridad o d
 | **Contención, erradicación y recuperación** | Aislar, eliminar la causa, restaurar | Desconectar de la red, restaurar desde una copia limpia |
 | **Actividad posterior** | Lecciones aprendidas | Añadir MFA, revisar permisos |
 
-El **análisis forense** se integra en la segunda y tercera fase: antes de limpiar el equipo hay que **preservar las evidencias**, porque limpiar destruye pruebas.
+El **{{< g "forense" "análisis forense" >}}** se integra en la segunda y tercera fase: antes de limpiar el equipo hay que **preservar las evidencias**, porque limpiar destruye pruebas.
 
 ### 11.2 Principios y fases del análisis forense (RA1.i)
 
@@ -1654,7 +1668,7 @@ El **análisis forense informático** consiste en identificar, adquirir, preserv
 
 - **No alterar la evidencia original**: se trabaja siempre sobre **copias**.
 - **Cadena de custodia**: documento que registra quién ha tenido la evidencia, cuándo, dónde y para qué.
-- **Integridad demostrable**: se calcula el ***hash*** del original y de la copia; deben coincidir.
+- **Integridad demostrable**: se calcula el ***{{< g "hash" "hash" >}}*** del original y de la copia; deben coincidir.
 - **Orden de volatilidad** (RFC 3227): se recoge primero lo que antes desaparece.
 
 | Orden | Fuente de evidencia | Volatilidad |
@@ -1749,14 +1763,14 @@ Método de diagnóstico en tres pasos cuando algo deja de funcionar tras endurec
 
 - **Documenta** el estado inicial y cada cambio (qué, por qué, cuándo y cómo revertirlo).
 - **Una medida, una comprobación**: aplica, verifica y solo entonces pasa a la siguiente. Una medida que no se comprueba no existe.
-- **Copia de seguridad e instantánea** antes de tocar SSH, PAM, `sudoers`, cortafuegos o arranque; **valida la sintaxis** (`visudo -c`, `sshd -t`, `nft -c`) antes de aplicar.
-- **No desactives** SELinux/AppArmor, el cortafuegos ni los registros «para que funcione»: busca la causa.
-- **Cuentas nominales** y `sudo` con reglas mínimas en lugar de compartir `root`; **MFA** en accesos remotos y cuentas de administración; revisa periódicamente quién tiene acceso.
+- **Copia de seguridad e instantánea** antes de tocar SSH, PAM, `sudoers`, {{< g "firewall" "cortafuegos" >}} o arranque; **valida la sintaxis** (`visudo -c`, `sshd -t`, `nft -c`) antes de aplicar.
+- **No desactives** {{< g "selinux" "SELinux" >}}/AppArmor, el cortafuegos ni los registros «para que funcione»: busca la causa.
+- **Cuentas nominales** y `sudo` con reglas mínimas en lugar de compartir `root`; **{{< g "mfa" "MFA" >}}** en accesos remotos y cuentas de administración; revisa periódicamente quién tiene acceso.
 - **Actualiza** con regularidad, prioriza las vulnerabilidades por exposición y criticidad, y suscríbete a los avisos de seguridad de tu distribución.
 - **Centraliza los registros** y revisa las alertas: un registro que nadie lee no protege.
-- **Protege la línea base**: la base de datos de AIDE, las copias de configuración y las copias de la cabecera LUKS no deben poder ser modificadas por quien ataca.
-- **Repite la auditoría** (Lynis, OpenSCAP) tras los cambios y de forma periódica.
-- **Pruebas solo en el entorno de prácticas**: escaneos, ataques de contraseñas y *malware* de prueba, únicamente sobre tus máquinas y con intentos mínimos.
+- **Protege la línea base**: la base de datos de AIDE, las copias de configuración y las copias de la cabecera {{< g "luks" "LUKS" >}} no deben poder ser modificadas por quien ataca.
+- **Repite la auditoría** ({{< g "lynis" "Lynis" >}}, OpenSCAP) tras los cambios y de forma periódica.
+- **Pruebas solo en el entorno de prácticas**: escaneos, ataques de contraseñas y *{{< g "malware" "malware" >}}* de prueba, únicamente sobre tus máquinas y con intentos mínimos.
 - **Preserva antes de limpiar**: ante un incidente, copia y calcula el *hash* de las evidencias antes de reinstalar o borrar nada.
 
 ---
@@ -1770,7 +1784,7 @@ Método de diagnóstico en tres pasos cuando algo deja de funcionar tras endurec
 5. Un `ss -tulpn` muestra `0.0.0.0:3306 users:(("mariadbd"...))` en el servidor web. ¿Qué problema hay y cómo lo corriges? Indica dos medidas complementarias.
 6. Un lector de huella para el control de acceso a la sala de servidores rechaza con frecuencia a personal autorizado, pero nunca ha aceptado a un extraño. ¿Qué tasa (FAR o FRR) es alta? ¿Qué harías con el umbral y qué consecuencia tiene?
 7. Clasifica en una táctica de ATT&CK y en una fase de la *Kill Chain* cada observación: (a) 400 intentos de `ssh` fallidos en 2 minutos; (b) una línea nueva en `/root/.ssh/authorized_keys`; (c) `/home/ana/pacientes/` cifrada con extensión `.locked`.
-8. Explica por qué en SSH conviene combinar `PasswordAuthentication no` con Fail2ban, y qué hace cada uno. Después, indica qué aporta añadir TOTP.
+8. Explica por qué en SSH conviene combinar `PasswordAuthentication no` con {{< g "fail2ban" "Fail2ban" >}}, y qué hace cada uno. Después, indica qué aporta añadir TOTP.
 9. Apache devuelve 403 en AlmaLinux y los permisos son correctos. Describe los tres comandos que usarías, en orden, para diagnosticarlo.
 10. Se sospecha que un servidor Linux ha sido comprometido. Ordena estas acciones según el orden de volatilidad y justifica: apagar el equipo, copiar el disco, guardar la lista de conexiones y procesos, volcar la memoria RAM.
 11. Calcula cuántas combinaciones tiene una contraseña de 10 caracteres de un alfabeto de 62 símbolos y expresa el resultado en bits. ¿Cuántos años tardaría un atacante a 10<sup>10</sup> intentos/s?
@@ -1794,13 +1808,13 @@ Método de diagnóstico en tres pasos cuando algo deja de funcionar tras endurec
 ## Supuesto profesional
 
 > [!IMPORTANT]
-> **Supuesto.** Mediterránea Dental S. L. quiere publicar en Internet su **web de citas** en un servidor **Debian 13 recién instalado** por el proveedor (hasta que se monte la DMZ de la UD06, lo llamamos `srv-web-pre`). El servidor tiene SSH con contraseña y `root` permitido, una base de datos escuchando en todas las interfaces, sin cortafuegos, sin actualizaciones automáticas, registros volátiles y sin ninguna comprobación de integridad. Tu tarea es elaborar y ejecutar su **plan de bastionado**, documentando la puntuación de Lynis antes y después de aplicar las medidas.
+> **Supuesto.** Mediterránea Dental S. L. quiere publicar en Internet su **web de citas** en un servidor **Debian 13 recién instalado** por el proveedor (hasta que se monte la {{< g "dmz" "DMZ" >}} de la UD06, lo llamamos `srv-web-pre`). El servidor tiene SSH con contraseña y `root` permitido, una base de datos escuchando en todas las interfaces, sin cortafuegos, sin actualizaciones automáticas, registros volátiles y sin ninguna comprobación de integridad. Tu tarea es elaborar y ejecutar su **plan de bastionado**, documentando la puntuación de Lynis antes y después de aplicar las medidas.
 
 Para autoevaluarte, redacta un informe breve (no se entrega) con:
 
 1. **Inventario** de la situación inicial (evidencias de `ss`, `systemctl`, `sshd -T`) y escaneo `nmap` desde otra máquina.
 2. **Análisis de riesgos**: al menos 8 hallazgos, cada uno con amenaza, vulnerabilidad, impacto, prioridad y técnica ATT&CK asociada.
-3. **Plan de fortificación** ordenado, con el comando, la comprobación y la forma de revertir cada medida.
+3. **Plan de {{< g "hardening" "fortificación" >}}** ordenado, con el comando, la comprobación y la forma de revertir cada medida.
 4. **Evidencias del resultado**: salida de `nmap` antes y después, *hardening index* de Lynis antes y después.
 5. **Medidas pendientes** y justificación de las que decides no aplicar, más un breve **plan de mantenimiento** (actualizaciones, revisión de registros, copias, revisión de accesos).
 
@@ -1826,7 +1840,7 @@ La [tarea de repaso del proyecto](/ud04/ud04-practicas/#tarea-de-repaso-del-proy
 
 ## Resumen
 
-- **Hardening** = reducir la superficie de ataque con mínimo privilegio y mínima exposición, siguiendo guías (CIS Benchmarks, CCN-STIC) y midiendo antes y después (Lynis, OpenSCAP).
+- **Hardening** = reducir la superficie de ataque con {{< g "sudo" "mínimo privilegio" >}} y mínima exposición, siguiendo guías (CIS Benchmarks, CCN-STIC) y midiendo antes y después (Lynis, OpenSCAP).
 - Las **amenazas lógicas** se clasifican por su naturaleza y su efecto; un ataque se descompone en fases (*Cyber Kill Chain*) y técnicas (MITRE ATT&CK), y romper un solo eslabón lo detiene.
 - **Contraseñas**: la longitud pesa más que la complejidad (NIST SP 800-63B); se combinan con bloqueo (`faillock`) y **MFA** (TOTP, FIDO2/*passkeys*). La biometría se evalúa con FAR, FRR y EER.
 - **Permisos**: DAC, MAC y RBAC; `sudo` con `visudo`, ACL, `umask` y vigilancia de SUID; UAC en Windows.
@@ -1834,7 +1848,7 @@ La [tarea de repaso del proyecto](/ud04/ud04-practicas/#tarea-de-repaso-del-proy
 - **Arranque y disco**: Secure Boot, contraseña de GRUB y cifrado LUKS/BitLocker (la práctica de LUKS está en la UD03).
 - **Servicios**: `ss`, `systemctl`, `systemd-analyze security`; verificación externa con Nmap.
 - **Actualizaciones y origen del software**: repositorios firmados, sumas de verificación, `unattended-upgrades` y ciclo de gestión de vulnerabilidades.
-- **Cortafuegos local** con política de denegación por defecto (nftables); **SSH** con claves Ed25519, sin `root` ni contraseñas, `sshd -t` antes de recargar; **Fail2ban** bloquea IP abusivas.
+- **Cortafuegos local** con política de denegación por defecto ({{< g "nftables" "nftables" >}}); **SSH** con claves Ed25519, sin `root` ni contraseñas, `sshd -t` antes de recargar; **Fail2ban** bloquea IP abusivas.
 - **SELinux / AppArmor** confinan procesos: se ajustan, no se apagan.
 - **ClamAV**, **`rkhunter`** y **AIDE** detectan *malware*, *rootkits* y cambios; **`journald`** y **`auditd`** dan trazabilidad.
 - **Forense**: no alterar el original, calcular *hashes*, mantener la cadena de custodia y respetar el orden de volatilidad.

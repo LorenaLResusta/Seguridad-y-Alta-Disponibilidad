@@ -66,11 +66,11 @@ Una práctica integradora no repite una práctica de unidad: **reúne en un mism
 
 ### Objetivo
 
-Dejar **un servidor de la clínica** diagnosticado, con copias de seguridad que se pueden restaurar, cifrado y acceso remoto fortificado. Reúne **una práctica de cada unidad**: UD01 (matriz de riesgos), UD02 (copias con restic), UD03 (CA propia y HTTPS) y UD04 (SSH seguro con Fail2ban). Es el mismo trabajo que hiciste en esas prácticas de unidad, **juntado en una sola máquina** y con los nombres que fija este enunciado.
+Dejar **un servidor de la clínica** diagnosticado, con copias de seguridad que se pueden restaurar, cifrado y acceso remoto fortificado. Reúne **una práctica de cada unidad**: UD01 (matriz de riesgos), UD02 (copias con restic), UD03 (CA propia y {{< g "tls" "HTTPS" >}}) y UD04 (SSH seguro con {{< g "fail2ban" "Fail2ban" >}}). Es el mismo trabajo que hiciste en esas prácticas de unidad, **juntado en una sola máquina** y con los nombres que fija este enunciado.
 
 ### Contexto
 
-La clínica guarda historiales clínicos (datos de salud, categoría especial del RGPD) en un servidor sin copias verificadas y con una intranet en HTTP. La dirección fija un **RPO de 4 horas y un RTO de 8 horas** para los ficheros clínicos y pide demostrar cómo quedaría el servidor bien hecho.
+La clínica guarda historiales clínicos (datos de salud, categoría especial del RGPD) en un servidor sin copias verificadas y con una intranet en HTTP. La dirección fija un **{{< g "rpo" "RPO" >}} de 4 horas y un RTO de 8 horas** para los ficheros clínicos y pide demostrar cómo quedaría el servidor bien hecho.
 
 ### Qué tienes que descargar y entregar
 
@@ -81,7 +81,7 @@ La clínica guarda historiales clínicos (datos de salud, categoría especial de
 
 {{% steps %}}
 
-1. **Trae el script a `srv-clinica`.** Lo más sencillo es descargarlo desde la propia máquina virtual (necesita Internet; con la red NAT lo tiene):
+1. **Trae el script a `srv-clinica`.** Lo más sencillo es descargarlo desde la propia máquina virtual (necesita Internet; con la red {{< g "nat" "NAT" >}} lo tiene):
 
    ```bash
    wget https://lorenalresusta.github.io/Seguridad-y-Alta-Disponibilidad/descargas/verifica-int1.sh
@@ -228,11 +228,11 @@ Las claves privadas (`ca.key`, `servidor.key`) y la contraseña de restic **no s
 
 ### Objetivo
 
-Proteger el perímetro de la clínica y comprobar que su **web de citas sigue funcionando cuando falla un servidor**. Una sola máquina, `fw01`, hace de cortafuegos, de sistema de detección y de balanceador; detrás hay dos servidores web. Reúne UD05 (detección), UD06 (cortafuegos y publicación) y UD07 (balanceo y prueba de fallo).
+Proteger el perímetro de la clínica y comprobar que su **web de citas sigue funcionando cuando falla un servidor**. Una sola máquina, `fw01`, hace de {{< g "firewall" "cortafuegos" >}}, de sistema de detección y de balanceador; detrás hay dos servidores web. Reúne UD05 (detección), UD06 (cortafuegos y publicación) y UD07 ({{< g "balanceo" "balanceo" >}} y prueba de fallo).
 
 ### Contexto
 
-La clínica quiere abrir la web de citas a Internet. Requisitos de la dirección: **política restrictiva** en el cortafuegos, **detección** de tráfico sospechoso y una web que **se recupere en menos de 5 minutos (RTO)** si cae un servidor.
+La clínica quiere abrir la web de citas a Internet. Requisitos de la dirección: **política restrictiva** en el cortafuegos, **detección** de tráfico sospechoso y una web que **se recupere en menos de 5 minutos ({{< g "rpo" "RTO" >}})** si cae un servidor.
 
 ### Qué tienes que descargar y entregar
 
@@ -290,7 +290,7 @@ Tres máquinas Debian 13. Es un entorno de prácticas **reducido** respecto a la
 | `web02` | 512 MB | red interna `dmz` | `172.16.0.12/24` (puerta de enlace `172.16.0.1`) | Nginx con una página que dice `web02` |
 
 > [!NOTE]
-> Con el tipo «NAT» de VirtualBox las máquinas **no se ven entre sí**; por eso la WAN de `fw01` es una *Red NAT* (se crea en *Herramientas → Redes → Redes NAT*) y la DMZ, una *red interna*. Los nombres de interfaz (`enp0s3` para la WAN y `enp0s8` para la DMZ en este ejemplo) los ves con `ip -br a`; si los tuyos son otros, cámbialos en los ficheros de abajo. **Instala los paquetes antes de aislar** `web01` y `web02` en la DMZ (o hazlo después, cuando `fw01` ya enmascare la salida).
+> Con el tipo «{{< g "nat" "NAT" >}}» de VirtualBox las máquinas **no se ven entre sí**; por eso la WAN de `fw01` es una *Red NAT* (se crea en *Herramientas → Redes → Redes NAT*) y la {{< g "dmz" "DMZ" >}}, una *red interna*. Los nombres de interfaz (`enp0s3` para la WAN y `enp0s8` para la DMZ en este ejemplo) los ves con `ip -br a`; si los tuyos son otros, cámbialos en los ficheros de abajo. **Instala los paquetes antes de aislar** `web01` y `web02` en la DMZ (o hazlo después, cuando `fw01` ya enmascare la salida).
 
 Prepara las páginas de los servidores web (en cada uno, con su propio nombre):
 
@@ -368,7 +368,7 @@ sudo systemctl restart suricata                    # reinicia el servicio para c
 Prueba: desde `web01`, `ping -c 3 172.16.0.1` y, en `fw01`, `sudo tail /var/log/suricata/fast.log`. Debe aparecer una línea con `[1:1000001:1]`.
 
 > [!NOTE]
-> Suricata funciona aquí como **IDS**: avisa, pero no bloquea. Quien bloquea es nftables (paso 2).
+> Suricata funciona aquí como **{{< g "ids" "IDS" >}}**: avisa, pero no bloquea. Quien bloquea es {{< g "nftables" "nftables" >}} (paso 2).
 
 ### Paso 2 · Cortafuegos con nftables (F1–F4)
 

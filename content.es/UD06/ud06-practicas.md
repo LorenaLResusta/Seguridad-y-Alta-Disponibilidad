@@ -8,7 +8,7 @@ bookToc: true
 
 {{< ra "RA1:h" "RA3" "RA4" "RA5" >}}
 
-Perímetro con WAN, LAN y DMZ en un cortafuegos Linux (nftables), NAT y publicación, proxy directo e inverso, y acceso remoto seguro con SSH, WireGuard y RADIUS, con prueba de fallo del perímetro.
+Perímetro con WAN, LAN y {{< g "dmz" "DMZ" >}} en un {{< g "firewall" "cortafuegos" >}} Linux ({{< g "nftables" "nftables" >}}), {{< g "nat" "NAT" >}} y publicación, {{< g "proxy" "proxy" >}} directo e inverso, y acceso remoto seguro con SSH, {{< g "wireguard" "WireGuard" >}} y {{< g "aaa" "RADIUS" >}}, con prueba de fallo del perímetro.
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
@@ -37,25 +37,25 @@ Perímetro con WAN, LAN y DMZ en un cortafuegos Linux (nftables), NAT y publicac
 
 Estos son los contenidos de las prácticas que se preguntan (no hace falta memorizar comandos largos, sí saber **qué hacen y cómo interpretar su resultado**):
 
-- Zonas de un perímetro (LAN, DMZ, WAN) y cómo se traduce una **matriz de flujos** en reglas (6.1).
-- Estructura de **nftables** (tabla, cadena, regla), **política `drop`** por defecto y reglas con `ct state established,related` (6.2).
-- **NAT**: diferencia entre **DNAT** (publicar un servicio), **SNAT** y **masquerade** (6.3).
+- Zonas de un perímetro (LAN, {{< g "dmz" "DMZ" >}}, WAN) y cómo se traduce una **matriz de flujos** en reglas (6.1).
+- Estructura de **{{< g "nftables" "nftables" >}}** (tabla, cadena, regla), **política `drop`** por defecto y reglas con `ct state established,related` (6.2).
+- **{{< g "nat" "NAT" >}}**: diferencia entre **DNAT** (publicar un servicio), **SNAT** y **masquerade** (6.3).
 - Parámetros de **endurecimiento TCP/IP** (`tcp_syncookies`, `rp_filter`), registro (`log`) y cómo diagnosticar un bloqueo (6.4).
-- **Proxy directo** (Squid) frente a **proxy inverso** (Nginx con TLS): para qué sirve cada uno (6.5, 6.6).
+- **Proxy directo** (Squid) frente a **{{< g "proxy" "proxy" >}} inverso** (Nginx con {{< g "tls" "TLS" >}}): para qué sirve cada uno (6.5, 6.6).
 - Protocolos seguros y **SSH avanzado**: túneles y salto por bastión (6.9).
-- **VPN con WireGuard**: pares, claves, `AllowedIPs` y qué indica el *handshake* (6.10).
-- Para qué sirve la autenticación centralizada con **RADIUS** (6.11).
+- **{{< g "vpn" "VPN" >}} con {{< g "wireguard" "WireGuard" >}}**: pares, claves, `AllowedIPs` y qué indica el *handshake* (6.10).
+- Para qué sirve la autenticación centralizada con **{{< g "aaa" "RADIUS" >}}** (6.11).
 
 ## Objetivos
 
-- Desplegar una arquitectura de subred apantallada (WAN, LAN, DMZ) con un cortafuegos de tres patas.
+- Desplegar una arquitectura de subred apantallada (WAN, LAN, {{< g "dmz" "DMZ" >}}) con un {{< g "firewall" "cortafuegos" >}} de tres patas.
 - Planificar las reglas con una **matriz de flujos** y aplicarlas con política de denegación por defecto.
 - Publicar un servidor de la DMZ mediante **DNAT** y comprobar que la DMZ no puede alcanzar la LAN.
 - Revisar los registros del cortafuegos, interpretarlos y **diagnosticar** fallos de conectividad.
-- Instalar un proxy **Squid** con ACL, autenticación y modo transparente, y monitorizarlo.
-- Configurar un proxy inverso **Nginx** con TLS, cabeceras de seguridad y limitación de peticiones; valorar un WAF.
-- Diseñar y probar la alta disponibilidad y la restauración del cortafuegos.
-- Configurar acceso remoto seguro: SSH avanzado, VPN con WireGuard y autenticación centralizada con RADIUS.
+- Instalar un {{< g "proxy" "proxy" >}} **Squid** con ACL, autenticación y modo transparente, y monitorizarlo.
+- Configurar un proxy inverso **Nginx** con {{< g "tls" "TLS" >}}, cabeceras de seguridad y limitación de peticiones; valorar un {{< g "waf" "WAF" >}}.
+- Diseñar y probar la {{< g "alta" "alta disponibilidad" >}} y la restauración del cortafuegos.
+- Configurar acceso remoto seguro: SSH avanzado, {{< g "vpn" "VPN" >}} con {{< g "wireguard" "WireGuard" >}} y autenticación centralizada con {{< g "aaa" "RADIUS" >}}.
 
 > [!IMPORTANT]
 > **Alcance.** Todo el entorno de prácticas es virtual y aislado. Las pruebas de bloqueo se hacen **solo** contra tus máquinas. No uses herramientas de evasión ni de ataque contra destinos ajenos. Antes de tocar el cortafuegos crea una *snapshot* y deja siempre una consola de VirtualBox abierta como acceso de emergencia.
@@ -158,13 +158,15 @@ Los nombres de las interfaces pueden variar (`enp0s3`, `enp0s8`, `enp0s9`). Comp
 {{% /details %}}
 
 > [!NOTE]
-> Las prácticas **6.9 a 6.12** (SSH, WireGuard, RADIUS e IPsec) reutilizan las máquinas y redes de prácticas de la [UD05](/ud05/ud05-practicas/#preparación-del-entorno-de-prácticas). Si no las tienes, prepáralas primero.
+> Las prácticas **6.9 a 6.12** (SSH, {{< g "wireguard" "WireGuard" >}}, {{< g "aaa" "RADIUS" >}} e IPsec) reutilizan las máquinas y redes de prácticas de la [UD05](/ud05/ud05-practicas/#preparación-del-entorno-de-prácticas). Si no las tienes, prepáralas primero.
 
 ---
 
 ## Práctica 6.1 · Perímetro, zonas y matriz de flujos
 
 {{< practica num="6.1" tipo="Guiada" duracion="1 h" nivel="1" ra="RA1:h;RA3:a,b" entorno="Debian 13 · VirtualBox 7" entrega="esquema de zonas y matriz de flujos" >}}
+
+{{< teoria "6.1" >}}
 
 **Objetivo:** planificar antes de configurar (RA1 h, RA3 b, RA4 c).
 
@@ -195,8 +197,10 @@ Antes de escribir una regla, completa la matriz con tres columnas: **origen → 
 
 {{< practica num="6.2" tipo="Guiada" duracion="2 h" nivel="3" ra="RA4:b,c,d" entorno="Debian 13 · VirtualBox 7" entrega="conjunto de reglas nftables y pruebas" >}}
 
+{{< teoria "6.2" >}}
+
 > [!TIP]
-> **Consejo.** Aplica las reglas en este orden: **1)** escribe el fichero, **2)** compruébalo con `sudo nft -c -f /etc/nftables.conf`, **3)** programa una reversión automática (por ejemplo, restaurar la copia en 2 minutos) y **4)** carga el fichero y prueba. Si todo va bien, cancelas la reversión. Es la misma técnica que usan los administradores que gestionan cortafuegos remotos.
+> **Consejo.** Aplica las reglas en este orden: **1)** escribe el fichero, **2)** compruébalo con `sudo nft -c -f /etc/nftables.conf`, **3)** programa una reversión automática (por ejemplo, restaurar la copia en 2 minutos) y **4)** carga el fichero y prueba. Si todo va bien, cancelas la reversión. Es la misma técnica que usan los administradores que gestionan {{< g "firewall" "cortafuegos" >}} remotos.
 
 **Objetivo:** implementar la matriz de flujos (RA4 d, f).
 
@@ -208,7 +212,7 @@ sudo cp /etc/nftables.conf /etc/nftables.conf.bak                  # copia del f
 sudo systemctl disable --now firewalld 2>/dev/null; sudo systemctl disable --now ufw 2>/dev/null
 ```
 
-Crea `/etc/nftables.conf` con el **ruleset de tres zonas** del apartado 5.3 de la [teoría](/ud06/ud06-teoria/) (cópialo íntegro; ya incluye filtrado y NAT) y comprueba la sintaxis:
+Crea `/etc/nftables.conf` con el **ruleset de tres zonas** del apartado 5.3 de la [teoría](/ud06/ud06-teoria/) (cópialo íntegro; ya incluye filtrado y {{< g "nat" "NAT" >}}) y comprueba la sintaxis:
 
 ```bash
 sudo nft -c -f /etc/nftables.conf && echo "SINTAXIS CORRECTA"
@@ -270,13 +274,15 @@ sudo nft -a list chain inet filtro reenvio                               # con h
 Repite una prueba y observa qué contador aumenta. Explica qué regla ha atendido cada prueba de la tabla anterior.
 
 > [!TIP]
-> Si la prueba 1 aún no funciona, es normal: falta el servidor web en la DMZ o el DNAT (práctica 6.3) o el servicio no escucha. Si pierdes el acceso al `fw`: consola de VirtualBox → `sudo nft flush ruleset` → revisa el fichero.
+> Si la prueba 1 aún no funciona, es normal: falta el servidor web en la {{< g "dmz" "DMZ" >}} o el DNAT (práctica 6.3) o el servicio no escucha. Si pierdes el acceso al `fw`: consola de VirtualBox → `sudo nft flush ruleset` → revisa el fichero.
 
 ---
 
 ## Práctica 6.3 · NAT y publicación de un servicio en la DMZ
 
 {{< practica num="6.3" tipo="Guiada" duracion="1 h" nivel="2" ra="RA4:c,d" entorno="Debian 13 · VirtualBox 7" entrega="servicio publicado y comprobación desde fuera" >}}
+
+{{< teoria "6.3" >}}
 
 **Objetivo:** salir con masquerade, publicar con DNAT y verificar el camino completo (RA4 d, RA3 a).
 
@@ -309,7 +315,7 @@ Anota qué direcciones ve cada captura y explica cómo regresa la respuesta con 
 
 <!-- hint:h6 -->
 {{% details title="🎯 Resultado esperado" open=false %}}
-Captura en cada lado del cortafuegos: en `enp0s3` (WAN) el destino es `192.168.100.100`; en `enp0s9` (DMZ) el mismo tráfico llega ya con destino `172.16.0.10`. Eso es **DNAT** en acción: la dirección de destino se reescribe antes del reenvío.
+Captura en cada lado del {{< g "firewall" "cortafuegos" >}}: en `enp0s3` (WAN) el destino es `192.168.100.100`; en `enp0s9` ({{< g "dmz" "DMZ" >}}) el mismo tráfico llega ya con destino `172.16.0.10`. Eso es **DNAT** en acción: la dirección de destino se reescribe antes del reenvío.
 {{% /details %}}
 
 #### Comprobar la contención de la DMZ
@@ -336,7 +342,7 @@ sudo nft list chain inet filtro reenvio | grep -B1 'DMZ-A-LAN'          # el con
 
 <!-- hint:h7 -->
 {{% details title="💡 Pista" open=false %}}
-Para el servidor de la DMZ y observa qué ocurre desde Internet: la regla de NAT sigue existiendo, pero la conexión se rechaza o expira. Esto sirve para diferenciar **un fallo del servicio** de **un fallo del cortafuegos**: mira los contadores de las reglas y los registros.
+Para el servidor de la DMZ y observa qué ocurre desde Internet: la regla de {{< g "nat" "NAT" >}} sigue existiendo, pero la conexión se rechaza o expira. Esto sirve para diferenciar **un fallo del servicio** de **un fallo del cortafuegos**: mira los contadores de las reglas y los registros.
 {{% /details %}}
 
 ---
@@ -344,6 +350,8 @@ Para el servidor de la DMZ y observa qué ocurre desde Internet: la regla de NAT
 ## Práctica 6.4 · Endurecimiento TCP/IP, registro y diagnóstico
 
 {{< practica num="6.4" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="2" ra="RA4:e,g" entorno="Debian 13 · VirtualBox 7" entrega="registro y diagnóstico" >}}
+
+{{< teoria "6.4" >}}
 
 #### Parámetros del núcleo del cortafuegos
 
@@ -361,7 +369,7 @@ sysctl net.ipv4.ip_forward net.ipv4.conf.all.rp_filter net.ipv4.conf.all.accept_
 1. Genera **tres tipos de eventos de bloqueo** controlados:
    - Desde `sad-cli` a un puerto no publicado del `fw`: `nc -zv -w 2 192.168.100.100 8080`.
    - Desde `web-dmz` a la LAN (práctica 3.3).
-   - Desde `cli-lan` a un servicio no permitido de la DMZ: `nc -zv -w 2 172.16.0.10 3306`.
+   - Desde `cli-lan` a un servicio no permitido de la {{< g "dmz" "DMZ" >}}: `nc -zv -w 2 172.16.0.10 3306`.
 2. Extrae los eventos y rellena:
 
 ```bash
@@ -373,7 +381,7 @@ sudo journalctl -k --since "10 min ago" | grep -E 'FW-IN-DROP|FW-FWD-DROP|DMZ-A-
 | | | | | | | |
 
 3. Comprueba la **hora**: ¿están sincronizadas las cuatro VM? (`timedatectl`; instala `chrony` si no). Explica por qué es imprescindible para correlacionar eventos.
-4. Indica **qué eventos enviarías a un servidor de registros o SIEM** (UD04: Wazuh): cambios de reglas, autenticaciones administrativas, bloqueos repetidos, DMZ → LAN, alertas de IDS.
+4. Indica **qué eventos enviarías a un servidor de registros o SIEM** (UD04: {{< g "wazuh" "Wazuh" >}}): cambios de reglas, autenticaciones administrativas, bloqueos repetidos, DMZ → LAN, alertas de {{< g "ids" "IDS" >}}.
 
 #### Diagnóstico guiado: tres averías
 
@@ -398,6 +406,8 @@ Sigue siempre el mismo método, **capa por capa**: (1) enlace (`ip -br link`), (
 
 {{< practica num="6.5" tipo="Guiada" duracion="2 h" nivel="2" ra="RA5:b,c,d,e,g" entorno="Debian 13 · VirtualBox 7" entrega="Squid con autenticación y restricciones" >}}
 
+{{< teoria "6.5" >}}
+
 > [!TIP]
 > **Consejo.** Para ver qué hace Squid mientras pruebas, deja abierto `sudo tail -f /var/log/squid/access.log` en otra terminal. Los códigos `TCP_MISS`, `TCP_HIT` y `TCP_DENIED` te dicen si la petición fue al servidor, se atendió desde la caché o fue rechazada por tus reglas; con ellos justificas si la política que has escrito se comporta como pretendías.
 
@@ -415,7 +425,7 @@ sudo systemctl enable --now squid
 sudo ss -tlnp | grep 3128
 ```
 
-Permite el acceso al puerto 3128 desde la LAN en el cortafuegos (regla en la cadena `entrada`):
+Permite el acceso al puerto 3128 desde la LAN en el {{< g "firewall" "cortafuegos" >}} (regla en la cadena `entrada`):
 
 ```bash
 sudo nft add rule inet filtro entrada iifname "enp0s8" tcp dport 3128 accept
@@ -453,7 +463,7 @@ sudo tail -n 10 /var/log/squid/access.log | tee ~/ud7-evidencias/05-access.log
 {{% details title="🔧 Si algo falla" open=false %}}
 - **`403 Forbidden` / `TCP_DENIED`:** el cliente no está en una ACL permitida o el sitio está en la lista de bloqueados. Mira `sudo tail -f /var/log/squid/access.log` mientras pruebas.
 - **No hay respuesta:** comprueba que Squid escucha (`ss -tlnp | grep 3128`) y que el cortafuegos del `fw` permite el puerto 3128 desde la LAN.
-- **El navegador salta el proxy:** `curl` usa `http_proxy` si lo exportas; los navegadores tienen su propia configuración.
+- **El navegador salta el {{< g "proxy" "proxy" >}}:** `curl` usa `http_proxy` si lo exportas; los navegadores tienen su propia configuración.
 {{% /details %}}
 
 #### Autenticación
@@ -477,7 +487,7 @@ sudo tail -n 3 /var/log/squid/access.log            # ahora el log muestra el us
 #### Modo transparente
 
 1. Añade a `squid.conf`: `http_port 3129 intercept`; `sudo squid -k parse && sudo squid -k reconfigure`.
-2. En `fw`, añade la redirección a la tabla NAT (**antes** de la regla DNAT de Internet→DMZ no es necesario: son interfaces distintas):
+2. En `fw`, añade la redirección a la tabla {{< g "nat" "NAT" >}} (**antes** de la regla DNAT de Internet→{{< g "dmz" "DMZ" >}} no es necesario: son interfaces distintas):
 
 ```bash
 sudo nft add rule ip nat prerouting iifname "enp0s8" ip saddr 192.168.50.0/24 tcp dport 80 redirect to :3129
@@ -489,7 +499,7 @@ sudo nft add rule inet filtro entrada iifname "enp0s8" tcp dport 3129 accept
 
 <!-- hint:h12 -->
 > [!NOTE]
-> El modo transparente funciona bien con **HTTP**. El HTTPS no se puede interceptar sin romper el cifrado extremo a extremo (haría falta que los clientes confíen en una CA propia, lo que tiene implicaciones legales y de privacidad). Para HTTPS se configura el proxy en los clientes o se filtra por nombre (SNI).
+> El modo transparente funciona bien con **HTTP**. El {{< g "tls" "HTTPS" >}} no se puede interceptar sin romper el cifrado extremo a extremo (haría falta que los clientes confíen en una CA propia, lo que tiene implicaciones legales y de privacidad). Para HTTPS se configura el proxy en los clientes o se filtra por nombre (SNI).
 
 #### Monitorización gráfica
 
@@ -511,7 +521,9 @@ Abre `http://192.168.50.1:8088/` desde `cli-lan` y adjunta una captura con los s
 
 {{< practica num="6.6" tipo="Guiada" duracion="1 h" nivel="3" ra="RA5:a,f" entorno="Debian 13 · VirtualBox 7" entrega="proxy inverso con TLS" >}}
 
-**Objetivo:** publicar aplicaciones de forma segura con un proxy inverso (RA5 h).
+{{< teoria "6.6" >}}
+
+**Objetivo:** publicar aplicaciones de forma segura con un {{< g "proxy" "proxy" >}} inverso (RA5 h).
 
 #### Dos aplicaciones internas y el proxy
 
@@ -534,7 +546,7 @@ curl -s http://localhost/app-a/ ; curl -s http://localhost/app-b/
 
 #### TLS y cabeceras de seguridad
 
-Usa un certificado de la **PKI de la UD03** (o genera uno de prácticas) y configura el servidor HTTPS del apartado 12.3 de la teoría. Comprueba:
+Usa un certificado de la **{{< g "pki" "PKI" >}} de la UD03** (o genera uno de prácticas) y configura el servidor {{< g "tls" "HTTPS" >}} del apartado 12.3 de la teoría. Comprueba:
 
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
@@ -577,7 +589,7 @@ sudo tail -n 20 /var/log/modsec_audit.log
 3. Cambia a `SecRuleEngine On`, repite y comprueba que ahora devuelven `403`. Explica **por qué** se empieza en detección y qué harías con un falso positivo.
 
 > [!NOTE]
-> Si el paquete no está disponible en tu versión, realiza esta parte de forma documental: describe dónde situarías el WAF, qué peticiones inspeccionaría y el plan de implantación gradual (detección → ajuste → bloqueo).
+> Si el paquete no está disponible en tu versión, realiza esta parte de forma documental: describe dónde situarías el {{< g "waf" "WAF" >}}, qué peticiones inspeccionaría y el plan de implantación gradual (detección → ajuste → bloqueo).
 
 <!-- hint:h14 -->
 {{% details title="💡 Pista" open=false %}}
@@ -590,12 +602,14 @@ En `DetectionOnly` el WAF **registra** pero **no bloquea** (por eso las peticion
 
 {{< practica num="6.7" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="2" ra="RA4:f" entorno="Debian 13 · VirtualBox 7" entrega="informe comparativo de cortafuegos" >}}
 
-Repite la política mínima de la práctica 6.2 con **OPNsense** en lugar de nftables:
+{{< teoria "6.7" >}}
+
+Repite la política mínima de la práctica 6.2 con **OPNsense** en lugar de {{< g "nftables" "nftables" >}}:
 
 1. Crea la VM con los tres adaptadores (WAN `SAD-NAT`, LAN `sad-lan7`, OPT1 `sad-dmz`), instala desde la ISO (verifica su SHA-256) y cambia las credenciales por defecto.
 2. Asigna interfaces e IP (LAN `192.168.50.1/24`, OPT1 `172.16.0.1/24`). Accede por `https://192.168.50.1` desde `cli-lan`.
-3. Crea **alias** (`WEB_DMZ`, `PUERTOS_WEB`) y las reglas de la matriz de flujos: *LAN* (navegar, SSH a la DMZ), *OPT1/DMZ* (solo salida web y DNS; **bloquear DMZ → LAN con registro**), *WAN* (solo la publicación).
-4. Configura la **publicación** en *Firewall → NAT → Port Forward* (WAN:80 → 172.16.0.10:80) y verifica con `sad-cli`.
+3. Crea **alias** (`WEB_DMZ`, `PUERTOS_WEB`) y las reglas de la matriz de flujos: *LAN* (navegar, SSH a la {{< g "dmz" "DMZ" >}}), *OPT1/DMZ* (solo salida web y DNS; **bloquear DMZ → LAN con registro**), *WAN* (solo la publicación).
+4. Configura la **publicación** en *Firewall → {{< g "nat" "NAT" >}} → Port Forward* (WAN:80 → 172.16.0.10:80) y verifica con `sad-cli`.
 5. Revisa *Firewall → Log Files → Live View* y localiza los eventos de las pruebas negativas.
 6. Haz una **copia de configuración** (*System → Configuration → Backups*), descárgala y cífrala (`gpg --symmetric`).
 
@@ -607,13 +621,15 @@ Repite la política mínima de la práctica 6.2 con **OPNsense** en lugar de nft
 
 {{< practica num="6.8" tipo="Guiada" duracion="1 h" nivel="3" ra="RA4:g" entorno="Debian 13 · VirtualBox 7" entrega="prueba de fallo del perímetro" >}}
 
+{{< teoria "6.8" >}}
+
 #### Diseño
 
-Redacta la propuesta de **HA del cortafuegos**: dos cortafuegos, IP virtual en cada zona (VRRP o CARP), sincronización de reglas y de estado de conexiones, red de gestión, alimentación y enlaces redundantes, DNS y monitorización. Justifica **activo-pasivo** frente a **activo-activo**.
+Redacta la propuesta de **HA del {{< g "firewall" "cortafuegos" >}}**: dos cortafuegos, {{< g "keepalived" "IP virtual" >}} en cada zona (VRRP o CARP), sincronización de reglas y de estado de conexiones, red de gestión, alimentación y enlaces redundantes, DNS y monitorización. Justifica **activo-pasivo** frente a **activo-activo**.
 
 #### Implantación (si dispones de recursos)
 
-1. Clona `fw` como `fw2`, con IP propias en cada zona: WAN `.101`, LAN `.2`, DMZ `.2`.
+1. Clona `fw` como `fw2`, con IP propias en cada zona: WAN `.101`, LAN `.2`, {{< g "dmz" "DMZ" >}} `.2`.
 2. Instala Keepalived (ver UD05) en ambos, con una instancia VRRP por zona (VIP: WAN `192.168.100.100`, LAN `192.168.50.254`, DMZ `172.16.0.254`) agrupadas en un `vrrp_sync_group`. Los clientes pasan a usar la VIP como puerta de enlace (`cli-lan`: `192.168.50.254`).
 3. Cambia las reglas de `fw`/`fw2` a las nuevas direcciones y comprueba con las pruebas de aceptación de la práctica 2.
 4. **Prueba de fallo planificada:** con un `ping` continuo y una sesión SSH desde `cli-lan` hacia Internet, detén Keepalived en el principal:
@@ -634,7 +650,7 @@ sudo nft list ruleset | gpg --symmetric --cipher-algo AES256 -o ~/ud7-evidencias
 sudo cp -a /etc/nftables.conf /etc/sysctl.d/90-fw.conf /etc/squid/squid.conf ~/ud7-evidencias/ 2>/dev/null
 ```
 
-Prueba la **restauración** en una VM de sustitución: instala nftables, descifra (`gpg -d`), aplica con `nft -f` y repite las pruebas de aceptación. Mide el **tiempo de restauración** (RTO) y anota qué faltaba (rutas, `sysctl`, interfaces, claves).
+Prueba la **restauración** en una VM de sustitución: instala {{< g "nftables" "nftables" >}}, descifra (`gpg -d`), aplica con `nft -f` y repite las pruebas de aceptación. Mide el **tiempo de restauración** ({{< g "rpo" "RTO" >}}) y anota qué faltaba (rutas, `sysctl`, interfaces, claves).
 
 <!-- hint:h15 -->
 > [!WARNING]
@@ -646,11 +662,13 @@ Prueba la **restauración** en una VM de sustitución: instala nftables, descifr
 
 {{< practica num="6.9" tipo="Guiada" duracion="1 h" nivel="2" ra="RA3:c,f" entorno="Debian 13 · VirtualBox 7" entrega="configuración SSH y pruebas" >}}
 
+{{< teoria "6.9" >}}
+
 #### Lo que ve la red: protocolo en claro frente a cifrado
 
 Sigue el apartado 6.1 de la [teoría](/ud06/ud06-teoria/): instala la zona con autenticación básica en `sad-web`, captura tu propia petición con `tcpdump` y decodifica la cabecera `Authorization`.
 
-Resultado esperado: captura de pantalla de la cabecera, el resultado de `base64 -d` y una explicación de por qué es inseguro. Después repite la petición con **HTTPS** (certificado de la UD03, práctica 6) y comprueba que ya no se ve el contenido:
+Resultado esperado: captura de pantalla de la cabecera, el resultado de `base64 -d` y una explicación de por qué es inseguro. Después repite la petición con **{{< g "tls" "HTTPS" >}}** (certificado de la UD03, práctica 6) y comprueba que ya no se ve el contenido:
 
 ```bash
 sudo tcpdump -n -A -i enp0s3 'tcp port 443 and host 192.168.100.10' -c 20 | tee ~/ud6-evidencias/03-https.txt
@@ -670,7 +688,7 @@ Comprueba que **sin** el túnel `sad-cli` no alcanza `10.10.10.10` (no hay ruta)
 
 <!-- hint:h5 -->
 {{% details title="💡 Pista" open=false %}}
-`-N` indica que no se abra una shell (solo el túnel) y `-L 8080:10.10.10.10:80` reenvía el puerto local 8080 al puerto 80 del destino **visto desde el servidor SSH**. Para cerrar el túnel: `kill %1` (o `fg` y Ctrl+C). Los túneles son útiles, pero también una vía para saltarse el cortafuegos: en producción conviene controlarlos (`AllowTcpForwarding`).
+`-N` indica que no se abra una shell (solo el túnel) y `-L 8080:10.10.10.10:80` reenvía el puerto local 8080 al puerto 80 del destino **visto desde el servidor SSH**. Para cerrar el túnel: `kill %1` (o `fg` y Ctrl+C). Los túneles son útiles, pero también una vía para saltarse el {{< g "firewall" "cortafuegos" >}}: en producción conviene controlarlos (`AllowTcpForwarding`).
 {{% /details %}}
 
 #### Bastión con `ProxyJump`
@@ -735,8 +753,10 @@ sudo sshd -t && sudo systemctl reload ssh
 
 {{< practica num="6.10" tipo="Guiada" duracion="2 h" nivel="3" ra="RA3:d,e" entorno="Debian 13 · VirtualBox 7" entrega="túnel WireGuard operativo" >}}
 
+{{< teoria "6.10" >}}
+
 > [!NOTE]
-> **Comentario.** Una VPN no es seguridad completa, es **un túnel**: cifra el trayecto pero no decide qué puede hacer el usuario al llegar. Complétala siempre con filtrado de lo que el cliente VPN puede alcanzar (principio de mínimo privilegio) y con MFA. Las claves de WireGuard se tratan como contraseñas: se generan en cada cliente y la privada no sale de él.
+> **Comentario.** Una {{< g "vpn" "VPN" >}} no es seguridad completa, es **un túnel**: cifra el trayecto pero no decide qué puede hacer el usuario al llegar. Complétala siempre con filtrado de lo que el cliente VPN puede alcanzar (principio de {{< g "sudo" "mínimo privilegio" >}}) y con {{< g "mfa" "MFA" >}}. Las claves de {{< g "wireguard" "WireGuard" >}} se tratan como contraseñas: se generan en cada cliente y la privada no sale de él.
 
 **Objetivo:** que `sad-cli` (fuera de la sede) acceda por un túnel cifrado al servidor interno `srv-lan` y **solo** a lo permitido (RA3 d, e).
 
@@ -849,10 +869,12 @@ Si `wg show` no muestra `latest handshake`: (1) el puerto **UDP 51820** debe est
 
 {{< practica num="6.11" tipo="Guiada" duracion="1 h" nivel="3" ra="RA3:f,g" entorno="Debian 13 · VirtualBox 7" entrega="autenticación RADIUS comprobada" >}}
 
+{{< teoria "6.11" >}}
+
 > [!TIP]
 > **Consejo.** Si FreeRADIUS no autentica, detén el servicio y ejecútalo en primer plano con `sudo freeradius -X`: muestra paso a paso qué módulo procesa cada petición y por qué rechaza. Prueba primero con `radtest` desde el propio servidor, y solo después desde el cliente. Casi todos los fallos son de secreto compartido o de IP del cliente no autorizada en `clients.conf`.
 
-**Objetivo:** montar un servidor RADIUS y comprobar autenticaciones correctas e incorrectas (RA3 f, g).
+**Objetivo:** montar un servidor {{< g "aaa" "RADIUS" >}} y comprobar autenticaciones correctas e incorrectas (RA3 f, g).
 
 En `gw-vpn`:
 
@@ -863,7 +885,7 @@ sudo cp /etc/freeradius/3.0/clients.conf /etc/freeradius/3.0/clients.conf.bak
 sudo cp /etc/freeradius/3.0/mods-config/files/authorize /etc/freeradius/3.0/mods-config/files/authorize.bak
 ```
 
-1. **Declara un cliente** (*NAS*) en `/etc/freeradius/3.0/clients.conf`:
+1. **Declara un cliente** (*{{< g "nas" "NAS" >}}*) en `/etc/freeradius/3.0/clients.conf`:
 
 ```text
 client lab-nas {
@@ -897,9 +919,9 @@ radtest ana ClavePruebaAna1 192.168.100.90 0 SecretoEquivocado                  
 
 Anota para cada caso la respuesta y qué ves en la salida de depuración del servidor.
 
-5. **Pregunta de seguridad.** Sal de la depuración (`Ctrl+C`), activa el servicio (`sudo systemctl enable --now freeradius`) y comprueba con `sudo ss -ulnp | grep 1812` en qué interfaz escucha. Restringe el acceso a `1812/udp` y `1813/udp` desde la red de gestión con el cortafuegos.
+5. **Pregunta de seguridad.** Sal de la depuración (`Ctrl+C`), activa el servicio (`sudo systemctl enable --now freeradius`) y comprueba con `sudo ss -ulnp | grep 1812` en qué interfaz escucha. Restringe el acceso a `1812/udp` y `1813/udp` desde la red de gestión con el {{< g "firewall" "cortafuegos" >}}.
 
-**Ampliación (opcional):** configura el módulo **`pam_radius_auth`** en `sad-web` para que el inicio de sesión de un usuario de prueba se valide contra RADIUS (copia antes los ficheros de `/etc/pam.d/`, mantén una sesión de `root` abierta y revierte al terminar), o conecta un punto de acceso virtual con `hostapd` (WPA2/WPA3-Enterprise) al servidor.
+**Ampliación (opcional):** configura el módulo **`pam_radius_auth`** en `sad-web` para que el inicio de sesión de un usuario de prueba se valide contra RADIUS (copia antes los ficheros de `/etc/pam.d/`, mantén una sesión de `root` abierta y revierte al terminar), o conecta un punto de acceso virtual con `hostapd` ({{< g "wpa" "WPA2" >}}/WPA3-Enterprise) al servidor.
 
 <!-- hint:h9 -->
 {{% details title="💡 Pista" open=false %}}
@@ -911,6 +933,8 @@ Arranca FreeRADIUS en primer plano y en modo depuración (`sudo freeradius -X`) 
 ## Práctica 6.12 · VPN sitio a sitio con IPsec (opcional)
 
 {{< practica num="6.12" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="3" ra="RA3:d" entorno="Debian 13 · VirtualBox 7" entrega="túnel IPsec sitio a sitio" >}}
+
+{{< teoria "6.12" >}}
 
 Requiere dos pasarelas (`gw-sede` y `gw-oficina`, cada una con una LAN interna). Sigue el apartado 8.4 de la [teoría](/ud06/ud06-teoria/) con **strongSwan**:
 
@@ -931,12 +955,12 @@ Requiere dos pasarelas (`gw-sede` y `gw-oficina`, cada una con una LAN interna).
 
 **Resultado esperado** (PDF o Markdown con capturas y ficheros de configuración sin secretos; no se entrega), basado en el supuesto de la teoría:
 
-1. **Análisis y diseño**: zonas, diagrama, **matriz de flujos** y justificación de la arquitectura (un cortafuegos de tres patas frente a dos cortafuegos).
-2. **Implantación** de las prácticas 2 y 3 (reglas nftables y NAT) con el fichero `nftables.conf` comentado.
+1. **Análisis y diseño**: zonas, diagrama, **matriz de flujos** y justificación de la arquitectura (un {{< g "firewall" "cortafuegos" >}} de tres patas frente a dos cortafuegos).
+2. **Implantación** de las prácticas 2 y 3 (reglas {{< g "nftables" "nftables" >}} y {{< g "nat" "NAT" >}}) con el fichero `nftables.conf` comentado.
 3. **Plan de pruebas** ejecutado con la tabla positivas/negativas y los contadores de reglas.
 4. **Registro y diagnóstico**: eventos analizados, procedimiento de respuesta inicial y la resolución de **una avería guiada** (síntoma → hipótesis → prueba → solución).
-5. **Proxy**: Squid con ACL, autenticación y modo transparente; análisis de `access.log`; reflexión sobre HTTPS y privacidad.
-6. **Proxy inverso**: Nginx con TLS, cabeceras y limitación; valoración del WAF.
+5. **Proxy**: Squid con ACL, autenticación y modo transparente; análisis de `access.log`; reflexión sobre {{< g "tls" "HTTPS" >}} y privacidad.
+6. **Proxy inverso**: Nginx con TLS, cabeceras y limitación; valoración del {{< g "waf" "WAF" >}}.
 7. **Continuidad**: diseño de HA, copia cifrada y **restauración probada** con su tiempo.
 8. **Documentación** final del cortafuegos (diagrama, matriz, configuración, procedimiento de restauración y excepciones).
 
@@ -968,33 +992,33 @@ Requiere dos pasarelas (`gw-sede` y `gw-oficina`, cada una con una LAN interna).
 ## Buenas prácticas de seguridad aplicadas
 
 - **Política `drop` por defecto**, reglas mínimas justificadas por la matriz de flujos.
-- **DMZ → LAN denegado y registrado**; la DMZ solo sale a lo necesario.
+- **{{< g "dmz" "DMZ" >}} → LAN denegado y registrado**; la DMZ solo sale a lo necesario.
 - **Pruebas positivas y negativas** tras cada cambio, con evidencia.
 - **Cambios con red de seguridad**: copia, `nft -c`, «deshacer» programado.
-- Administración del cortafuegos **solo** desde la red de gestión.
+- Administración del {{< g "firewall" "cortafuegos" >}} **solo** desde la red de gestión.
 - Registros con límite, hora sincronizada y centralizados; informes de Squid con acceso restringido.
-- Proxy: informar a los usuarios y no inspeccionar HTTPS sin justificación legal.
+- Proxy: informar a los usuarios y no inspeccionar {{< g "tls" "HTTPS" >}} sin justificación legal.
 - Copias de configuración **cifradas** y fuera del cortafuegos; restauración probada.
 
 ## Preguntas de autoevaluación
 
-1. ¿Qué es una DMZ y por qué la DMZ no debe poder iniciar conexiones hacia la LAN?
-2. ¿Qué diferencia hay entre un cortafuegos con estado y uno sin estado?
+1. ¿Qué es una {{< g "dmz" "DMZ" >}} y por qué la DMZ no debe poder iniciar conexiones hacia la LAN?
+2. ¿Qué diferencia hay entre un {{< g "firewall" "cortafuegos" >}} con estado y uno sin estado?
 3. ¿En qué hook se aplica el DNAT y en cuál el masquerade? ¿Por qué?
 4. ¿Qué diferencia hay entre `drop` y `reject`? ¿Cuándo usar cada uno?
 5. ¿Qué cinco requisitos deben cumplirse para publicar un servicio de la DMZ?
 6. ¿Para qué sirve `nft -c -f` y por qué conviene programar un «deshacer» antes de aplicar reglas por SSH?
 7. ¿Qué datos mínimos debe contener un registro de cortafuegos para ser útil?
-8. ¿Qué diferencia hay entre un proxy directo, uno transparente y uno inverso?
-9. ¿Por qué el proxy transparente no intercepta HTTPS con facilidad y qué implicaciones legales tiene la inspección TLS?
+8. ¿Qué diferencia hay entre un {{< g "proxy" "proxy" >}} directo, uno transparente y uno inverso?
+9. ¿Por qué el proxy transparente no intercepta {{< g "tls" "HTTPS" >}} con facilidad y qué implicaciones legales tiene la inspección TLS?
 10. ¿Qué ventajas aporta Nginx como proxy inverso frente a exponer los servidores directamente?
-11. ¿Por qué un WAF debe empezar en modo detección?
+11. ¿Por qué un {{< g "waf" "WAF" >}} debe empezar en modo detección?
 12. ¿Qué aporta `conntrackd` en un par de cortafuegos redundantes?
 13. ¿Qué incluirías en la documentación de un cortafuegos?
 
 ## Resumen
 
-Has construido un perímetro completo: tres zonas con política `drop`, publicación por DNAT, contención de la DMZ, registros útiles, proxies que controlan la salida y protegen la entrada, y un plan de continuidad con copias y alta disponibilidad. Lo importante: **planificar con una matriz de flujos, aplicar con red de seguridad, comprobar cada fila con pruebas positivas y negativas y documentar**.
+Has construido un perímetro completo: tres zonas con política `drop`, publicación por DNAT, contención de la {{< g "dmz" "DMZ" >}}, registros útiles, proxies que controlan la salida y protegen la entrada, y un plan de continuidad con copias y {{< g "alta" "alta disponibilidad" >}}. Lo importante: **planificar con una matriz de flujos, aplicar con red de seguridad, comprobar cada fila con pruebas positivas y negativas y documentar**.
 
 ## Referencias y documentación oficial
 
