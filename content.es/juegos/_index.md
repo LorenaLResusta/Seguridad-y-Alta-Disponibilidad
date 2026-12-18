@@ -16,5 +16,11 @@ Juegos para repasar jugando, en clase por parejas o por tu cuenta antes de un ex
 | [Juegos UD04](/ud04/ud04-juegos/) | UD04 · Fortificación de hosts | Rosco, caza de errores en un `sshd_config`, memory y duelo «Bastionado de srv-clinica» |
 | [Escape room UD1–UD4](/guia/escape-room-ud1-ud4/) | UD01 a UD04 | Cuatro salas y una puerta final con el ciclo defensivo |
 
+## Misiones de repaso para jugar en línea
+
+Un juego por unidad (UD01 a UD07) con quiz de vidas y rachas, parejas, caza de errores y un caso con decisiones. Suman puntos, dan insignias y suben de rango.
+
+- [Abrir las Misiones de SAD](https://claude.ai/artifact/Tt6DixNLg9FURCJqKqB2TK)
+
 > [!TIP]
 > Orden recomendado: **rosco** y **caza de errores** al terminar la teoría, **memory** y **escape room** en la sesión de repaso, y el **duelo** como actividad final de la unidad.
