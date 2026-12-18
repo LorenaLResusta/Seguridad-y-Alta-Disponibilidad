@@ -11,9 +11,9 @@ math: true
 
 A las 9:00 de un lunes la web de citas de una clínica deja de responder. Cada hora parada supone citas perdidas, pacientes que llaman por teléfono, recepción desbordada y, a veces, sanciones contractuales. Lo grave no es que algo falle (**todo acaba fallando**: discos, fuentes de alimentación, cables, actualizaciones, errores humanos), sino que **un único fallo detenga el servicio completo**.
 
-La **alta disponibilidad** (HA, *High Availability*) es el conjunto de técnicas de diseño que permite que un servicio siga prestándose, con una interrupción mínima o nula, cuando un componente falla. No consiste en evitar los fallos, sino en **diseñar el sistema para que los fallos no se noten** (o se noten muy poco). Cuando el fallo es tan grave que ninguna redundancia local lo absorbe (un incendio, un *ransomware*, la pérdida del centro de datos), entra en juego la **continuidad de negocio**: planes, procedimientos y un centro de respaldo para recuperar la actividad en un plazo asumible.
+La **{{< g "alta" "alta disponibilidad" >}}** (HA, *High Availability*) es el conjunto de técnicas de diseño que permite que un servicio siga prestándose, con una interrupción mínima o nula, cuando un componente falla. No consiste en evitar los fallos, sino en **diseñar el sistema para que los fallos no se noten** (o se noten muy poco). Cuando el fallo es tan grave que ninguna redundancia local lo absorbe (un incendio, un *{{< g "ransomware" "ransomware" >}}*, la pérdida del centro de datos), entra en juego la **continuidad de negocio**: planes, procedimientos y un centro de respaldo para recuperar la actividad en un plazo asumible.
 
-En esta unidad cierras el círculo del módulo. En la [UD02](/ud02/ud02-teoria/) viste cómo proteger los datos con RAID y copias de seguridad; en la [UD04](/ud04/ud04-teoria/) cómo fortificar un servidor; en la [UD06](/ud06/ud06-teoria/) cómo publicar servicios detrás de un cortafuegos y un *proxy* inverso. Aquí aprenderás a que **el servicio sobreviva** cuando un servidor, un disco, una red o un centro de datos entero se caen, y a **demostrarlo con una prueba de fallo**.
+En esta unidad cierras el círculo del módulo. En la [UD02](/ud02/ud02-teoria/) viste cómo proteger los datos con {{< g "raid" "RAID" >}} y copias de seguridad; en la [UD04](/ud04/ud04-teoria/) cómo fortificar un servidor; en la [UD06](/ud06/ud06-teoria/) cómo publicar servicios detrás de un {{< g "firewall" "cortafuegos" >}} y un *{{< g "proxy" "proxy" >}}* inverso. Aquí aprenderás a que **el servicio sobreviva** cuando un servidor, un disco, una red o un centro de datos entero se caen, y a **demostrarlo con una prueba de fallo**.
 
 {{< ra "RA6" "RA5:h" >}}
 
@@ -47,13 +47,13 @@ En esta unidad cierras el círculo del módulo. En la [UD02](/ud02/ud02-teoria/)
 Al terminar esta unidad serás capaz de:
 
 - Calcular la **disponibilidad** de un sistema y traducirla a tiempo de parada anual, distinguiendo SLA, SLO y SLI.
-- Identificar **puntos únicos de fallo** (SPOF) en una infraestructura y proponer medidas proporcionadas a su coste e impacto.
-- Definir el **RTO** y el **RPO** de un servicio y relacionarlos con la solución técnica elegida.
+- Identificar **puntos únicos de fallo** ({{< g "spof" "SPOF" >}}) en una infraestructura y proponer medidas proporcionadas a su coste e impacto.
+- Definir el **{{< g "rpo" "RTO" >}}** y el **RPO** de un servicio y relacionarlos con la solución técnica elegida.
 - Comparar configuraciones **activo-pasivo y activo-activo** y soluciones de **escalado** para una demanda creciente.
 - Describir las soluciones **hardware** de continuidad: alimentación, RAID y redundancia de red.
 - Valorar la **virtualización** (hipervisores, Proxmox VE, contenedores) como herramienta de alta disponibilidad.
-- Implantar un **servidor redundante** con IP virtual (VRRP y Keepalived) y un **balanceador de carga** (HAProxy) con comprobaciones de salud.
-- Explicar cómo un *clúster* Pacemaker/Corosync usa el **quórum** y el *fencing* para evitar el cerebro dividido.
+- Implantar un **servidor redundante** con {{< g "keepalived" "IP virtual" >}} (VRRP y Keepalived) y un **balanceador de carga** ({{< g "balanceo" "HAProxy" >}}) con comprobaciones de salud.
+- Explicar cómo un *clúster* {{< g "cluster" "Pacemaker" >}}/Corosync usa el **quórum** y el *fencing* para evitar el cerebro dividido.
 - Elegir un sistema de **almacenamiento redundante** (iSCSI, NFS, DRBD, Ceph) y configurar la **replicación** de una base de datos, distinguiéndola de la copia de seguridad.
 - **Monitorizar** la disponibilidad y definir alertas útiles.
 - Evaluar la alta disponibilidad en la **nube** y elaborar un plan de **continuidad de negocio** (BIA, BCP, DRP).
@@ -83,7 +83,7 @@ Estos tres conceptos se confunden a menudo. Se diferencian por **cuánto dura la
 La alta disponibilidad es la pieza **técnica** del problema; la continuidad de negocio es la pieza **organizativa** que la incluye (apartado 11).
 
 > [!NOTE]
-> **Comentario.** La alta disponibilidad es un **objetivo de negocio** antes que una tecnología. Una consulta que factura poco no necesita cinco nueves; una que no puede atender sin su sistema, sí necesita redundancia real. Por eso el primer paso siempre es preguntar *cuánto cuesta una hora parada* y *cuántos datos puede perder la empresa*. La solución técnica se dimensiona después con esas respuestas.
+> **Comentario.** La alta disponibilidad es un **objetivo de negocio** antes que una tecnología. Una consulta que factura poco no necesita cinco {{< g "disponibilidad" "nueves" >}}; una que no puede atender sin su sistema, sí necesita redundancia real. Por eso el primer paso siempre es preguntar *cuánto cuesta una hora parada* y *cuántos datos puede perder la empresa*. La solución técnica se dimensiona después con esas respuestas.
 
 ### 1.3 Lo que no es alta disponibilidad
 
@@ -93,6 +93,8 @@ La alta disponibilidad es la pieza **técnica** del problema; la continuidad de 
 > - **RAID no es una copia de seguridad**: protege del fallo de un disco, no del borrado accidental ni del *ransomware* (UD02).
 > - **La replicación no es una copia de seguridad**: un `DROP TABLE` o un cifrado malicioso se replican en milisegundos a todas las réplicas.
 > - **Una instantánea de la máquina virtual no es una copia de seguridad**: vive en el mismo almacenamiento que la máquina.
+
+{{< practicas "ud07/ud07-teoria#1" >}}
 
 ---
 
@@ -329,6 +331,8 @@ flowchart LR
 > [!NOTE]
 > Un RPO bajo se consigue **replicando** los datos con frecuencia; un RTO bajo, **automatizando la conmutación**. Cuanto más bajos, más caro. La UD02 (copias de seguridad) y la UD07 (HA) se complementan: la HA protege contra el fallo de un componente; la copia protege contra el borrado, la corrupción o el *ransomware*. Una buena práctica es **medir** el RTO y el RPO reales con una prueba de fallo y compararlos con los objetivos.
 
+{{< practicas "ud07/ud07-teoria#2" >}}
+
 ---
 
 ## 3. Configuraciones de alta disponibilidad y escalabilidad
@@ -475,6 +479,8 @@ Fíjate en `Requests per second` (rendimiento), `Time per request` (latencia) y 
 > [!CAUTION]
 > Lanza pruebas de carga **solo contra tus propios servicios** de prácticas. Una prueba de carga contra un tercero es, a efectos prácticos, un ataque de denegación de servicio.
 
+{{< practicas "ud07/ud07-teoria#3" >}}
+
 ---
 
 ## 4. Redundancia de hardware y de red
@@ -484,7 +490,7 @@ El criterio RA6.b pide identificar las **soluciones hardware** que aseguran la c
 ### 4.1 Alimentación
 
 - **Fuentes de alimentación redundantes** (en servidores): si una falla, la otra mantiene el equipo. Cada fuente se conecta a un **circuito o regleta distinto**; si ambas cuelgan del mismo enchufe, la redundancia es solo aparente.
-- **SAI** (UPS): mantiene la energía unos minutos y permite un apagado ordenado. Se monitoriza con **NUT** (*Network UPS Tools*) para apagar los servidores automáticamente (UD02).
+- **{{< g "sai" "SAI" >}}** (UPS): mantiene la energía unos minutos y permite un apagado ordenado. Se monitoriza con **NUT** (*Network UPS Tools*) para apagar los servidores automáticamente (UD02).
 - **Generador** para cortes largos en centros de datos, y doble acometida eléctrica en los más exigentes.
 
 ### 4.2 Almacenamiento: RAID y discos de repuesto
@@ -572,6 +578,8 @@ sudo ip link set enp0s8 up               # restablece el enlace
 
 `ip link set ... down` desactiva una interfaz sin tocar el cable, y es la forma habitual de simular el fallo en un entorno de prácticas. La redundancia de red se completa con **dos *switches*** (cada tarjeta del *bond* en uno distinto, lo que exige LACP multichasis o `active-backup`), **dos routers** con VRRP (apartado 6.1) y, en entornos críticos, **dos proveedores de acceso** (*multihoming*).
 
+{{< practicas "ud07/ud07-teoria#4" >}}
+
 ---
 
 ## 5. Virtualización y alta disponibilidad
@@ -588,7 +596,7 @@ Al virtualizar, el «servidor» deja de ser un equipo físico para ser un **conj
 - **Entornos de prueba**: réplicas del entorno de producción, redes aisladas y *snapshots* permiten **simular fallos** sin riesgo, que es justo lo que haces en las prácticas.
 
 > [!WARNING]
-> Virtualizar **concentra** el riesgo: si 20 máquinas viven en un único anfitrión, ese anfitrión es el SPOF de las 20. Dos balanceadores virtuales en el mismo servidor físico no son redundantes frente al fallo de ese servidor. La virtualización exige un *clúster* de anfitriones y almacenamiento compartido o replicado.
+> Virtualizar **concentra** el riesgo: si 20 máquinas viven en un único anfitrión, ese anfitrión es el {{< g "spof" "SPOF" >}} de las 20. Dos balanceadores virtuales en el mismo servidor físico no son redundantes frente al fallo de ese servidor. La virtualización exige un *clúster* de anfitriones y almacenamiento compartido o replicado.
 
 ### 5.2 Hipervisores de tipo 1 y de tipo 2
 
@@ -601,7 +609,7 @@ Al virtualizar, el «servidor» deja de ser un equipo físico para ser un **conj
 
 ### 5.3 Proxmox VE
 
-**Proxmox VE** (versión 9.x, basada en Debian 13) es una plataforma libre de virtualización que combina **KVM** (máquinas virtuales completas) y **LXC** (contenedores de sistema), con interfaz web, *clúster*, copias de seguridad, almacenamiento Ceph y ZFS y un gestor de alta disponibilidad integrado. Usa **Corosync** para la comunicación entre nodos y el quórum.
+**Proxmox VE** (versión 9.x, basada en Debian 13) es una plataforma libre de virtualización que combina **KVM** (máquinas virtuales completas) y **LXC** (contenedores de sistema), con interfaz web, *clúster*, copias de seguridad, almacenamiento Ceph y ZFS y un gestor de {{< g "alta" "alta disponibilidad" >}} integrado. Usa **Corosync** para la comunicación entre nodos y el quórum.
 
 | Concepto | Descripción |
 |---|---|
@@ -629,7 +637,7 @@ flowchart TB
   R --- N3
 ```
 
-Para que una máquina pueda arrancar en otro nodo, **sus discos deben ser accesibles desde él**: almacenamiento compartido (NFS, iSCSI, Ceph) o **replicado** (ZFS con replicación periódica, con un RPO de minutos). Los comandos básicos, ejecutados como `root` en un nodo Proxmox:
+Para que una máquina pueda arrancar en otro nodo, **sus discos deben ser accesibles desde él**: almacenamiento compartido (NFS, iSCSI, Ceph) o **replicado** (ZFS con replicación periódica, con un {{< g "rpo" "RPO" >}} de minutos). Los comandos básicos, ejecutados como `root` en un nodo Proxmox:
 
 ```bash
 pvecm create labsad                      # crea el clúster "labsad" en el primer nodo
@@ -658,7 +666,7 @@ qm migrate 100 pve2 --online             # migración en vivo de la VM 100 al no
 | Uso típico | Sistemas operativos completos, Windows | Servicios sin estado, escalado horizontal |
 
 > [!WARNING]
-> **Atención: *split-brain*.** Si dos nodos pierden la comunicación entre sí, cada uno puede creer que el otro ha caído y activarse a la vez: dos servidores atendiendo con datos que divergen. Para evitarlo, los clústeres usan **quórum** (mayoría de votos) y, a veces, *fencing* para aislar al nodo dudoso. Por eso un clúster serio necesita un número **impar** de votos: con dos nodos se añade un tercer voto (un dispositivo de quórum).
+> **Atención: *split-brain*.** Si dos nodos pierden la comunicación entre sí, cada uno puede creer que el otro ha caído y activarse a la vez: dos servidores atendiendo con datos que divergen. Para evitarlo, los {{< g "cluster" "clústeres" >}} usan **quórum** (mayoría de votos) y, a veces, *fencing* para aislar al nodo dudoso. Por eso un clúster serio necesita un número **impar** de votos: con dos nodos se añade un tercer voto (un dispositivo de quórum).
 
 ### 5.5 *Clústeres*: tipos y utilidad
 
@@ -672,6 +680,8 @@ El criterio RA6.g pide evaluar la utilidad de los *clústeres*. Un **clúster** 
 | **Almacenamiento** | Datos distribuidos y replicados | Ceph | Apartado 8.4 |
 
 Un *clúster* aumenta la **fiabilidad** (tolera fallos) y la **productividad** (más capacidad), a cambio de **más complejidad**: más piezas que configurar, vigilar y actualizar, y nuevos modos de fallo como el cerebro dividido. Esa complejidad solo compensa cuando el coste de la parada la supera.
+
+{{< practicas "ud07/ud07-teoria#5" >}}
 
 ---
 

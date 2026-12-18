@@ -8,7 +8,7 @@ bookToc: true
 
 {{< ra "RA6" >}}
 
-Cálculo de disponibilidad, RAID 1 con fallo de disco, servicio web de dos nodos con base de datos, balanceo con HAProxy, IP virtual con Keepalived, replicación de MariaDB, pruebas de carga y de fallo, y diseño de un clúster (Pacemaker y Proxmox).
+Cálculo de disponibilidad, {{< g "raid" "RAID" >}} 1 con fallo de disco, servicio web de dos nodos con base de datos, {{< g "balanceo" "balanceo" >}} con HAProxy, {{< g "keepalived" "IP virtual" >}} con Keepalived, replicación de MariaDB, pruebas de carga y de fallo, y diseño de un clúster ({{< g "cluster" "Pacemaker" >}} y Proxmox).
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
@@ -34,25 +34,25 @@ Cálculo de disponibilidad, RAID 1 con fallo de disco, servicio web de dos nodos
 
 Estos son los contenidos de las prácticas que se preguntan (no hace falta memorizar comandos largos, sí saber **qué hacen y cómo interpretar su resultado**):
 
-- Disponibilidad y «los nueves»: calcular el tiempo de parada anual permitido y distinguir **SLA, SLO y SLI** (7.1).
-- Qué es un **punto único de fallo** y cómo se elimina con redundancia (7.1).
-- **RAID 1** ante el fallo de un disco: degradado, sustitución y reconstrucción (7.2).
-- **Balanceo con HAProxy**: algoritmos, comprobaciones de salud (`check`) y retirada de un servidor caído (7.3, 7.4).
-- **IP virtual con Keepalived** (VRRP): prioridad, maestro y respaldo (7.5).
+- Disponibilidad y «los {{< g "disponibilidad" "nueves" >}}»: calcular el tiempo de parada anual permitido y distinguir **SLA, SLO y SLI** (7.1).
+- Qué es un **{{< g "spof" "punto único de fallo" >}}** y cómo se elimina con redundancia (7.1).
+- **{{< g "raid" "RAID" >}} 1** ante el fallo de un disco: degradado, sustitución y reconstrucción (7.2).
+- **Balanceo con {{< g "balanceo" "HAProxy" >}}**: algoritmos, comprobaciones de salud (`check`) y retirada de un servidor caído (7.3, 7.4).
+- **{{< g "keepalived" "IP virtual" >}} con Keepalived** (VRRP): prioridad, maestro y respaldo (7.5).
 - **Replicación** de MariaDB: origen y réplica, y qué ocurre al promocionar la réplica (7.6).
-- Medir una **interrupción** bajo carga y compararla con el **RTO/RPO** objetivo (7.7).
-- Para qué sirven el **quórum** y el *fencing* en un clúster (Pacemaker/Corosync) y la alta disponibilidad en Proxmox VE (7.8, 7.9).
+- Medir una **interrupción** bajo carga y compararla con el **{{< g "rpo" "RTO" >}}/RPO** objetivo (7.7).
+- Para qué sirven el **quórum** y el *fencing* en un clúster ({{< g "cluster" "Pacemaker" >}}/Corosync) y la {{< g "alta" "alta disponibilidad" >}} en Proxmox VE (7.8, 7.9).
 
 ## Objetivos
 
-- Calcular la disponibilidad y el tiempo de parada de una arquitectura, y localizar sus SPOF.
-- Montar un **RAID 1** y comprobar que sobrevive al fallo de un disco.
+- Calcular la disponibilidad y el tiempo de parada de una arquitectura, y localizar sus {{< g "spof" "SPOF" >}}.
+- Montar un **{{< g "raid" "RAID" >}} 1** y comprobar que sobrevive al fallo de un disco.
 - Desplegar una aplicación web en dos nodos con una base de datos independiente.
-- Configurar **HAProxy** con comprobaciones de salud y observar cómo retira un servidor caído.
-- Duplicar el balanceador con **Keepalived** y una IP virtual, y probar la conmutación.
+- Configurar **{{< g "balanceo" "HAProxy" >}}** con comprobaciones de salud y observar cómo retira un servidor caído.
+- Duplicar el balanceador con **{{< g "keepalived" "Keepalived" >}}** y una IP virtual, y probar la conmutación.
 - Replicar una base de datos **MariaDB** y promocionar la réplica.
 - Medir el efecto de un fallo bajo carga y registrar el tiempo de interrupción.
-- Interpretar un clúster Pacemaker/Corosync y la HA de Proxmox VE.
+- Interpretar un clúster {{< g "cluster" "Pacemaker" >}}/Corosync y la HA de Proxmox VE.
 
 > [!IMPORTANT]
 > **Cada práctica termina con una prueba de fallo.** El objetivo no es que el servicio funcione, sino comprobar **qué ocurre cuando algo deja de funcionar** y cuánto tarda en recuperarse. Anota siempre la hora del fallo y de la recuperación.
@@ -101,7 +101,7 @@ mkdir -p ~/ud5-evidencias && chmod 700 ~/ud5-evidencias
 
 #### Puertos que deben estar abiertos
 
-Si usas cortafuegos en las VM (UD04), abre solo lo necesario:
+Si usas {{< g "firewall" "cortafuegos" >}} en las VM (UD04), abre solo lo necesario:
 
 | Máquina | Puerto | Para qué |
 | --- | --- | --- |
@@ -115,7 +115,9 @@ Si usas cortafuegos en las VM (UD04), abre solo lo necesario:
 
 {{< practica num="7.1" tipo="Guiada" duracion="1 h" nivel="1" ra="RA6:a,h" entorno="Debian 13 · VirtualBox 7" entrega="cálculo de disponibilidad y SPOF" >}}
 
-**Objetivo:** localizar SPOF y cuantificar el efecto de la redundancia (RA6 a, i).
+{{< teoria "7.1" >}}
+
+**Objetivo:** localizar {{< g "spof" "SPOF" >}} y cuantificar el efecto de la redundancia (RA6 a, i).
 
 1. Dibuja la cadena de dependencias de una web: **cliente → router → firewall → switch → servidor web → base de datos → disco**. Identifica **al menos cinco SPOF** y propón para cada uno una medida proporcionada.
 2. Guarda el script `disp.py` de la teoría y ejecútalo:
@@ -134,7 +136,7 @@ python3 disp.py | tee ~/ud5-evidencias/01-disponibilidad.txt
 | MTBF = 8 760 h y MTTR = 4 h | | |
 | El mismo, con conmutación automática (MTTR = 30 s) | | |
 
-4. Define **RPO** y **RTO** realistas para una web de comercio electrónico pequeña y justifica la decisión.
+4. Define **{{< g "rpo" "RPO" >}}** y **RTO** realistas para una web de comercio electrónico pequeña y justifica la decisión.
 
 **Comprobación:** ¿qué conclusión sacas sobre dónde invertir primero? (pista: el eslabón más débil de la cadena en serie).
 
@@ -149,10 +151,12 @@ Disponibilidad = MTBF / (MTBF + MTTR). Para componentes **en serie** se multipli
 
 {{< practica num="7.2" tipo="Guiada" duracion="1 h" nivel="2" ra="RA6:b,f" entorno="Debian 13 · VirtualBox 7" entrega="RAID 1 con fallo y reconstrucción" >}}
 
+{{< teoria "7.2" >}}
+
 > [!TIP]
 > **Consejo.** Haz una captura del estado **antes** (`cat /proc/mdstat`), provoca el fallo y haz otra captura **durante** la reconstrucción. Poder explicar la diferencia entre `[UU]` y `[U_]`, y qué ocurriría con un segundo fallo, es justo lo que se espera que sepas aunque las prácticas no se entreguen.
 
-**Objetivo:** comprobar la tolerancia a fallos de disco y que RAID no es una copia de seguridad (RA6 b, f). En `web01` o en una VM aparte. Se usan ficheros como discos.
+**Objetivo:** comprobar la tolerancia a fallos de disco y que {{< g "raid" "RAID" >}} no es una copia de seguridad (RA6 b, f). En `web01` o en una VM aparte. Se usan ficheros como discos.
 
 ```bash
 sudo apt install -y mdadm                           # AlmaLinux: sudo dnf install -y mdadm
@@ -203,6 +207,8 @@ Estado normal: `[2/2] [UU]`. Tras marcar un disco como fallido: `[2/1] [U_]`, co
 ## Práctica 7.3 · Servicio web de dos nodos con base de datos
 
 {{< practica num="7.3" tipo="Guiada" duracion="1 h" nivel="2" ra="RA6:c,d" entorno="Debian 13 · VirtualBox 7" entrega="servicio de dos nodos operativo" >}}
+
+{{< teoria "7.3" >}}
 
 **Objetivo:** construir la aplicación que luego se hará redundante. La aplicación es una página PHP que muestra **qué servidor responde** y cuenta las visitas en la base de datos, de modo que se vea el estado compartido.
 
@@ -304,10 +310,10 @@ curl -s http://192.168.100.62/            # Servidor: web02 - visitas: 2   (el c
 curl -s -o /dev/null -w '%{http_code}\n' http://192.168.100.61/salud.php    # 200
 ```
 
-**Prueba de fallo (sin balanceador aún):** para MariaDB en `db01` (`sudo systemctl stop mariadb`) y repite las dos peticiones: debe aparecer el error 500/503 en **ambos** nodos. Arranca de nuevo la base de datos y comprueba que se recuperan. Esto demuestra que **`db01` es un SPOF**: duplicar los servidores web no lo elimina.
+**Prueba de fallo (sin balanceador aún):** para MariaDB en `db01` (`sudo systemctl stop mariadb`) y repite las dos peticiones: debe aparecer el error 500/503 en **ambos** nodos. Arranca de nuevo la base de datos y comprueba que se recuperan. Esto demuestra que **`db01` es un {{< g "spof" "SPOF" >}}**: duplicar los servidores web no lo elimina.
 
 > [!TIP]
-> Si falla la conexión a la BD: `sudo ss -tlnp | grep 3306` (escucha), `mariadb -h 192.168.100.70 -uappuser -pClaveAppLab1 tienda` desde el web (permiso/usuario/cortafuegos) y, en AlmaLinux, `sudo ausearch -m avc -ts recent` (SELinux).
+> Si falla la conexión a la BD: `sudo ss -tlnp | grep 3306` (escucha), `mariadb -h 192.168.100.70 -uappuser -pClaveAppLab1 tienda` desde el web (permiso/usuario/{{< g "firewall" "cortafuegos" >}}) y, en AlmaLinux, `sudo ausearch -m avc -ts recent` ({{< g "selinux" "SELinux" >}}).
 
 <!-- hint:h3 -->
 {{% details title="🔧 Si algo falla" open=false %}}
@@ -320,6 +326,8 @@ curl -s -o /dev/null -w '%{http_code}\n' http://192.168.100.61/salud.php    # 20
 ## Práctica 7.4 · Balanceo con HAProxy
 
 {{< practica num="7.4" tipo="Guiada" duracion="1 h" nivel="2" ra="RA6:e" entorno="Debian 13 · VirtualBox 7" entrega="HAProxy con retirada del nodo caído" >}}
+
+{{< teoria "7.4" >}}
 
 > [!TIP]
 > **Consejo.** Valida la configuración con `sudo haproxy -c -f /etc/haproxy/haproxy.cfg` antes de recargar. Y para ver el reparto, lanza varias peticiones seguidas (`for i in $(seq 1 10); do curl -s http://IP/; done`) y comprueba que las respuestas alternan entre los servidores. Apaga después uno y repite: debería responder solo el que queda.
@@ -381,7 +389,7 @@ sudo systemctl status haproxy --no-pager
 ```
 
 > [!NOTE]
-> En AlmaLinux, si SELinux está activo, HAProxy puede necesitar `sudo setsebool -P haproxy_connect_any on` para conectar con los backends en puertos distintos del habitual. Con el puerto 80 no es necesario.
+> En AlmaLinux, si {{< g "selinux" "SELinux" >}} está activo, {{< g "balanceo" "HAProxy" >}} puede necesitar `sudo setsebool -P haproxy_connect_any on` para conectar con los backends en puertos distintos del habitual. Con el puerto 80 no es necesario.
 
 <!-- hint:h4 -->
 > [!TIP]
@@ -412,7 +420,7 @@ Arranca de nuevo Apache en `web01`: tras `rise 2` comprobaciones correctas vuelv
 
 **Fallo 2: la aplicación falla pero el servidor web sigue vivo.** Para MariaDB en `db01`: ambos nodos devuelven 503 en `/salud.php`, HAProxy los marca **DOWN** y el cliente recibe `503 Service Unavailable`. Arranca MariaDB y comprueba la recuperación. *Pregunta:* ¿qué ventaja tiene el *health check* de aplicación frente a comprobar solo el puerto 80?
 
-**Fallo 3: se detiene HAProxy.** `sudo systemctl stop haproxy` en `lb01`: el servicio queda inaccesible. Esto demuestra que el **balanceador es ahora el SPOF** → práctica 5.
+**Fallo 3: se detiene HAProxy.** `sudo systemctl stop haproxy` en `lb01`: el servicio queda inaccesible. Esto demuestra que el **balanceador es ahora el {{< g "spof" "SPOF" >}}** → práctica 5.
 
 <!-- hint:h5 -->
 {{% details title="💡 Pista" open=false %}}
@@ -439,14 +447,16 @@ El cliente no debe notar nada: es la ventaja de la redundancia para el **manteni
 
 {{< practica num="7.5" tipo="Guiada" duracion="1 h" nivel="3" ra="RA6:d" entorno="Debian 13 · VirtualBox 7" entrega="IP virtual y conmutación medida" >}}
 
-> [!NOTE]
-> **Comentario.** Con Keepalived la IP virtual (VIP) la tiene **un solo nodo a la vez**: `ip -br a` te dice quién es el maestro en cada momento. La prioridad más alta gana, y si el nodo cae, el de respaldo la adquiere tras unos segundos (VRRP). Los clientes no notan el cambio porque siguen usando la misma IP: ese es el valor de la VIP.
+{{< teoria "7.5" >}}
 
-**Objetivo:** eliminar el SPOF del balanceador con dos nodos y una IP virtual (RA6 d).
+> [!NOTE]
+> **Comentario.** Con {{< g "keepalived" "Keepalived" >}} la IP virtual (VIP) la tiene **un solo nodo a la vez**: `ip -br a` te dice quién es el maestro en cada momento. La prioridad más alta gana, y si el nodo cae, el de respaldo la adquiere tras unos segundos (VRRP). Los clientes no notan el cambio porque siguen usando la misma IP: ese es el valor de la VIP.
+
+**Objetivo:** eliminar el {{< g "spof" "SPOF" >}} del balanceador con dos nodos y una IP virtual (RA6 d).
 
 #### Segundo balanceador
 
-En `lb02`, instala HAProxy y copia la **misma** configuración de `lb01`, pero cambiando la línea de `stats` por `bind 192.168.100.52:8404`. Valida con `haproxy -c` y arranca el servicio.
+En `lb02`, instala {{< g "balanceo" "HAProxy" >}} y copia la **misma** configuración de `lb01`, pero cambiando la línea de `stats` por `bind 192.168.100.52:8404`. Valida con `haproxy -c` y arranca el servicio.
 
 #### Keepalived en ambos
 
@@ -507,7 +517,7 @@ curl -s http://192.168.100.50/ | cut -c1-30              # el servicio responde 
 ```
 
 > [!WARNING]
-> Si tienes cortafuegos, permite el protocolo VRRP (IP 112) entre `lb01` y `lb02`, o ambos se creerán MASTER. Compruébalo con `sudo tcpdump -ni enp0s3 proto 112`: debes ver los anuncios cada segundo desde la IP del MASTER.
+> Si tienes {{< g "firewall" "cortafuegos" >}}, permite el protocolo VRRP (IP 112) entre `lb01` y `lb02`, o ambos se creerán MASTER. Compruébalo con `sudo tcpdump -ni enp0s3 proto 112`: debes ver los anuncios cada segundo desde la IP del MASTER.
 
 <!-- hint:h6 -->
 {{% details title="🔧 Si algo falla" open=false %}}
@@ -542,7 +552,7 @@ Para cada prueba rellena:
 
 <!-- hint:h7 -->
 > [!NOTE]
-> Anota en una tabla: hora del fallo, hora de recuperación, peticiones perdidas y cuál es el **tiempo real de conmutación**. Ese dato es tu RTO medido, y es lo que compararás con el que exige el SLA.
+> Anota en una tabla: hora del fallo, hora de recuperación, peticiones perdidas y cuál es el **tiempo real de conmutación**. Ese dato es tu {{< g "rpo" "RTO" >}} medido, y es lo que compararás con el que exige el SLA.
 
 ---
 
@@ -550,10 +560,12 @@ Para cada prueba rellena:
 
 {{< practica num="7.6" tipo="Guiada" duracion="1 h" nivel="3" ra="RA6:d,f" entorno="Debian 13 · VirtualBox 7" entrega="réplica promocionada" >}}
 
-> [!TIP]
-> **Consejo.** La replicación solo es útil si compruebas **su estado**: en la réplica, `SHOW REPLICA STATUS\G` debe mostrar `Slave_IO_Running: Yes` y `Slave_SQL_Running: Yes` (los nombres pueden aparecer como `Replica_*` según la versión) y un retraso próximo a cero. Después, inserta un dato en el principal y comprueba que aparece en la réplica. Un fallo de replicación silencioso es un fallo de RPO sin que nadie lo sepa.
+{{< teoria "7.6" >}}
 
-**Objetivo:** eliminar (parcialmente) el SPOF de la base de datos (RA6 d, f). Requiere `db02` (Debian 13, MariaDB instalado como en 5.1).
+> [!TIP]
+> **Consejo.** La replicación solo es útil si compruebas **su estado**: en la réplica, `SHOW REPLICA STATUS\G` debe mostrar `Slave_IO_Running: Yes` y `Slave_SQL_Running: Yes` (los nombres pueden aparecer como `Replica_*` según la versión) y un retraso próximo a cero. Después, inserta un dato en el principal y comprueba que aparece en la réplica. Un fallo de replicación silencioso es un fallo de {{< g "rpo" "RPO" >}} sin que nadie lo sepa.
+
+**Objetivo:** eliminar (parcialmente) el {{< g "spof" "SPOF" >}} de la base de datos (RA6 d, f). Requiere `db02` (Debian 13, MariaDB instalado como en 5.1).
 
 #### Configuración
 
@@ -638,8 +650,10 @@ sudo mariadb -e "STOP REPLICA; RESET REPLICA ALL; SET GLOBAL read_only = 0;"
 
 {{< practica num="7.7" tipo="Guiada" duracion="1 h" nivel="3" ra="RA6:g" entorno="Debian 13 · VirtualBox 7" entrega="tabla de interrupción bajo carga" >}}
 
+{{< teoria "7.7" >}}
+
 > [!NOTE]
-> **Comentario.** Provocar el fallo bajo carga muestra lo que el diagrama no enseña: cuántas peticiones se pierden durante la conmutación y cuánto tarda el servicio en normalizarse. Anota el tiempo de corte medido; esa cifra es tu **RTO real** y la que debes comparar con el objetivo, no la que dice la documentación del producto.
+> **Comentario.** Provocar el fallo bajo carga muestra lo que el diagrama no enseña: cuántas peticiones se pierden durante la conmutación y cuánto tarda el servicio en normalizarse. Anota el tiempo de corte medido; esa cifra es tu **{{< g "rpo" "RTO" >}} real** y la que debes comparar con el objetivo, no la que dice la documentación del producto.
 
 **Objetivo:** medir el efecto real de un fallo mientras hay tráfico.
 
@@ -672,6 +686,8 @@ Abre tres terminales: (1) `ab` generando carga contra la VIP, (2) el bucle `curl
 
 {{< practica num="7.8" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="3" ra="RA6:g" entorno="Debian 13 · VirtualBox 7" entrega="informe del clúster" >}}
 
+{{< teoria "7.8" >}}
+
 **Objetivo:** gestionar IP + servicio como un grupo con quórum (RA6 d, g). Dos VM nuevas `nodo1` (192.168.100.81) y `nodo2` (192.168.100.82) con Debian 13 o AlmaLinux 10.
 
 Sigue el procedimiento del apartado 8.3 de la [teoría](/ud07/ud07-teoria/) completo (instalación, `hacluster`, `pcs cluster setup`, recursos `vip` y `web`, restricciones). Después:
@@ -695,6 +711,8 @@ Sigue el procedimiento del apartado 8.3 de la [teoría](/ud07/ud07-teoria/) comp
 
 {{< practica num="7.9" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="3" ra="RA6:c,g" entorno="Debian 13 · VirtualBox 7" entrega="notas de la prueba de HA" >}}
 
+{{< teoria "7.9" >}}
+
 Requiere tres nodos Proxmox VE 9 (VM con **virtualización anidada** habilitada) o hardware dedicado, con al menos 4 GiB de RAM por nodo y un segundo disco para Ceph. En VirtualBox la virtualización anidada puede ser lenta: es válida para aprender, no para medir rendimiento.
 
 1. Instala tres nodos (`pve1`, `pve2`, `pve3`) con IP estáticas en `SAD-NAT` y comprueba la conectividad entre ellos (nombres en `/etc/hosts`).
@@ -703,7 +721,7 @@ Requiere tres nodos Proxmox VE 9 (VM con **virtualización anidada** habilitada)
 4. Crea una VM Debian con el disco en el *pool* Ceph y verifica que arranca.
 5. **Migración en vivo:** `qm migrate <id> pve2 --online` con un `ping` continuo hacia la VM; anota los paquetes perdidos.
 6. Registra la VM como recurso HA (`ha-manager add vm:<id> --state started`).
-7. **Fallo:** apaga bruscamente el nodo donde se ejecuta la VM. Mide con `ping` el tiempo hasta que la VM responde otra vez y anota en qué nodo reinició. Ese tiempo es tu **RTO real**.
+7. **Fallo:** apaga bruscamente el nodo donde se ejecuta la VM. Mide con `ping` el tiempo hasta que la VM responde otra vez y anota en qué nodo reinició. Ese tiempo es tu **{{< g "rpo" "RTO" >}} real**.
 8. Reincorpora el nodo caído y comprueba el estado con `ha-manager status` y `ceph -s`.
 
 > [!NOTE]
@@ -720,7 +738,7 @@ Requiere tres nodos Proxmox VE 9 (VM con **virtualización anidada** habilitada)
 
 **Resultado esperado** (PDF o Markdown con capturas y evidencias propias, redactado con tus palabras; no se entrega):
 
-1. **Análisis**: SPOF, impacto económico y propuesta de SLO, RTO y RPO justificados (práctica 7.1 y el supuesto de la teoría).
+1. **Análisis**: {{< g "spof" "SPOF" >}}, impacto económico y propuesta de SLO, {{< g "rpo" "RTO" >}} y RPO justificados (práctica 7.1 y el supuesto de la teoría).
 2. **Diseño**: diagrama de la arquitectura y tabla de componentes (qué SPOF elimina cada uno y cuál queda).
 3. **Implantación** de las prácticas 3, 4, 5 y 6 con ficheros de configuración (sin contraseñas reales) y comprobaciones.
 4. **Tabla de pruebas de fallo** con hora de fallo, hora de recuperación, interrupción medida y peticiones perdidas, para: backend web, balanceador (servicio y nodo), base de datos.
@@ -753,33 +771,33 @@ Requiere tres nodos Proxmox VE 9 (VM con **virtualización anidada** habilitada)
 
 ## Buenas prácticas de seguridad aplicadas
 
-- Panel de estadísticas de HAProxy accesible **solo** desde la red interna y con credenciales.
+- Panel de estadísticas de {{< g "balanceo" "HAProxy" >}} accesible **solo** desde la red interna y con credenciales.
 - Usuarios de BD con **mínimos privilegios** y limitados por IP de origen.
 - La base de datos escucha solo en la **IP interna**, nunca en `0.0.0.0`.
-- Segmento de red dedicado para VRRP, replicación y Corosync (UD06: VLAN).
+- Segmento de red dedicado para {{< g "keepalived" "VRRP" >}}, replicación y Corosync (UD06: {{< g "vlan" "VLAN" >}}).
 - Contraseñas de prácticas **sustituidas** por secretos únicos en cualquier entorno real.
-- STONITH activo y quórum correcto en clústeres reales.
+- STONITH activo y quórum correcto en {{< g "cluster" "clústeres" >}} reales.
 - Copias de seguridad **además** de la replicación.
 
 ## Preguntas de autoevaluación
 
-1. ¿Qué es un SPOF? Pon un ejemplo en cada capa (energía, red, servidor, datos).
+1. ¿Qué es un {{< g "spof" "SPOF" >}}? Pon un ejemplo en cada capa (energía, red, servidor, datos).
 2. ¿Qué miden MTBF y MTTR y cómo se combinan para obtener la disponibilidad?
-3. ¿Qué diferencia hay entre RPO y RTO?
-4. ¿Por qué RAID no sustituye a una copia de seguridad?
-5. ¿Qué comprueba `option httpchk` en HAProxy y qué ventaja tiene frente a un *check* de puerto?
+3. ¿Qué diferencia hay entre {{< g "rpo" "RPO" >}} y RTO?
+4. ¿Por qué {{< g "raid" "RAID" >}} no sustituye a una copia de seguridad?
+5. ¿Qué comprueba `option httpchk` en {{< g "balanceo" "HAProxy" >}} y qué ventaja tiene frente a un *check* de puerto?
 6. ¿Qué parámetros determinan el tiempo que HAProxy tarda en detectar un servidor caído?
-7. ¿Qué papel cumple la IP virtual VRRP y qué hace `track_script`?
-8. ¿Qué diferencia hay entre un balanceador y un proxy inverso?
-9. ¿Qué funciones desempeñan Corosync y Pacemaker?
+7. ¿Qué papel cumple la {{< g "keepalived" "IP virtual" >}} VRRP y qué hace `track_script`?
+8. ¿Qué diferencia hay entre un balanceador y un {{< g "proxy" "proxy" >}} inverso?
+9. ¿Qué funciones desempeñan Corosync y {{< g "cluster" "Pacemaker" >}}?
 10. ¿Qué riesgo evita el quórum? ¿Y el *fencing*?
 11. ¿Por qué tres nodos son preferibles a dos en un clúster Proxmox?
 12. ¿Qué diferencia hay entre replicación síncrona y asíncrona en términos de RPO?
-13. ¿Qué dependencias debes comprobar antes de afirmar que una máquina virtual está «en alta disponibilidad»?
+13. ¿Qué dependencias debes comprobar antes de afirmar que una máquina virtual está «en {{< g "alta" "alta disponibilidad" >}}»?
 
 ## Resumen
 
-Has construido, paso a paso, una arquitectura sin SPOF en la capa web y balanceadora, y has visto sus límites en la capa de datos. Lo esencial: **medir** (disponibilidad, RTO, RPO), **eliminar SPOF con proporcionalidad**, **comprobar la aplicación y no solo el puerto**, y **romper a propósito** cada componente para verificar que la recuperación es la esperada y cuánto tarda.
+Has construido, paso a paso, una arquitectura sin {{< g "spof" "SPOF" >}} en la capa web y balanceadora, y has visto sus límites en la capa de datos. Lo esencial: **medir** (disponibilidad, {{< g "rpo" "RTO" >}}, RPO), **eliminar SPOF con proporcionalidad**, **comprobar la aplicación y no solo el puerto**, y **romper a propósito** cada componente para verificar que la recuperación es la esperada y cuánto tarda.
 
 ## Referencias y documentación oficial
 

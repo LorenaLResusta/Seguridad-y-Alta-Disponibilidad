@@ -8,7 +8,7 @@ bookToc: true
 
 {{< ra "RA1:c,e,f,g,i" "RA2" >}}
 
-Inventario, usuarios y sudo, contraseñas, SSH con claves y Fail2ban, cortafuegos, cifrado LUKS, control de acceso obligatorio, auditoría, integridad, antimalware, Lynis y Wazuh sobre máquinas virtuales propias.
+Inventario, usuarios y {{< g "sudo" "sudo" >}}, contraseñas, SSH con claves y {{< g "fail2ban" "Fail2ban" >}}, {{< g "firewall" "cortafuegos" >}}, cifrado {{< g "luks" "LUKS" >}}, control de acceso obligatorio, auditoría, integridad, antimalware, {{< g "lynis" "Lynis" >}} y {{< g "wazuh" "Wazuh" >}} sobre máquinas virtuales propias.
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
@@ -36,24 +36,24 @@ Inventario, usuarios y sudo, contraseñas, SSH con claves y Fail2ban, cortafuego
 Estos son los contenidos de las prácticas que se preguntan (no hace falta memorizar comandos largos, sí saber **qué hacen y cómo interpretar su resultado**):
 
 - El ciclo *amenaza → vulnerabilidad → ataque → detección → mitigación → comprobación* aplicado a un servidor (4.1).
-- **Usuarios, grupos, `sudo`, ACL y política de contraseñas**: principio de mínimo privilegio (4.2).
-- **SSH seguro**: autenticación por clave, `PasswordAuthentication no`, `PermitRootLogin no` y cómo actúa **Fail2ban** (4.3).
+- **Usuarios, grupos, `sudo`, ACL y política de contraseñas**: principio de {{< g "sudo" "mínimo privilegio" >}} (4.2).
+- **SSH seguro**: autenticación por clave, `PasswordAuthentication no`, `PermitRootLogin no` y cómo actúa **{{< g "fail2ban" "Fail2ban" >}}** (4.3).
 - Cortafuegos local con política restrictiva (`ufw default deny incoming`) y cómo se verifica con `nmap` (4.4).
-- Cifrado de datos con **LUKS** (4.5) y control de acceso obligatorio: **SELinux/AppArmor** (4.6).
-- **Auditoría** con `auditd`, integridad con AIDE y detección de malware con ClamAV (4.7).
-- Qué mide **Lynis** (índice de fortificación) y cómo se compara el antes y el después (4.8).
-- Para qué sirve un **SIEM** como Wazuh: agentes, reglas y alertas (4.9).
+- Cifrado de datos con **{{< g "luks" "LUKS" >}}** (4.5) y control de acceso obligatorio: **{{< g "selinux" "SELinux" >}}/AppArmor** (4.6).
+- **Auditoría** con `auditd`, integridad con AIDE y detección de {{< g "malware" "malware" >}} con ClamAV (4.7).
+- Qué mide **{{< g "lynis" "Lynis" >}}** (índice de {{< g "hardening" "fortificación" >}}) y cómo se compara el antes y el después (4.8).
+- Para qué sirve un **SIEM** como {{< g "wazuh" "Wazuh" >}}: agentes, reglas y alertas (4.9).
 
 ## Objetivos
 
 - Inventariar servicios, puertos, usuarios y permisos de un host Linux y guardarlo como línea base.
-- Aplicar mínimo privilegio con usuarios, `sudo` y ACL, y una política de contraseñas con PAM.
-- Configurar SSH con claves, comprobar que se rechazan las contraseñas y bloquear IP abusivas con Fail2ban.
-- Configurar un cortafuegos local con política de denegación por defecto y verificarlo con Nmap.
-- Crear y usar un volumen cifrado LUKS (en un entorno de pruebas).
-- Diagnosticar un bloqueo de control de acceso obligatorio (SELinux) y revisar AppArmor.
-- Auditar cambios con `auditd`, AIDE y detectar malware de prueba con ClamAV.
-- Medir la fortificación con Lynis (antes y después) y monitorizar con Wazuh.
+- Aplicar {{< g "sudo" "mínimo privilegio" >}} con usuarios, `sudo` y ACL, y una política de contraseñas con PAM.
+- Configurar SSH con claves, comprobar que se rechazan las contraseñas y bloquear IP abusivas con {{< g "fail2ban" "Fail2ban" >}}.
+- Configurar un {{< g "firewall" "cortafuegos" >}} local con política de denegación por defecto y verificarlo con Nmap.
+- Crear y usar un volumen cifrado {{< g "luks" "LUKS" >}} (en un entorno de pruebas).
+- Diagnosticar un bloqueo de control de acceso obligatorio ({{< g "selinux" "SELinux" >}}) y revisar AppArmor.
+- Auditar cambios con `auditd`, AIDE y detectar {{< g "malware" "malware" >}} de prueba con ClamAV.
+- Medir la {{< g "hardening" "fortificación" >}} con {{< g "lynis" "Lynis" >}} (antes y después) y monitorizar con {{< g "wazuh" "Wazuh" >}}.
 
 > [!IMPORTANT]
 > **Alcance ético y legal.** Todas las pruebas se hacen **solo** sobre tus máquinas virtuales de `SAD-NAT`. No escanees, ataques ni pruebes credenciales en equipos de terceros, ni en la red del centro. Los «intentos fallidos» de estas prácticas son pocos y controlados, contra tus propias cuentas, para comprobar que las defensas funcionan.
@@ -68,7 +68,7 @@ Estos son los contenidos de las prácticas que se preguntan (no hace falta memor
 
 <!-- hint:h1 -->
 > [!TIP]
-> Haz una instantánea **antes de empezar cada práctica** (nómbrala `pre-P3`, `pre-P4`, …). El hardening cambia SSH, PAM y el cortafuegos: si te quedas sin acceso, volver atrás en VirtualBox es instantáneo.
+> Haz una instantánea **antes de empezar cada práctica** (nómbrala `pre-P3`, `pre-P4`, …). El {{< g "hardening" "hardening" >}} cambia SSH, PAM y el {{< g "firewall" "cortafuegos" >}}: si te quedas sin acceso, volver atrás en VirtualBox es instantáneo.
 
 #### Directorio de evidencias
 
@@ -104,13 +104,15 @@ sudo dnf install -y openssh-server nmap lynis cryptsetup acl libpwquality \
 {{< /tabs >}}
 
 > [!NOTE]
-> En Debian el cortafuegos de las prácticas es **UFW** (o nftables) y en AlmaLinux **firewalld**. No instales ni actives los tres.
+> En Debian el cortafuegos de las prácticas es **UFW** (o {{< g "nftables" "nftables" >}}) y en AlmaLinux **firewalld**. No instales ni actives los tres.
 
 ---
 
 ## Práctica 4.1 · Inventario y línea base
 
 {{< practica num="4.1" tipo="Guiada" duracion="1 h" nivel="1" ra="RA1:c;RA2:h" entorno="Debian 13 · VirtualBox 7" entrega="inventario y línea base" >}}
+
+{{< teoria "4.1" >}}
 
 **Objetivo:** documentar el estado inicial (y medir la superficie de ataque) antes de cambiar nada.
 
@@ -155,7 +157,9 @@ Rellena esta tabla en tu informe:
 
 {{< practica num="4.2" tipo="Guiada" duracion="2 h" nivel="2" ra="RA1:e" entorno="Debian 13 · VirtualBox 7" entrega="usuarios, sudo y política de contraseñas" >}}
 
-**Objetivo:** aplicar mínimo privilegio y una política de contraseñas.
+{{< teoria "4.2" >}}
+
+**Objetivo:** aplicar {{< g "sudo" "mínimo privilegio" >}} y una política de contraseñas.
 
 #### Usuarios y grupo de administración web
 
@@ -270,10 +274,12 @@ sudo faillock --user luis --reset              # desbloquear
 
 {{< practica num="4.3" tipo="Guiada" duracion="2 h" nivel="2" ra="RA2:c" entorno="Debian 13 · VirtualBox 7" entrega="SSH por clave y registro de Fail2ban" >}}
 
+{{< teoria "4.3" >}}
+
 > [!WARNING]
 > **Atención.** Esta práctica toca el acceso remoto: no cierres la sesión SSH que usas para configurar hasta haber probado el acceso nuevo desde **otra terminal**. Si te equivocas, la consola de VirtualBox te permite recuperar la máquina, pero en un servidor real sin consola quedarías fuera. Comprueba la sintaxis con `sshd -t` antes de recargar.
 
-**Objetivo:** cerrar la puerta más usada. Ciclo: amenaza (acceso remoto) → vulnerabilidad (contraseñas y `root`) → ataque (intentos repetidos) → detección (registros) → mitigación (claves y Fail2ban) → comprobación.
+**Objetivo:** cerrar la puerta más usada. Ciclo: amenaza (acceso remoto) → vulnerabilidad (contraseñas y `root`) → ataque (intentos repetidos) → detección (registros) → mitigación (claves y {{< g "fail2ban" "Fail2ban" >}}) → comprobación.
 
 #### Claves en el cliente
 
@@ -412,6 +418,8 @@ Para provocar el bloqueo, haz varios intentos fallidos desde `sad-cli` y mira el
 
 {{< practica num="4.4" tipo="Guiada" duracion="1 h" nivel="2" ra="RA2:c,h" entorno="Debian 13 · VirtualBox 7" entrega="reglas del cortafuegos y escaneo" >}}
 
+{{< teoria "4.4" >}}
+
 > [!TIP]
 > **Consejo.** Ejecuta Nmap **desde otra máquina virtual** de la red de prácticas, no desde el propio servidor: desde dentro verías puertos que desde fuera están bloqueados. Guarda el resultado de antes y de después para comparar. Un puerto abierto que no recuerdas haber instalado es el hallazgo más interesante de la práctica.
 
@@ -453,7 +461,7 @@ sudo firewall-cmd --list-all | tee ~/ud4-evidencias/04-firewalld.txt
 
 <!-- hint:h9 -->
 > [!WARNING]
-> Permite SSH **antes** de activar el cortafuegos con `default deny incoming`: `sudo ufw allow 22/tcp` y solo después `sudo ufw enable`. La «red de seguridad» del apartado 6.1 (apagado automático a los 3 minutos) existe precisamente por si te equivocas.
+> Permite SSH **antes** de activar el {{< g "firewall" "cortafuegos" >}} con `default deny incoming`: `sudo ufw allow 22/tcp` y solo después `sudo ufw enable`. La «red de seguridad» del apartado 6.1 (apagado automático a los 3 minutos) existe precisamente por si te equivocas.
 
 #### Comprobación
 
@@ -482,8 +490,10 @@ Compara los dos ficheros de Nmap: de **todos** los puertos abiertos del «antes�
 
 {{< practica num="4.5" tipo="Guiada" duracion="1 h" nivel="2" ra="RA1:g;RA2:f" entorno="Debian 13 · VirtualBox 7" entrega="volumen cifrado y prueba de apertura" >}}
 
+{{< teoria "4.5" >}}
+
 > [!NOTE]
-> **Comentario.** El cifrado en reposo protege contra el **robo del dispositivo o del disco**, no contra alguien que ya ha iniciado sesión: con el volumen montado, los datos están descifrados para quien tenga permisos. Por eso LUKS complementa a los permisos, no los sustituye. Haz la copia de la cabecera del volumen antes de seguir.
+> **Comentario.** El cifrado en reposo protege contra el **robo del dispositivo o del disco**, no contra alguien que ya ha iniciado sesión: con el volumen montado, los datos están descifrados para quien tenga permisos. Por eso {{< g "luks" "LUKS" >}} complementa a los permisos, no los sustituye. Haz la copia de la cabecera del volumen antes de seguir.
 
 **Objetivo:** proteger datos en reposo y comprobar que sin la clave son ilegibles. Se usa un fichero como disco virtual: **no se toca ningún disco real**.
 
@@ -529,6 +539,8 @@ sudo umount /mnt/seguro && sudo cryptsetup close seguro
 ## Práctica 4.6 · Control de acceso obligatorio
 
 {{< practica num="4.6" tipo="Guiada" duracion="1 h" nivel="3" ra="RA2:c" entorno="Debian 13 · VirtualBox 7" entrega="perfil de control de acceso y denegación" >}}
+
+{{< teoria "4.6" >}}
 
 {{< tabs >}}
 {{% tab "AlmaLinux / Rocky (SELinux)" %}}
@@ -623,7 +635,7 @@ sudo aa-enforce /usr/local/bin/leer-config.sh
 
 <!-- hint:h12 -->
 {{% details title="🔧 Si algo falla" open=false %}}
-- **Algo falla y sospechas de SELinux:** `sudo ausearch -m avc -ts recent` muestra el bloqueo. `sudo audit2why < /var/log/audit/audit.log` explica la causa.
+- **Algo falla y sospechas de {{< g "selinux" "SELinux" >}}:** `sudo ausearch -m avc -ts recent` muestra el bloqueo. `sudo audit2why < /var/log/audit/audit.log` explica la causa.
 - **Contexto incorrecto en una carpeta nueva:** `sudo semanage fcontext -a -t httpd_sys_content_t "/srv/web(/.*)?"` y después `sudo restorecon -Rv /srv/web`.
 - **No desactives SELinux** (`setenforce 0`) como solución definitiva: corrige el contexto o el *boolean* (`getsebool -a | grep httpd`).
 - En Debian, el equivalente es AppArmor: `sudo aa-status` y `sudo journalctl -k | grep -i apparmor`.
@@ -634,6 +646,8 @@ sudo aa-enforce /usr/local/bin/leer-config.sh
 ## Práctica 4.7 · Auditoría, integridad y antimalware
 
 {{< practica num="4.7" tipo="Guiada" duracion="1 h" nivel="2" ra="RA2:d,e;RA1:i" entorno="Debian 13 · VirtualBox 7" entrega="reglas de auditoría y análisis antimalware" >}}
+
+{{< teoria "4.7" >}}
 
 #### Registros persistentes
 
@@ -703,7 +717,7 @@ sudo aide --check | tee ~/ud4-evidencias/07-aide.txt             # Debian: añad
 sudo sed -i '$d' /etc/hosts                                      # revertir el cambio
 ```
 
-El informe de AIDE debe mostrar `/etc/hosts` en «Changed entries», con el hash anterior y el actual.
+El informe de AIDE debe mostrar `/etc/hosts` en «Changed entries», con el {{< g "hash" "hash" >}} anterior y el actual.
 
 <!-- hint:h14 -->
 {{% details title="🔧 Si algo falla" open=false %}}
@@ -721,7 +735,7 @@ rm ~/prueba-av/eicar.txt
 clamscan -r --infected ~/prueba-av                                              # tras borrarlo: Infected files: 0
 ```
 
-El fichero EICAR es una cadena de texto **inofensiva** reconocida por todos los antivirus como prueba. No utilices muestras de malware real.
+El fichero EICAR es una cadena de texto **inofensiva** reconocida por todos los antivirus como prueba. No utilices muestras de {{< g "malware" "malware" >}} real.
 
 <!-- hint:h15 -->
 > [!NOTE]
@@ -733,8 +747,10 @@ El fichero EICAR es una cadena de texto **inofensiva** reconocida por todos los 
 
 {{< practica num="4.8" tipo="Guiada" duracion="1 h" nivel="2" ra="RA2:b" entorno="Debian 13 · VirtualBox 7" entrega="informe de Lynis antes y después" >}}
 
+{{< teoria "4.8" >}}
+
 > [!TIP]
-> **Consejo.** Para entender un aviso de Lynis, pide el detalle de esa prueba con `lynis show details IDENTIFICADOR` y lee la sugerencia. No persigas el 100 %: el *hardening index* es una guía, no una nota. Aplica las medidas que reducen un riesgo real de tu servidor, vuelve a auditar y deja constancia del valor antes y después.
+> **Consejo.** Para entender un aviso de {{< g "lynis" "Lynis" >}}, pide el detalle de esa prueba con `lynis show details IDENTIFICADOR` y lee la sugerencia. No persigas el 100 %: el *{{< g "hardening" "hardening" >}} index* es una guía, no una nota. Aplica las medidas que reducen un riesgo real de tu servidor, vuelve a auditar y deja constancia del valor antes y después.
 
 ```bash
 sudo lynis audit system --quiet | tee ~/ud4-evidencias/08-lynis-despues.txt >/dev/null
@@ -755,7 +771,7 @@ Procedimiento:
 
 <!-- hint:h16 -->
 {{% details title="💡 Pista" open=false %}}
-No intentes llegar a 100 puntos en el índice de Lynis a toda costa: muchas sugerencias dependen del contexto del servidor. Prioriza las de mayor impacto (acceso remoto, usuarios, cortafuegos, actualizaciones), aplícalas **una a una** y vuelve a medir. Documenta también las que decides **no** aplicar y por qué.
+No intentes llegar a 100 puntos en el índice de Lynis a toda costa: muchas sugerencias dependen del contexto del servidor. Prioriza las de mayor impacto (acceso remoto, usuarios, {{< g "firewall" "cortafuegos" >}}, actualizaciones), aplícalas **una a una** y vuelve a medir. Documenta también las que decides **no** aplicar y por qué.
 {{% /details %}}
 
 ---
@@ -764,10 +780,12 @@ No intentes llegar a 100 puntos en el índice de Lynis a toda costa: muchas suge
 
 {{< practica num="4.9" tipo="Guiada" duracion="1 h" nivel="3" ra="RA2:e,i" entorno="Debian 13 · VirtualBox 7" entrega="agente enrolado y alerta recibida" >}}
 
+{{< teoria "4.9" >}}
+
 **Objetivo:** ver el estado de seguridad de varias máquinas en un único panel.
 
 > [!NOTE]
-> Wazuh evoluciona con frecuencia. Sigue la **guía de instalación oficial** de la versión vigente (<https://documentation.wazuh.com>) y anota la versión usada. Si tu docente ya ofrece un servidor Wazuh, salta al apartado 11.2.
+> {{< g "wazuh" "Wazuh" >}} evoluciona con frecuencia. Sigue la **guía de instalación oficial** de la versión vigente (<https://documentation.wazuh.com>) y anota la versión usada. Si tu docente ya ofrece un servidor Wazuh, salta al apartado 11.2.
 
 #### Servidor (máquina nueva `sad-wazuh`, Debian o Ubuntu compatible, 4 GB RAM, 2 vCPU, 50 GB)
 
@@ -801,7 +819,7 @@ sudo systemctl status wazuh-agent --no-pager | tee ~/ud4-evidencias/09-wazuh-age
 3. El agente debe aparecer como **Active** en el panel. Anota nombre, IP, versión del agente y hora de la última conexión.
 
 > [!WARNING]
-> Si usas el cortafuegos de la práctica 4.4, el agente necesita llegar al servidor (salida) y el servidor recibir en los puertos 1514/tcp y 1515/tcp. Revisa las reglas si el agente no se conecta.
+> Si usas el {{< g "firewall" "cortafuegos" >}} de la práctica 4.4, el agente necesita llegar al servidor (salida) y el servidor recibir en los puertos 1514/tcp y 1515/tcp. Revisa las reglas si el agente no se conecta.
 
 #### Eventos y supervisión de integridad
 
@@ -823,6 +841,8 @@ sudo rm /etc/prueba-wazuh.conf
 ## Práctica 4.10 · Windows Server 2025 (opcional)
 
 {{< practica num="4.10" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="3" ra="RA2:c" entorno="Debian 13 · VirtualBox 7" entrega="informe comparativo con Linux" >}}
+
+{{< teoria "4.10" >}}
 
 Con una máquina de evaluación y una *snapshot*:
 
@@ -856,8 +876,8 @@ Comprueba cada medida (con el cmdlet `Get-` o la consola «Directiva de segurida
 
 1. **Inventario inicial** (prácticas 1) y análisis de la superficie de ataque, con `nmap` antes.
 2. **Análisis de riesgos**: al menos 8 hallazgos con amenaza, vulnerabilidad, impacto y prioridad.
-3. **Medidas aplicadas**, cada una con: comando o configuración, explicación, comprobación y forma de revertirla. Deben incluir como mínimo: usuarios y `sudo` mínimos, política de contraseñas, SSH con claves y Fail2ban, cortafuegos con denegación por defecto, actualizaciones automáticas de seguridad, un volumen cifrado, SELinux/AppArmor activo y `auditd`.
-4. **Resultados**: `nmap` después, hardening index de Lynis antes y después, y una captura de una alerta de Wazuh generada por una prueba controlada.
+3. **Medidas aplicadas**, cada una con: comando o configuración, explicación, comprobación y forma de revertirla. Deben incluir como mínimo: usuarios y `sudo` mínimos, política de contraseñas, SSH con claves y {{< g "fail2ban" "Fail2ban" >}}, {{< g "firewall" "cortafuegos" >}} con denegación por defecto, actualizaciones automáticas de seguridad, un volumen cifrado, {{< g "selinux" "SELinux" >}}/AppArmor activo y `auditd`.
+4. **Resultados**: `nmap` después, {{< g "hardening" "hardening" >}} index de {{< g "lynis" "Lynis" >}} antes y después, y una captura de una alerta de {{< g "wazuh" "Wazuh" >}} generada por una prueba controlada.
 5. **Medidas no aplicadas** con justificación y **plan de mantenimiento** (actualizaciones, revisión de registros, copias, revisión de accesos).
 
 | Criterio | Peso |
@@ -888,13 +908,13 @@ Comprueba cada medida (con el cmdlet `Get-` o la consola «Directiva de segurida
 
 - Una medida cada vez, con su comprobación y su forma de revertirla.
 - Copia (`.bak`) antes de editar; validación (`visudo -c`, `sshd -t`, `httpd -t`, `nft -c`) antes de aplicar.
-- Segunda sesión abierta y *snapshot* antes de tocar SSH, PAM o el cortafuegos.
+- Segunda sesión abierta y *snapshot* antes de tocar SSH, PAM o el {{< g "firewall" "cortafuegos" >}}.
 - Pruebas siempre sobre equipos propios y con intentos mínimos.
 - Evidencias guardadas en `~/ud4-evidencias` con fecha, sin contraseñas ni claves privadas.
 
 ## Preguntas de autoevaluación
 
-1. ¿Qué objetivo principal tiene el hardening y qué es la superficie de ataque?
+1. ¿Qué objetivo principal tiene el {{< g "hardening" "hardening" >}} y qué es la superficie de ataque?
 2. ¿Qué principio establece que un usuario debe disponer solo de los permisos necesarios?
 3. ¿Por qué se edita `sudoers` con `visudo`?
 4. ¿Qué diferencia hay entre autenticación y autorización? Pon un ejemplo con SSH.
@@ -903,16 +923,16 @@ Comprueba cada medida (con el cmdlet `Get-` o la consola «Directiva de segurida
 7. ¿Por qué una clave privada SSH no debe compartirse y cómo se protege?
 8. ¿Qué diferencia hay entre `reload` y `restart` al cambiar `sshd_config`?
 9. ¿Qué diferencia hay entre un puerto `closed` y uno `filtered` en Nmap?
-10. ¿Para qué sirve Lynis y por qué no basta con maximizar su puntuación?
+10. ¿Para qué sirve {{< g "lynis" "Lynis" >}} y por qué no basta con maximizar su puntuación?
 11. ¿Qué detecta AIDE que no detecta un antivirus?
-12. ¿Qué diferencia hay entre un IDS y un IPS? ¿Cuál es Fail2ban?
-13. ¿Por qué no se debe desactivar SELinux para «arreglar» un error?
+12. ¿Qué diferencia hay entre un {{< g "ids" "IDS" >}} y un IPS? ¿Cuál es {{< g "fail2ban" "Fail2ban" >}}?
+13. ¿Por qué no se debe desactivar {{< g "selinux" "SELinux" >}} para «arreglar» un error?
 14. ¿Qué información proporciona un evento de `auditd` y en qué se diferencia de un mensaje de `journald`?
 15. ¿Por qué un análisis de vulnerabilidades requiere autorización previa?
 
 ## Resumen
 
-Has partido de un servidor con configuración por defecto y lo has llevado a un estado verificable: mínimo privilegio, acceso remoto con claves y bloqueo de abusos, cortafuegos con denegación por defecto, datos cifrados, procesos confinados, cambios auditados y visibilidad centralizada. La clave del proceso es **medir antes, cambiar con red de seguridad, comprobar y documentar**.
+Has partido de un servidor con configuración por defecto y lo has llevado a un estado verificable: {{< g "sudo" "mínimo privilegio" >}}, acceso remoto con claves y bloqueo de abusos, {{< g "firewall" "cortafuegos" >}} con denegación por defecto, datos cifrados, procesos confinados, cambios auditados y visibilidad centralizada. La clave del proceso es **medir antes, cambiar con red de seguridad, comprobar y documentar**.
 
 ## Referencias y documentación oficial
 

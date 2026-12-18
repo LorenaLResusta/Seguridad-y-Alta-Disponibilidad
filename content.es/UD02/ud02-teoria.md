@@ -8,12 +8,12 @@ bookToc: true
 
 ## Resumen del tema
 
-La **seguridad activa** intenta *evitar* los incidentes (cortafuegos, contraseñas, antivirus, cifrado). Pero ninguna medida de prevención es infalible: los discos se averían, un empleado borra una carpeta por error, el *ransomware* consigue entrar y los edificios sufren incendios e inundaciones. La **seguridad pasiva** parte de una idea realista: **el incidente va a ocurrir**. Su objetivo es minimizar los daños y garantizar la **recuperación**.
+La **seguridad activa** intenta *evitar* los incidentes ({{< g "firewall" "cortafuegos" >}}, contraseñas, antivirus, cifrado). Pero ninguna medida de prevención es infalible: los discos se averían, un empleado borra una carpeta por error, el *{{< g "ransomware" "ransomware" >}}* consigue entrar y los edificios sufren incendios e inundaciones. La **seguridad pasiva** parte de una idea realista: **el incidente va a ocurrir**. Su objetivo es minimizar los daños y garantizar la **recuperación**.
 
 En esta unidad estudias, de abajo arriba, las capas de la seguridad pasiva:
 
 1. **Seguridad física y ambiental**: dónde está el equipo, quién puede tocarlo y qué le pasa si falla la luz, el aire acondicionado o hay fuego.
-2. **Almacenamiento redundante**: cómo seguir funcionando cuando falla un disco (RAID, LVM, sistemas de ficheros con sumas de verificación).
+2. **Almacenamiento redundante**: cómo seguir funcionando cuando falla un disco ({{< g "raid" "RAID" >}}, {{< g "lvm" "LVM" >}}, sistemas de ficheros con sumas de verificación).
 3. **Copias de seguridad**: cómo recuperar la información cuando falla *todo lo demás* (borrado accidental, *ransomware*, catástrofe).
 4. **Continuidad**: planes de contingencia y recuperación, y **borrado seguro** al final de la vida de los soportes.
 
@@ -53,13 +53,13 @@ En esta unidad estudias, de abajo arriba, las capas de la seguridad pasiva:
 
 Al terminar esta unidad serás capaz de:
 
-- Diferenciar **seguridad activa y pasiva**, y **seguridad física y lógica**, y relacionarlas con la disponibilidad, la integridad y la confidencialidad (RA1.a, RA1.b).
+- Diferenciar **seguridad activa y pasiva**, y **seguridad física y lógica**, y relacionarlas con la disponibilidad, la integridad y la {{< g "cia" "confidencialidad" >}} (RA1.a, RA1.b).
 - Describir las medidas de **seguridad física y ambiental** de un CPD y los niveles **Tier** (RA1.b).
-- Dimensionar un **SAI** y configurar el **apagado ordenado** de un servidor con **NUT** (RA6.b).
+- Dimensionar un **{{< g "sai" "SAI" >}}** y configurar el **apagado ordenado** de un servidor con **NUT** (RA6.b).
 - Comparar tecnologías de almacenamiento y **monitorizar** el estado de los discos con S.M.A.R.T. (RA6.b).
 - Explicar los niveles **RAID** y **LVM**, e **implantar** almacenamiento redundante por software con `mdadm` (RA6.f).
-- Distinguir **DAS, NAS y SAN**, y conocer las ventajas de **ZFS** y **Btrfs** (RA6.b, RA6.f).
-- Diseñar una **política de copias** a partir de **RPO**, **RTO** y la regla **3-2-1-1-0** (RA1.a).
+- Distinguir **DAS, {{< g "nas" "NAS" >}} y SAN**, y conocer las ventajas de **ZFS** y **Btrfs** (RA6.b, RA6.f).
+- Diseñar una **política de copias** a partir de **{{< g "rpo" "RPO" >}}**, **RTO** y la regla **3-2-1-1-0** (RA1.a).
 - Realizar copias con `tar`, `rsync`, `restic` y BorgBackup, automatizarlas con *timers* de systemd y **probar su restauración**.
 - Conocer **Proxmox Backup Server** y las **imágenes de sistema** con Clonezilla.
 - Redactar un **plan de contingencia y recuperación** y aplicar **borrado seguro** según el soporte.
@@ -218,7 +218,7 @@ La seguridad física no se limita al CPD:
 
 ### 2.5 Soluciones *hardware* para la continuidad (RA6.b)
 
-Parte de la continuidad se consigue con componentes físicos **redundantes** que permiten que el equipo siga funcionando cuando falla una pieza. Eliminan **puntos únicos de fallo** (SPOF, *Single Point Of Failure*, concepto que se desarrolla en la [UD07](/ud07/ud07-teoria/)).
+Parte de la continuidad se consigue con componentes físicos **redundantes** que permiten que el equipo siga funcionando cuando falla una pieza. Eliminan **puntos únicos de fallo** ({{< g "spof" "SPOF" >}}, *Single Point Of Failure*, concepto que se desarrolla en la [UD07](/ud07/ud07-teoria/)).
 
 | Componente | Solución *hardware* de continuidad | Qué ocurre si falla una pieza |
 |---|---|---|
@@ -353,10 +353,12 @@ upsc sai01@localhost
 ```
 
 > [!WARNING]
-> **Seguridad de NUT.** Por defecto `upsd` solo escucha en `127.0.0.1`. Si abres el puerto 3493 a la red para que otros servidores se apaguen con el mismo SAI, limita el acceso con el cortafuegos a esas direcciones, usa contraseñas robustas en `upsd.users`, protege los ficheros de configuración (`chmod 640`, grupo `nut`) y valora cifrar la comunicación con TLS (consulta la documentación de NUT). Un atacante que controle `upsd` puede **apagar tus servidores**.
+> **Seguridad de NUT.** Por defecto `upsd` solo escucha en `127.0.0.1`. Si abres el puerto 3493 a la red para que otros servidores se apaguen con el mismo SAI, limita el acceso con el cortafuegos a esas direcciones, usa contraseñas robustas en `upsd.users`, protege los ficheros de configuración (`chmod 640`, grupo `nut`) y valora cifrar la comunicación con {{< g "tls" "TLS" >}} (consulta la documentación de NUT). Un atacante que controle `upsd` puede **apagar tus servidores**.
 
 > [!NOTE]
 > En la [práctica 2.1](/ud02/ud02-practicas/#práctica-21--corte-eléctrico-sai-simulado-y-apagado-ordenado-con-nut) se simula un SAI con el driver `dummy-ups`, de modo que se puede probar el apagado automático sin *hardware* y sin cortar la luz del aula.
+
+{{< practicas "ud02/ud02-teoria#3" >}}
 
 ---
 
@@ -511,13 +513,15 @@ No toda la información merece la misma protección ni el mismo coste. Una **pol
 > [!NOTE]
 > **Retención y ley.** El RGPD obliga a no conservar datos personales más tiempo del necesario; otras normas obligan a conservar ciertos documentos. Por ejemplo, la Ley 41/2002 exige conservar la documentación clínica, como mínimo, cinco años desde el alta de cada proceso asistencial (la normativa autonómica puede ampliar el plazo). La política de retención se fija **junto con el área legal**, no solo con criterios técnicos.
 
+{{< practicas "ud02/ud02-teoria#4" >}}
+
 ---
 
 ## 5. Redundancia de almacenamiento: RAID y LVM
 
 ### 5.1 Redundancia y puntos únicos de fallo
 
-La **redundancia** consiste en duplicar componentes para que, si uno falla, otro ocupe su lugar. Elimina **puntos únicos de fallo** (SPOF). En el almacenamiento, el SPOF más evidente es el disco.
+La **redundancia** consiste en duplicar componentes para que, si uno falla, otro ocupe su lugar. Elimina **puntos únicos de fallo** ({{< g "spof" "SPOF" >}}). En el almacenamiento, el SPOF más evidente es el disco.
 
 | Componente | Redundancia |
 |---|---|
@@ -530,7 +534,7 @@ La **redundancia** consiste en duplicar componentes para que, si uno falla, otro
 
 ### 5.2 RAID: qué es y cómo funciona
 
-**RAID** (*Redundant Array of Independent Disks*) combina varios discos físicos en una única unidad lógica para obtener **rendimiento**, **redundancia** o ambos. Se basa en tres técnicas:
+**{{< g "raid" "RAID" >}}** (*Redundant Array of Independent Disks*) combina varios discos físicos en una única unidad lógica para obtener **rendimiento**, **redundancia** o ambos. Se basa en tres técnicas:
 
 | Técnica | Qué hace |
 |---|---|
@@ -793,7 +797,7 @@ Este es probablemente el concepto más importante de la unidad:
 
 ### 5.7 LVM e instantáneas
 
-**LVM** (*Logical Volume Manager*) añade una capa de abstracción entre los discos y el sistema de ficheros. Sin LVM, una partición tiene un tamaño fijo; con LVM, el espacio de varios discos forma un **grupo** del que se «cortan» volúmenes que se pueden ampliar, reducir o mover en caliente.
+**{{< g "lvm" "LVM" >}}** (*Logical Volume Manager*) añade una capa de abstracción entre los discos y el sistema de ficheros. Sin LVM, una partición tiene un tamaño fijo; con LVM, el espacio de varios discos forma un **grupo** del que se «cortan» volúmenes que se pueden ampliar, reducir o mover en caliente.
 
 ```mermaid
 flowchart TB
@@ -836,6 +840,8 @@ sudo lvremove -y /dev/vg_datos/snap_web
 > [!WARNING]
 > Una instantánea **no es una copia de seguridad**: está en los mismos discos que el original. Sirve para **hacer** copias coherentes o para volver atrás tras un cambio, no para proteger frente a la pérdida del disco. Además, si los cambios del original superan el tamaño reservado, la instantánea se **invalida**.
 
+{{< practicas "ud02/ud02-teoria#5" >}}
+
 ---
 
 ## 6. Almacenamiento en red: DAS, NAS y SAN
@@ -862,10 +868,10 @@ flowchart LR
     end
 ```
 
-**TrueNAS** (antes FreeNAS) es una distribución libre para construir un NAS basada en **ZFS**. Ofrece RAID-Z, *snapshots* programadas, replicación a otro NAS, compartición SMB/NFS e iSCSI. En el proyecto de la clínica, `srv-ficheros` actúa como un pequeño NAS (Samba/NFS sobre RAID + LVM).
+**TrueNAS** (antes FreeNAS) es una distribución libre para construir un {{< g "nas" "NAS" >}} basada en **ZFS**. Ofrece RAID-Z, *snapshots* programadas, replicación a otro NAS, compartición SMB/NFS e iSCSI. En el proyecto de la clínica, `srv-ficheros` actúa como un pequeño NAS (Samba/NFS sobre RAID + LVM).
 
 > [!TIP]
-> Los NAS son un objetivo habitual del *ransomware*. Deben estar actualizados, con la interfaz de administración **sin exponer a Internet**, con *snapshots* de solo lectura y con una copia adicional **fuera del NAS**.
+> Los NAS son un objetivo habitual del *{{< g "ransomware" "ransomware" >}}*. Deben estar actualizados, con la interfaz de administración **sin exponer a Internet**, con *snapshots* de solo lectura y con una copia adicional **fuera del NAS**.
 
 ---
 
@@ -917,7 +923,7 @@ Elige el tipo de copia diaria y el día que quieres recuperar. Observa cuántas 
 
 ### 7.3 Regla 3-2-1-1-0
 
-La regla 3-2-1 (popularizada por el fotógrafo Peter Krogh) se ha ampliado para hacer frente al *ransomware* con una copia inmutable o desconectada y la verificación:
+La {{< g "321" "regla 3-2-1" >}} (popularizada por el fotógrafo Peter Krogh) se ha ampliado para hacer frente al *ransomware* con una copia inmutable o desconectada y la verificación:
 
 | Número | Significado | Ejemplo |
 |:-:|---|---|
@@ -933,7 +939,7 @@ La regla 3-2-1 (popularizada por el fotógrafo Peter Krogh) se ha ampliado para 
 > Una copia **que nunca se ha restaurado** es solo una esperanza. Programa restauraciones de prueba periódicas (apartado 8.9) y registra el resultado: es la forma de demostrar el «0» de la regla.
 
 > [!NOTE]
-> **Ejemplo: aplicar la regla 3-2-1-1-0 a la clínica.** *3 copias*: el original en el servidor, una copia local en un NAS y una copia remota. *2 soportes distintos*: disco del servidor y NAS (o cinta). *1 fuera de la sede*: copia cifrada en otra ubicación. *1 inmutable o desconectada*: copia que el ransomware no pueda borrar, aunque comprometa las credenciales. *0 errores*: restauración de prueba verificada cada mes. Si falta cualquiera de estos puntos, sabes qué amenaza dejas sin cubrir.
+> **Ejemplo: aplicar la regla 3-2-1-1-0 a la clínica.** *3 copias*: el original en el servidor, una copia local en un NAS y una copia remota. *2 soportes distintos*: disco del servidor y NAS (o cinta). *1 fuera de la sede*: copia cifrada en otra ubicación. *1 inmutable o desconectada*: copia que el ransomware no pueda borrar, aunque comprometa las credenciales. *0 errores*: restauración de prueba verificada cada mes. Si falta cualquiera de estos puntos, sabes qué {{< g "amenaza" "amenaza" >}} dejas sin cubrir.
 
 ### 7.4 Copias de seguridad y *ransomware*
 
@@ -943,8 +949,8 @@ El *ransomware* actual busca y destruye las copias **antes** de cifrar los datos
 - **Copia desconectada**: no accesible desde la red de producción salvo durante la copia.
 - **Credenciales separadas**: el servidor de copias no usa las mismas cuentas que el dominio. Si el atacante consigue el administrador del dominio, no debe poder administrar las copias.
 - **Modelo *pull***: es el servidor de copias el que se conecta a los equipos para **traer** los datos, no al revés; así un equipo infectado no tiene credenciales para borrar las copias.
-- **Cifrado** de las copias: si roban la copia, no pueden leerla (confidencialidad).
-- **Monitorización**: un aumento repentino del tamaño de las copias incrementales o del número de ficheros modificados puede indicar cifrado masivo.
+- **Cifrado** de las copias: si roban la copia, no pueden leerla ({{< g "cia" "confidencialidad" >}}).
+- **Monitorización**: un aumento repentino del tamaño de las copias {{< g "incremental" "incrementales" >}} o del número de ficheros modificados puede indicar cifrado masivo.
 
 El ciclo que seguirás en la práctica es el de toda la asignatura:
 
@@ -968,7 +974,7 @@ Son los dos parámetros que determinan **cómo** y **cada cuánto** se copia:
 
 {{< figura src="ud02/rpo-rto.svg" alt="Línea de tiempo con la última copia, el incidente y el servicio restaurado, indicando el RPO antes del incidente y el RTO después" caption="Figura 2.3. El RPO mide los datos que se pierden (desde la última copia hasta el incidente); el RTO mide el tiempo sin servicio (desde el incidente hasta la restauración)." >}}
 
-**Ejemplo**: una tienda en línea define RPO = 1 hora y RTO = 4 horas.
+**Ejemplo**: una tienda en línea define {{< g "rpo" "RPO" >}} = 1 hora y RTO = 4 horas.
 
 - Con copias diarias a las 02:00, un incidente a las 18:00 perdería 16 horas de pedidos: **no cumple** el RPO. Necesita copias cada hora o replicación de la base de datos.
 - Si restaurar 500 GB desde la nube con 100 Mbit/s tarda unas 11 horas: **no cumple** el RTO. Necesita una copia local rápida o un servidor en espera.
@@ -1066,7 +1072,7 @@ mkdir -p /var/tmp/restauracion
 tar -xzf /backup/etc_2026-10-07.tar.gz -C /var/tmp/restauracion etc/hosts
 ```
 
-**Copias incrementales con `tar`** usando un fichero de instantánea (*snapshot file*, extensión `.snar`) que registra el estado de cada copia:
+**Copias {{< g "incremental" "incrementales" >}} con `tar`** usando un fichero de instantánea (*snapshot file*, extensión `.snar`) que registra el estado de cada copia:
 
 ```bash
 # Nivel 0 (completa): el fichero .snar no existe, así que se copia todo
@@ -1106,7 +1112,7 @@ rsync -aAXHv --delete /srv/datos/ copias@srv-copias:/backups/srv-ficheros/datos/
 > [!WARNING]
 > La **barra final** cambia el significado: `rsync datos/ destino/` copia el **contenido** de `datos`; `rsync datos destino/` crea `destino/datos`. Con `--delete`, una ruta equivocada puede borrar datos del destino: prueba primero con `--dry-run`.
 
-Una sincronización con `--delete` **no** es una copia de seguridad con historial: si se borra un fichero en el origen, desaparece del destino en la siguiente ejecución. Y si un *ransomware* cifra el origen, la siguiente sincronización **propaga el cifrado** al destino. Para tener historial se usa `--link-dest`, que crea copias diarias que parecen completas pero comparten, mediante **enlaces duros**, los ficheros que no han cambiado:
+Una sincronización con `--delete` **no** es una copia de seguridad con historial: si se borra un fichero en el origen, desaparece del destino en la siguiente ejecución. Y si un *{{< g "ransomware" "ransomware" >}}* cifra el origen, la siguiente sincronización **propaga el cifrado** al destino. Para tener historial se usa `--link-dest`, que crea copias diarias que parecen completas pero comparten, mediante **enlaces duros**, los ficheros que no han cambiado:
 
 ```bash
 HOY=$(date +%F)
@@ -1202,7 +1208,7 @@ Con esa línea, la clave solo puede ejecutar `borg serve` sobre ese repositorio 
 
 ### 8.5 Proxmox Backup Server
 
-**Proxmox Backup Server** (PBS) es una solución libre de copias para entornos de virtualización Proxmox. Se instala en su propio servidor (desde ISO, sobre Debian) y expone una interfaz web por HTTPS (puerto 8007). Funciona así:
+**Proxmox Backup Server** (PBS) es una solución libre de copias para entornos de virtualización Proxmox. Se instala en su propio servidor (desde ISO, sobre Debian) y expone una interfaz web por {{< g "tls" "HTTPS" >}} (puerto 8007). Funciona así:
 
 ```mermaid
 flowchart LR
@@ -1338,7 +1344,7 @@ Una copia que nunca se ha restaurado es solo una **esperanza**. Un procedimiento
 1. Elegir aleatoriamente varios ficheros y una base de datos.
 2. Restaurarlos en un **entorno aislado** (nunca sobre producción).
 3. **Verificar** que el contenido es correcto (abrir el documento, comparar hashes, arrancar la aplicación).
-4. Medir el **tiempo** empleado y compararlo con el RTO.
+4. Medir el **tiempo** empleado y compararlo con el {{< g "rpo" "RTO" >}}.
 5. Registrar el resultado y corregir los problemas detectados.
 
 ```bash
@@ -1349,11 +1355,13 @@ sha256sum /srv/datos/informe.odt /var/tmp/restauracion/srv/datos/informe.odt
 diff -r /srv/datos /var/tmp/restauracion/srv/datos && echo "Restauración verificada"
 ```
 
+{{< practicas "ud02/ud02-teoria#8" >}}
+
 ---
 
 ## 9. Continuidad: plan de contingencia y recuperación
 
-Tener copias y RAID no basta si, el día del incidente, nadie sabe **qué hacer, en qué orden ni quién lo decide**. La continuidad convierte las medidas técnicas en un procedimiento.
+Tener copias y {{< g "raid" "RAID" >}} no basta si, el día del incidente, nadie sabe **qué hacer, en qué orden ni quién lo decide**. La continuidad convierte las medidas técnicas en un procedimiento.
 
 ### 9.1 Tipos de plan
 
@@ -1459,7 +1467,7 @@ sudo cryptsetup erase /dev/sdX
 - `shred -v -n 1 -z`: sobrescribe el dispositivo (`-n 1` una pasada aleatoria, `-z` una pasada final de ceros, `-v` muestra el progreso).
 - `blkdiscard --secure`: ordena al dispositivo descartar y borrar de forma segura todos los bloques.
 - `nvme format --ses=2`: formato NVMe con borrado criptográfico (`--ses=1` borra los datos del usuario).
-- `cryptsetup erase`: elimina las ranuras de clave de una cabecera LUKS; sin ellas, el contenido es irrecuperable.
+- `cryptsetup erase`: elimina las ranuras de clave de una cabecera {{< g "luks" "LUKS" >}}; sin ellas, el contenido es irrecuperable.
 
 > [!CAUTION]
 > Estos comandos son **irreversibles**. En el entorno de prácticas se practican solo sobre ficheros de imagen o discos virtuales dedicados. Comprueba siempre el dispositivo con `lsblk` antes de ejecutarlos.
@@ -1467,6 +1475,8 @@ sudo cryptsetup erase /dev/sdX
 `shred` sobre **ficheros** individuales no es fiable en sistemas de ficheros con *journaling*, copia en escritura (Btrfs, ZFS) o en SSD. La mejor estrategia para soportes que contienen información sensible es **cifrarlos desde el principio** ([UD03](/ud03/ud03-teoria/) y [UD04](/ud04/ud04-teoria/)): así, al final de su vida, basta con destruir la clave.
 
 En una organización, la **retirada de equipos** debe seguir un procedimiento documentado: inventario, borrado o destrucción según la clasificación de la información, **certificado de destrucción** del proveedor (norma UNE-EN 15713 para la destrucción de material confidencial) y actualización del inventario. El RGPD obliga a poder acreditar que los datos personales se eliminaron de forma segura.
+
+{{< practicas "ud02/ud02-teoria#10" >}}
 
 ---
 
@@ -1495,7 +1505,7 @@ En una organización, la **retirada de equipos** debe seguir un procedimiento do
 5. **Probar la restauración** periódicamente, medir el tiempo frente al RTO y registrar el resultado.
 6. Usar RAID para la disponibilidad, **nunca** como sustituto de las copias.
 7. Vigilar el estado de los discos (S.M.A.R.T., `mdadm --monitor`, `zpool status`) y sustituirlos de forma preventiva.
-8. Proteger los equipos con SAI y configurar el **apagado ordenado**; limitar el acceso de red a NUT.
+8. Proteger los equipos con {{< g "sai" "SAI" >}} y configurar el **apagado ordenado**; limitar el acceso de red a NUT.
 9. Controlar el **acceso físico** a servidores, copias y soportes; cifrar los discos de portátiles y servidores.
 10. Documentar la política de copias y el plan de recuperación, y hacer **simulacros**.
 11. Aplicar **borrado seguro** adecuado al soporte antes de reutilizarlo o retirarlo, y conservar el certificado.
@@ -1513,7 +1523,7 @@ En una organización, la **retirada de equipos** debe seguir un procedimiento do
 
 1. Calcula la capacidad útil y los fallos tolerados de 8 discos de 2 TB en RAID 0, 1, 5, 6 y 10.
 2. Con cuatro bloques de datos `1010`, `0110`, `1100` y `0011`, calcula la paridad XOR y demuestra cómo se recupera el segundo bloque si se pierde.
-3. Dimensiona un SAI para un servidor de 600 W, un NAS de 80 W y un *switch* de 40 W con un factor de potencia de 0,9 y un margen del 25 %.
+3. Dimensiona un SAI para un servidor de 600 W, un {{< g "nas" "NAS" >}} de 80 W y un *switch* de 40 W con un factor de potencia de 0,9 y un margen del 25 %.
 4. Un SSD de 2 TB tiene 1.200 TBW. ¿Cuántos años durará si se escriben 500 GB al día?
 5. Una empresa hace una copia completa el domingo y diferenciales el resto de días. El jueves por la tarde se borra un fichero modificado el martes. ¿Qué copias necesita para recuperarlo?
 6. Una clínica define RPO = 2 horas y RTO = 4 horas para su base de datos de 200 GB. Hace copias diarias a la nube con un enlace de 50 Mbit/s. ¿Cumple ambos objetivos? Propón mejoras.
@@ -1522,10 +1532,10 @@ En una organización, la **retirada de equipos** debe seguir un procedimiento do
 9. Clasifica estas medidas como seguridad física o lógica: SAI, RAID por software, cámara en el CPD, `restic`, extintor de gas, cifrado de copias.
 10. Calcula la parada anual máxima permitida para una disponibilidad del 99,9 % y del 99,99 %. ¿A qué nivel Tier se parecen?
 11. Un RAID 5 de 4 discos de 8 TB pierde un disco. Para reconstruirlo hay que leer los tres discos restantes. Calcula cuántos errores de lectura irrecuperables se esperan si la tasa de URE del disco es de 1 por cada 10¹⁴ bits (discos de gama de consumo) y de 1 por cada 10¹⁵ bits (discos empresariales). ¿Qué conclusión sacas?
-12. Una pyme tiene los datos en el servidor, una copia en un NAS en la misma sala y un disco USB conectado siempre al servidor. Evalúa su situación según la regla 3-2-1-1-0 y propón mejoras.
+12. Una pyme tiene los datos en el servidor, una copia en un NAS en la misma sala y un disco USB conectado siempre al servidor. Evalúa su situación según la {{< g "321" "regla 3-2-1" >}}-1-0 y propón mejoras.
 13. Elige la herramienta más adecuada en cada caso y justifica: (a) copiar 20 máquinas virtuales de un *clúster* Proxmox; (b) reconstruir en 20 minutos un servidor Linux cuyo disco ha muerto; (c) copiar `/srv/datos` cada 4 horas con historial, cifrado y deduplicación; (d) sincronizar una carpeta con un servidor remoto de forma rápida.
 14. Escribe la expresión `OnCalendar` de un temporizador que ejecute una copia de lunes a viernes a las 08:00, 12:00, 16:00 y 20:00, y explica cómo comprobarla.
-15. Explica en qué se diferencian las instantáneas de LVM, ZFS y Btrfs de una copia de seguridad y por qué las tres son útiles para hacer copias.
+15. Explica en qué se diferencian las instantáneas de {{< g "lvm" "LVM" >}}, ZFS y Btrfs de una copia de seguridad y por qué las tres son útiles para hacer copias.
 
 {{% details title="Solución (ejercicios 1 a 15)" %}}
 **1.** RAID 0: 16 TB, 0 fallos. RAID 1 (8 discos en espejo): 2 TB, 7 fallos. RAID 5: 14 TB, 1 fallo. RAID 6: 12 TB, 2 fallos. RAID 10: 8 TB, 1 por espejo (hasta 4 si son de espejos distintos).
@@ -1570,18 +1580,18 @@ En una organización, la **retirada de equipos** debe seguir un procedimiento do
 | Expedientes de clientes | 4 horas | 8 horas |
 | Facturación | 1 hora | 4 horas |
 
-Hace tres semanas, un correo con un adjunto malicioso provocó un ataque de *ransomware*: el servidor y el disco USB conectado a él quedaron cifrados. La única copia era el USB, de modo que la empresa estuvo cinco días sin poder trabajar y perdió tres semanas de datos. Un año antes, un corte de luz había corrompido ya el sistema de ficheros.
+Hace tres semanas, un correo con un adjunto malicioso provocó un ataque de *{{< g "ransomware" "ransomware" >}}*: el servidor y el disco USB conectado a él quedaron cifrados. La única copia era el USB, de modo que la empresa estuvo cinco días sin poder trabajar y perdió tres semanas de datos. Un año antes, un corte de luz había corrompido ya el sistema de ficheros.
 
 **Se pide** (esquematizar y documentar la solución):
 
-1. Analizar **qué falló** (qué vulnerabilidades permitieron el daño).
-2. Diseñar el **almacenamiento** (nivel RAID justificado) y dimensionar el **SAI**.
+1. Analizar **qué falló** (qué {{< g "amenaza" "vulnerabilidades" >}} permitieron el daño).
+2. Diseñar el **almacenamiento** (nivel {{< g "raid" "RAID" >}} justificado) y dimensionar el **{{< g "sai" "SAI" >}}**.
 3. Redactar la **política de copias**: qué, con qué frecuencia, dónde, cuánto tiempo y cómo comprobar la restauración, aplicando 3-2-1-1-0.
-4. Comprobar si la solución cumple el **RPO y el RTO** con cálculos.
+4. Comprobar si la solución cumple el **{{< g "rpo" "RPO" >}} y el RTO** con cálculos.
 5. Redactar el **procedimiento de respuesta** si vuelve a ocurrir.
 
 {{% details title="Pistas" %}}
-- Piensa en el ciclo **amenaza → vulnerabilidad → ataque → detección → mitigación → comprobación**. ¿Cuál era la vulnerabilidad principal? Revisa qué dice la regla 3-2-1-1-0 sobre las copias accesibles desde el servidor.
+- Piensa en el ciclo **amenaza → vulnerabilidad → ataque → detección → mitigación → comprobación**. ¿Cuál era la vulnerabilidad principal? Revisa qué dice la {{< g "321" "regla 3-2-1" >}}-1-0 sobre las copias accesibles desde el servidor.
 - El corte de luz tiene una solución distinta (SAI + apagado ordenado) de la del *ransomware* (copias inmutables). No mezcles las medidas.
 - Para el RTO, calcula el tiempo de restauración de 300 GB por la red local y desde la nube.
 - Para la facturación con RPO de 1 hora, un volcado nocturno no es suficiente.
@@ -1598,7 +1608,7 @@ Hace tres semanas, un correo con un adjunto malicioso provocó un ataque de *ran
 | Sin SAI ni apagado ordenado | Corrupción del sistema de ficheros en un corte |
 | Sin plan de respuesta | Cinco días de parada |
 
-**2. Almacenamiento y SAI.** Para el sistema, 2 SSD en **RAID 1**. Para los datos, 4 HDD de 2 TB en **RAID 10** (4 TB útiles; escritura rápida y reconstrucción rápida, adecuado para la base de datos) o **RAID 6** (4 TB útiles, tolera dos discos cualesquiera). Se elige RAID 10 por la base de datos y la rapidez de reconstrucción. Con LVM para poder crecer y hacer instantáneas coherentes. SAI: si el consumo es de 350 W, 350 × 1,25 = 437 W; 437 / 0,9 ≈ 486 VA. Se elige un SAI **interactivo de 1000 VA** con conexión USB y **NUT** para el apagado ordenado.
+**2. Almacenamiento y SAI.** Para el sistema, 2 SSD en **RAID 1**. Para los datos, 4 HDD de 2 TB en **RAID 10** (4 TB útiles; escritura rápida y reconstrucción rápida, adecuado para la base de datos) o **RAID 6** (4 TB útiles, tolera dos discos cualesquiera). Se elige RAID 10 por la base de datos y la rapidez de reconstrucción. Con {{< g "lvm" "LVM" >}} para poder crecer y hacer instantáneas coherentes. SAI: si el consumo es de 350 W, 350 × 1,25 = 437 W; 437 / 0,9 ≈ 486 VA. Se elige un SAI **interactivo de 1000 VA** con conexión USB y **NUT** para el apagado ordenado.
 
 **3. Política de copias.**
 
@@ -1641,8 +1651,8 @@ Hace tres semanas, un correo con un adjunto malicioso provocó un ataque de *ran
 - La **seguridad física** (CPD, climatización, extinción, control de acceso) y la **lógica** son complementarias. Los niveles **Tier** miden la redundancia de un CPD y el centro de respaldo permite recuperarse de una catástrofe.
 - Un **SAI** debe estar dimensionado y configurado, con **NUT**, para un **apagado ordenado**.
 - Los discos fallan: hay que **monitorizarlos** (S.M.A.R.T.) y usar **RAID** para tolerar sus fallos. **LVM** aporta flexibilidad e instantáneas; **ZFS** y **Btrfs** añaden sumas de verificación contra la corrupción silenciosa.
-- **RAID no es una copia de seguridad.** Las copias protegen frente a borrados, *malware*, corrupción y catástrofes.
-- Las copias pueden ser **completas**, **incrementales** o **diferenciales**; las herramientas modernas (`restic`, BorgBackup, Proxmox Backup Server) usan **deduplicación** y **cifrado**. Clonezilla guarda **imágenes** del sistema.
+- **RAID no es una copia de seguridad.** Las copias protegen frente a borrados, *{{< g "malware" "malware" >}}*, corrupción y catástrofes.
+- Las copias pueden ser **completas**, **{{< g "incremental" "incrementales" >}}** o **diferenciales**; las herramientas modernas (`restic`, BorgBackup, Proxmox Backup Server) usan **deduplicación** y **cifrado**. Clonezilla guarda **imágenes** del sistema.
 - **RPO** marca la frecuencia de las copias y **RTO** el tiempo máximo de recuperación. La regla **3-2-1-1-0** y las copias **inmutables** son la defensa principal frente al *ransomware*.
 - Las copias deben **automatizarse**, **vigilarse** y **restaurarse** periódicamente; sin pruebas de restauración no hay copia.
 - Un **plan de contingencia y recuperación** convierte las medidas técnicas en un procedimiento probado.

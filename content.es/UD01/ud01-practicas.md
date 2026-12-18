@@ -8,7 +8,7 @@ bookToc: true
 
 {{< ra "RA1:a,b,c,d,e,g,i" "RA2:b,h" "RA7:f" >}}
 
-Preparación del entorno de prácticas, revisión básica de un sistema Linux, detección de amenazas habituales, análisis de vulnerabilidades, iniciación al análisis forense y elaboración de un plan de gestión de riesgos.
+Preparación del entorno de prácticas, revisión básica de un sistema Linux, detección de {{< g "amenaza" "amenazas" >}} habituales, análisis de vulnerabilidades, iniciación al {{< g "forense" "análisis forense" >}} y elaboración de un plan de gestión de {{< g "riesgo" "riesgos" >}}.
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
@@ -34,12 +34,12 @@ Estos son los contenidos de las prácticas que se preguntan (no hace falta memor
 
 - Qué es una máquina virtual, un hipervisor y una instantánea, y para qué se usa cada una en el entorno de prácticas (1.1).
 - Interpretar la salida de las órdenes de **inventario** (puertos a la escucha, servicios, usuarios y red) y reconocer qué es normal y qué no (1.2).
-- Qué es un *hash*, para qué sirve para la **integridad** y cómo se verifica un fichero con `sha256sum` (1.3).
+- Qué es un *{{< g "hash" "hash" >}}*, para qué sirve para la **integridad** y cómo se verifica un fichero con `sha256sum` (1.3).
 - Por qué importa la longitud de una contraseña, qué es un ataque de **fuerza bruta** y cómo se ve en los registros (1.4).
-- Indicadores de un correo de ***phishing*** y qué información dan sus cabeceras (1.5).
-- Qué es un **CVE** y cómo se relaciona una vulnerabilidad con un paquete instalado (1.6).
+- Indicadores de un correo de ***{{< g "phishing" "phishing" >}}*** y qué información dan sus cabeceras (1.5).
+- Qué es un **CVE** y cómo se relaciona una {{< g "amenaza" "vulnerabilidad" >}} con un paquete instalado (1.6).
 - Pasos de un análisis **forense** básico: copia bit a bit, *hash* y **cadena de custodia** (1.7).
-- Calcular el riesgo (**probabilidad × impacto**) y elegir un tratamiento: mitigar, transferir, evitar o aceptar (1.8).
+- Calcular el {{< g "riesgo" "riesgo" >}} (**probabilidad × impacto**) y elegir un tratamiento: mitigar, transferir, evitar o aceptar (1.8).
 
 ## Objetivos
 
@@ -47,10 +47,10 @@ Estos son los contenidos de las prácticas que se preguntan (no hace falta memor
 - Inventariar un sistema: identidad, red, usuarios, servicios y puertos.
 - Comprobar la integridad de ficheros y la trazabilidad de las acciones.
 - Detectar intentos fallidos de autenticación y valorar una política de contraseñas.
-- Analizar un correo de *phishing* a partir de sus cabeceras.
-- Identificar vulnerabilidades del sistema relacionadas con CVE.
+- Analizar un correo de *{{< g "phishing" "phishing" >}}* a partir de sus cabeceras.
+- Identificar {{< g "amenaza" "vulnerabilidades" >}} del sistema relacionadas con CVE.
 - Adquirir y analizar una evidencia digital respetando su integridad.
-- Elaborar un plan de gestión de riesgos y un procedimiento de respuesta a incidentes.
+- Elaborar un plan de gestión de {{< g "riesgo" "riesgos" >}} y un procedimiento de respuesta a incidentes.
 
 ## Normas del entorno de prácticas
 
@@ -67,6 +67,8 @@ Estos son los contenidos de las prácticas que se preguntan (no hace falta memor
 ## Práctica 1.1 · Preparación del entorno de prácticas
 
 {{< practica num="1.1" tipo="Guiada" duracion="1 h" nivel="1" ra="RA1:a,b" entorno="Debian 13 · VirtualBox 7" entrega="capturas del entorno de prácticas operativo" >}}
+
+{{< teoria "1.1" >}}
 
 #### ¿Por qué máquinas virtuales?
 
@@ -88,7 +90,7 @@ Una **máquina virtual (VM)** es un ordenador simulado por software (el **hiperv
 
 #### Crear una red NAT para el módulo
 
-Con el modo **NAT** simple de VirtualBox cada VM está sola en su red. Con una **Red NAT** varias VM se ven entre sí y salen a Internet, pero no son accesibles desde la red del centro. Esta será la red de trabajo de las primeras unidades.
+Con el modo **{{< g "nat" "NAT" >}}** simple de VirtualBox cada VM está sola en su red. Con una **Red NAT** varias VM se ven entre sí y salen a Internet, pero no son accesibles desde la red del centro. Esta será la red de trabajo de las primeras unidades.
 
 1. En VirtualBox: **Archivo → Herramientas → Administrador de red → Redes NAT → Crear**.
 2. Nombre: `SAD-NAT`. Prefijo IPv4: `192.168.100.0/24`. DHCP activado.
@@ -202,6 +204,8 @@ VBoxManage snapshot sad-linux01 list
 
 {{< practica num="1.2" tipo="Guiada" duracion="1 h" nivel="1" ra="RA1:c;RA2:h" entorno="Debian 13 · VirtualBox 7" entrega="inventario en la carpeta de evidencias" >}}
 
+{{< teoria "1.2" >}}
+
 **Objetivo**: conocer el estado del sistema antes de protegerlo. *No se puede proteger lo que no se conoce.*
 
 #### Preparar la carpeta de evidencias
@@ -303,8 +307,8 @@ sudo dnf updateinfo list --security   # solo actualizaciones de seguridad
 
 Redacta en `analisis_p1.md`:
 
-1. Tres **activos** de tu VM, su valor y la propiedad (C, I, D) más importante de cada uno.
-2. Dos **vulnerabilidades** potenciales detectadas (o que podrían aparecer) y su clasificación por tipología y origen.
+1. Tres **{{< g "activo" "activos" >}}** de tu VM, su valor y la propiedad (C, I, D) más importante de cada uno.
+2. Dos **{{< g "amenaza" "vulnerabilidades" >}}** potenciales detectadas (o que podrían aparecer) y su clasificación por tipología y origen.
 3. Una medida de seguridad **física** y una **lógica** aplicables a tu VM y a tu equipo anfitrión.
 
 ---
@@ -313,7 +317,9 @@ Redacta en `analisis_p1.md`:
 
 {{< practica num="1.3" tipo="Guiada" duracion="1 h" nivel="2" ra="RA1:a,g" entorno="Debian 13 · VirtualBox 7" entrega="línea base y registro de la detección" >}}
 
-**Ciclo de trabajo**: *amenaza* (un intruso o un error modifica ficheros de configuración) → *vulnerabilidad* (nadie vigila los cambios) → *ataque* (se modifica `/etc/hosts`) → *detección* (comparación de hashes y registros) → *mitigación* (restaurar y proteger) → *comprobación*.
+{{< teoria "1.3" >}}
+
+**Ciclo de trabajo**: *{{< g "amenaza" "amenaza" >}}* (un intruso o un error modifica ficheros de configuración) → *vulnerabilidad* (nadie vigila los cambios) → *ataque* (se modifica `/etc/hosts`) → *detección* (comparación de hashes y registros) → *mitigación* (restaurar y proteger) → *comprobación*.
 
 #### Crear una línea base de integridad
 
@@ -332,7 +338,7 @@ chmod 400 linea_base.sha256
 
 #### Simular una modificación maliciosa
 
-Muchos *malware* modifican `/etc/hosts` para redirigir dominios legítimos a servidores del atacante.
+Muchos *{{< g "malware" "malware" >}}* modifican `/etc/hosts` para redirigir dominios legítimos a servidores del atacante.
 
 ```bash
 # Copia de seguridad de la configuración antes de tocarla
@@ -400,7 +406,7 @@ El registro identifica **usuario**, **terminal**, **directorio**, **hora** y **o
 
 <!-- hint:h6 -->
 {{% details title="🔧 Si algo falla" open=false %}}
-- **No aparece nada en el registro:** la traza de `sudo` solo existe si ejecutaste el comando con `sudo`. Lo que se ve es *quién usó sudo*, no el contenido del cambio.
+- **No aparece nada en el registro:** la traza de `sudo` solo existe si ejecutaste el comando con `sudo`. Lo que se ve es *quién usó {{< g "sudo" "sudo" >}}*, no el contenido del cambio.
 - **En AlmaLinux** los mensajes de `sudo` y `su` pueden estar en `/var/log/secure`: `sudo grep sudo /var/log/secure | tail`.
 - Si la VM acaba de reiniciarse, usa `journalctl --since today` o añade `-b` (arranque actual).
 {{% /details %}}
@@ -442,7 +448,7 @@ journalctl -t integridad -n 5 --no-pager
 - `install -m 750` copia el fichero asignando permisos en un solo paso.
 
 > [!NOTE]
-> Herramientas como **AIDE** o el módulo de integridad de **Wazuh** hacen esto mismo de forma profesional y para miles de ficheros. Las veremos en la UD04.
+> Herramientas como **AIDE** o el módulo de integridad de **{{< g "wazuh" "Wazuh" >}}** hacen esto mismo de forma profesional y para miles de ficheros. Las veremos en la UD04.
 
 **Preguntas**: ¿qué principio protege la comparación de hashes? ¿Qué principio protege el registro de `sudo`? ¿Por qué la línea base debería guardarse fuera del propio servidor?
 
@@ -452,10 +458,12 @@ journalctl -t integridad -n 5 --no-pager
 
 {{< practica num="1.4" tipo="Guiada" duracion="1 h" nivel="2" ra="RA1:e" entorno="Debian 13 · VirtualBox 7" entrega="política de contraseñas y registro del ataque" >}}
 
+{{< teoria "1.4" >}}
+
 > [!TIP]
 > **Consejo.** Cuando analices registros de autenticación no mires solo si hay fallos: fíjate en **de dónde vienen** (¿una sola IP o muchas?), **a qué cuentas apuntan** (¿`root`, `admin`, usuarios inexistentes?) y **a qué ritmo** (¿intentos por segundo?). Esas tres respuestas te dicen si es un ataque automatizado, un descuido de un usuario o un ataque dirigido.
 
-**Ciclo**: *amenaza* (bot que prueba contraseñas) → *vulnerabilidad* (contraseña débil, sin límite de intentos) → *ataque* (intentos fallidos simulados) → *detección* (registros) → *mitigación* (política de contraseñas, bloqueo y MFA) → *comprobación*.
+**Ciclo**: *{{< g "amenaza" "amenaza" >}}* (bot que prueba contraseñas) → *vulnerabilidad* (contraseña débil, sin límite de intentos) → *ataque* (intentos fallidos simulados) → *detección* (registros) → *mitigación* (política de contraseñas, bloqueo y {{< g "mfa" "MFA" >}}) → *comprobación*.
 
 #### Crear un usuario de pruebas
 
@@ -559,7 +567,7 @@ Fíjate en los campos `user=`, `rhost=` y la hora de cada línea. Muchos fallos 
 3. Redacta en `politica_contrasenas.md` una política de contraseñas para tu entorno de prácticas siguiendo las recomendaciones de la teoría (longitud, listas de contraseñas filtradas, bloqueo tras intentos, MFA, cuentas separadas).
 
 > [!NOTE]
-> El bloqueo **automático** tras varios intentos (`pam_faillock`), las reglas de calidad (`pam_pwquality`) y la protección de SSH con Fail2ban se configuran en la **UD04**.
+> El bloqueo **automático** tras varios intentos (`pam_faillock`), las reglas de calidad (`pam_pwquality`) y la protección de SSH con {{< g "fail2ban" "Fail2ban" >}} se configuran en la **UD04**.
 
 #### Limpieza
 
@@ -572,6 +580,8 @@ sudo userdel -r prueba_ud01      # -r elimina también su directorio personal
 ## Práctica 1.5 · Análisis de un correo de phishing
 
 {{< practica num="1.5" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="1" ra="RA1:d" entorno="Debian 13 · VirtualBox 7" entrega="informe de análisis del correo" >}}
+
+{{< teoria "1.5" >}}
 
 **Objetivo**: reconocer indicadores técnicos y no técnicos de un correo fraudulento (RA1.d).
 
@@ -625,7 +635,7 @@ Compara tres cosas: el dominio de `From`, el de `Return-Path` y el de `Reply-To`
 2. ¿Qué significan los resultados `spf=fail`, `dkim=none` y `dmarc=fail`?
 3. ¿Por qué es sospechoso que `Reply-To` sea distinto de `From`?
 4. ¿A qué dominio apunta realmente el enlace? ¿Coincide con el texto que se muestra?
-5. Enumera al menos **seis** indicadores de *phishing*, técnicos y no técnicos.
+5. Enumera al menos **seis** indicadores de *{{< g "phishing" "phishing" >}}*, técnicos y no técnicos.
 6. ¿Qué técnica de ingeniería social utiliza (urgencia, autoridad, miedo, curiosidad…)?
 7. Redacta el procedimiento que debería seguir un empleado que recibe este correo.
 
@@ -643,8 +653,10 @@ Compara tres cosas: el dominio de `From`, el de `Return-Path` y el de `Reply-To`
 
 {{< practica num="1.6" tipo="Autónoma" duracion="0 h · trabajo autónomo" nivel="2" ra="RA1:c;RA2:b" entorno="Debian 13 · VirtualBox 7" entrega="informe de vulnerabilidades" >}}
 
+{{< teoria "1.6" >}}
+
 > [!NOTE]
-> **Comentario.** Un CVE no es un fallo del que debas alarmarte, sino un **identificador** público de una vulnerabilidad. Lo útil es tres preguntas: ¿está instalada la versión afectada?, ¿el componente es accesible desde donde se puede atacar?, ¿existe corrección? Responderlas en este orden evita tanto el pánico como el descuido.
+> **Comentario.** Un CVE no es un fallo del que debas alarmarte, sino un **identificador** público de una {{< g "amenaza" "vulnerabilidad" >}}. Lo útil es tres preguntas: ¿está instalada la versión afectada?, ¿el componente es accesible desde donde se puede atacar?, ¿existe corrección? Responderlas en este orden evita tanto el pánico como el descuido.
 
 **Objetivo**: relacionar el software instalado con vulnerabilidades públicas (CVE) y priorizar su corrección (RA1.c).
 
@@ -719,6 +731,8 @@ Aplica las actualizaciones de seguridad y vuelve a ejecutar `debsecan` o `dnf up
 ## Práctica 1.7 · Iniciación al análisis forense
 
 {{< practica num="1.7" tipo="Reto" duracion="0 h · trabajo autónomo" nivel="3" ra="RA1:i" entorno="Debian 13 · VirtualBox 7" entrega="informe forense con cadena de custodia" >}}
+
+{{< teoria "1.7" >}}
 
 **Objetivo**: adquirir una evidencia preservando su integridad, mantener una cadena de custodia y recuperar un fichero borrado (RA1.i).
 
@@ -849,6 +863,8 @@ Si los *hashes* del original y de la copia **no coinciden** al final, la evidenc
 
 {{< practica num="1.8" tipo="Proyecto" duracion="1 h" nivel="3" ra="RA1:a,c;RA7:f" entorno="Debian 13 · VirtualBox 7" entrega="plan de gestión de riesgos" >}}
 
+{{< teoria "1.8" >}}
+
 > [!TIP]
 > **Consejo.** Al redactar una conclusión usa siempre el esquema **qué observé → qué significa → qué haría**. Por ejemplo: «El puerto 3306 escucha en todas las interfaces → cualquier equipo de la red puede intentar conectarse a la base de datos → lo limito a 127.0.0.1 y compruebo con `ss -tulpn`». Ese razonamiento es el que se evalúa, no la salida del comando.
 
@@ -866,7 +882,7 @@ Elige uno de estos escenarios para el informe:
 
 #### Paso 1: inventario y valoración de activos
 
-Identifica al menos **ocho** activos de tipos distintos (información, servicios, software, hardware, comunicaciones, personas, instalaciones) y valóralos de 0 a 10 en cada dimensión.
+Identifica al menos **ocho** {{< g "activo" "activos" >}} de tipos distintos (información, servicios, software, hardware, comunicaciones, personas, instalaciones) y valóralos de 0 a 10 en cada dimensión.
 
 | Activo | Tipo (MAGERIT) | C | I | D | Justificación |
 | --- | --- | :-: | :-: | :-: | --- |
@@ -874,7 +890,7 @@ Identifica al menos **ocho** activos de tipos distintos (información, servicios
 
 #### Paso 2: amenazas y vulnerabilidades
 
-Para al menos **seis** activos, identifica amenaza y vulnerabilidad. Incluye amenazas naturales, industriales, accidentales e intencionadas.
+Para al menos **seis** activos, identifica {{< g "amenaza" "amenaza" >}} y vulnerabilidad. Incluye amenazas naturales, industriales, accidentales e intencionadas.
 
 | Activo | Amenaza | Vulnerabilidad | Tipología / origen de la vulnerabilidad | Incidente posible |
 | --- | --- | --- | --- | --- |
@@ -882,7 +898,7 @@ Para al menos **seis** activos, identifica amenaza y vulnerabilidad. Incluye ame
 
 #### Paso 3: valoración del riesgo
 
-Valora probabilidad e impacto (1-3), calcula el riesgo y ordénalo. Puedes usar el script `matriz_riesgos.py` de la teoría. Justifica los tres riesgos más altos.
+Valora probabilidad e impacto (1-3), calcula el {{< g "riesgo" "riesgo" >}} y ordénalo. Puedes usar el script `matriz_riesgos.py` de la teoría. Justifica los tres riesgos más altos.
 
 <!-- hint:h13 -->
 {{% details title="💡 Pista" open=false %}}
@@ -926,10 +942,10 @@ Redacta un procedimiento (una página) para uno de los riesgos más altos siguie
 
 ## Actividades
 
-1. Explica la diferencia entre amenaza, vulnerabilidad, riesgo, ataque e incidente con ejemplos de tu entorno de prácticas.
-2. Clasifica como física/lógica y activa/pasiva: RAID, cortafuegos, SAI, antivirus, copia de seguridad, control de acceso al CPD, IDS, cifrado de disco.
+1. Explica la diferencia entre {{< g "amenaza" "amenaza" >}}, vulnerabilidad, {{< g "riesgo" "riesgo" >}}, ataque e incidente con ejemplos de tu entorno de prácticas.
+2. Clasifica como física/lógica y activa/pasiva: {{< g "raid" "RAID" >}}, {{< g "firewall" "cortafuegos" >}}, {{< g "sai" "SAI" >}}, antivirus, copia de seguridad, control de acceso al CPD, {{< g "ids" "IDS" >}}, cifrado de disco.
 3. Analiza la contraseña `empresa2026` con `pwscore` y calcula su espacio de búsqueda. Propón una alternativa.
-4. Busca un caso real de *ransomware* en España en los últimos dos años (por ejemplo en noticias de INCIBE o de la AEPD). Identifica vector de entrada, impacto y medidas que lo habrían evitado.
+4. Busca un caso real de *{{< g "ransomware" "ransomware" >}}* en España en los últimos dos años (por ejemplo en noticias de INCIBE o de la AEPD). Identifica vector de entrada, impacto y medidas que lo habrían evitado.
 5. Prepara un ejercicio para un servicio web del entorno de prácticas: describe una actividad autorizada de Red Team, las evidencias que revisaría el Blue Team, una mejora de Purple Team y dos reglas de alcance del White Team.
 6. Compara MAGERIT, ISO 27005 y NIST SP 800-30 en una tabla (ámbito, fases, herramientas).
 
@@ -940,11 +956,11 @@ Confidencialidad, integridad y disponibilidad.
 {{% /details %}}
 
 {{% details "2. ¿Qué diferencia hay entre amenaza y vulnerabilidad?" %}}
-La amenaza es el agente o evento que puede causar daño (un atacante, un incendio); la vulnerabilidad es la debilidad que permite que ese daño se produzca (contraseña débil, CPD sin extinción).
+La {{< g "amenaza" "amenaza" >}} es el agente o evento que puede causar daño (un atacante, un incendio); la vulnerabilidad es la debilidad que permite que ese daño se produzca (contraseña débil, CPD sin extinción).
 {{% /details %}}
 
 {{% details "3. ¿Qué mecanismo permite comprobar la integridad de un fichero?" %}}
-Una función hash (por ejemplo SHA-256). Si el hash calculado no coincide con el original, el fichero ha cambiado.
+Una función {{< g "hash" "hash" >}} (por ejemplo SHA-256). Si el hash calculado no coincide con el original, el fichero ha cambiado.
 {{% /details %}}
 
 {{% details "4. ¿Por qué una instantánea de VirtualBox no es una copia de seguridad?" %}}
@@ -960,7 +976,7 @@ El criterio de recogida de evidencias que empieza por las más volátiles (memor
 {{% /details %}}
 
 {{% details "7. ¿En qué plazo hay que notificar a la AEPD una brecha de datos personales?" %}}
-Sin dilación indebida y, como máximo, en 72 horas desde que se tiene conocimiento (art. 33 RGPD), salvo que sea improbable que suponga un riesgo para los derechos de las personas.
+Sin dilación indebida y, como máximo, en 72 horas desde que se tiene conocimiento (art. 33 RGPD), salvo que sea improbable que suponga un {{< g "riesgo" "riesgo" >}} para los derechos de las personas.
 {{% /details %}}
 
 {{% details "8. ¿Qué norma define requisitos certificables para un SGSI?" %}}
@@ -982,8 +998,8 @@ El Blue Team defiende, monitoriza y responde. El Purple Team coordina a los equi
 
 Para comprobar tu trabajo, redacta un informe en PDF o Markdown (no se entrega) que incluya:
 
-1. **Evidencias de las prácticas 1 a 6** (inventario, línea base e incidente simulado, detección de fuerza bruta, análisis de *phishing*, tabla de CVE, informe forense con cadena de custodia).
-2. **Plan de gestión de riesgos** completo de la práctica 7 (activos, amenazas, vulnerabilidades, matriz de riesgos, salvaguardas, riesgo residual).
+1. **Evidencias de las prácticas 1 a 6** (inventario, línea base e incidente simulado, detección de fuerza bruta, análisis de *{{< g "phishing" "phishing" >}}*, tabla de CVE, informe forense con cadena de custodia).
+2. **Plan de gestión de {{< g "riesgo" "riesgos" >}}** completo de la práctica 7 ({{< g "activo" "activos" >}}, {{< g "amenaza" "amenazas" >}}, vulnerabilidades, matriz de riesgos, salvaguardas, riesgo residual).
 3. **Política de contraseñas** y **política de copias de seguridad** básicas para el escenario elegido.
 4. **Procedimiento de respuesta** a un incidente y análisis de **cumplimiento legal**.
 5. **Conclusión** con las tres medidas más urgentes y su justificación.

@@ -8,7 +8,7 @@ bookToc: true
 
 {{< ra "RA2:c,d,h,i" >}}
 
-Observación y detección de amenazas de capa 2 y 3, segmentación con VLAN y ACL, detección de intrusiones con Suricata y captura y análisis de tráfico en un entorno de prácticas aislado.
+Observación y detección de amenazas de capa 2 y 3, segmentación con {{< g "vlan" "VLAN" >}} y ACL, detección de intrusiones con Suricata y captura y análisis de tráfico en un entorno de prácticas aislado.
 
 | Práctica | Tipo | Nivel | Horas | CE principales |
 |---|---|---|--:|---|
@@ -29,18 +29,18 @@ Observación y detección de amenazas de capa 2 y 3, segmentación con VLAN y AC
 
 Estos son los contenidos de las prácticas que se preguntan (no hace falta memorizar comandos largos, sí saber **qué hacen y cómo interpretar su resultado**):
 
-- Amenazas de capa 2 y 3: **ARP spoofing** y **servidor DHCP falso**; cómo se detectan y qué función del *switch* las mitiga (*port security*, *DHCP snooping*, DAI) (5.1).
-- Para qué sirve la **segmentación con VLAN y ACL** y cómo se escribe una **matriz de flujos** (origen → destino → servicio → permitido/denegado) (5.2).
-- Diferencia entre **IDS e IPS**, y la estructura de una **regla de Suricata** (acción, protocolo, direcciones, opciones, `sid`) (5.3).
+- Amenazas de capa 2 y 3: **{{< g "arp" "ARP spoofing" >}}** y **servidor DHCP falso**; cómo se detectan y qué función del *switch* las mitiga (*port security*, *DHCP snooping*, DAI) (5.1).
+- Para qué sirve la **segmentación con {{< g "vlan" "VLAN" >}} y ACL** y cómo se escribe una **matriz de flujos** (origen → destino → servicio → permitido/denegado) (5.2).
+- Diferencia entre **{{< g "ids" "IDS" >}} e IPS**, y la estructura de una **regla de Suricata** (acción, protocolo, direcciones, opciones, `sid`) (5.3).
 - Dónde se registran las alertas (`fast.log`, `eve.json`) y cómo se distingue un **verdadero** de un **falso positivo** (5.3).
-- Capturar tráfico con `tcpdump` o Wireshark y aplicar **filtros** para aislar una conversación (5.4).
+- Capturar tráfico con `tcpdump` o {{< g "wireshark" "Wireshark" >}} y aplicar **filtros** para aislar una conversación (5.4).
 
 ## Objetivos
 
 - Observar el funcionamiento normal de ARP y DHCP y detectar anomalías con herramientas defensivas.
-- Segmentar con VLAN 802.1Q en Linux y aplicar ACL entre segmentos con nftables.
+- Segmentar con {{< g "vlan" "VLAN" >}} 802.1Q en Linux y aplicar ACL entre segmentos con {{< g "nftables" "nftables" >}}.
 - Desplegar Suricata con reglas propias y comprobar sus alertas.
-- Capturar y analizar tráfico con `tcpdump` y Wireshark.
+- Capturar y analizar tráfico con `tcpdump` y {{< g "wireshark" "Wireshark" >}}.
 
 > [!IMPORTANT]
 > **Alcance ético y legal.** Estas prácticas se realizan **solo** en tu entorno de prácticas virtual aislado. No se incluyen ni se piden herramientas de ataque: se **observan** los protocolos, se **simulan los efectos** de forma local y se practica la **detección y la mitigación**. Nunca captures ni analices tráfico de redes que no sean tuyas (secreto de las comunicaciones; arts. 197 y 197 bis del Código Penal).
@@ -70,7 +70,7 @@ flowchart LR
 | `gw-vpn` | `SAD-NAT` (192.168.100.90) y `sad-lan` (10.10.10.1) | Pasarela VPN, router, bastión SSH, RADIUS |
 | `srv-lan` | `sad-lan` (10.10.10.10, *gateway* 10.10.10.1) | Servidor interno (web + SSH) |
 
-Para la práctica 2 (VLAN) añade una tercera red interna `sad-trunk` a `gw-vpn`, `sad-cli` y `srv-lan` (adaptador adicional en VirtualBox).
+Para la práctica 2 ({{< g "vlan" "VLAN" >}}) añade una tercera red interna `sad-trunk` a `gw-vpn`, `sad-cli` y `srv-lan` (adaptador adicional en VirtualBox).
 
 #### Preparación común
 
@@ -101,7 +101,9 @@ echo 'net.ipv4.ip_forward = 1' | sudo tee /etc/sysctl.d/90-router.conf && sudo s
 
 {{< practica num="5.1" tipo="Guiada" duracion="2 h" nivel="2" ra="RA2:c,d" entorno="Debian 13 · VirtualBox 7" entrega="capturas de la anomalía ARP/DHCP" >}}
 
-**Objetivo:** entender qué hay que vigilar para detectar ARP spoofing y DHCP falso, **sin atacar a nadie**.
+{{< teoria "5.1" >}}
+
+**Objetivo:** entender qué hay que vigilar para detectar {{< g "arp" "ARP spoofing" >}} y DHCP falso, **sin atacar a nadie**.
 
 #### ARP en funcionamiento normal
 
@@ -184,8 +186,10 @@ Anota **qué servidores DHCP responden**. En una red real, si aparece más de un
 
 {{< practica num="5.2" tipo="Guiada" duracion="2 h" nivel="3" ra="RA2:c" entorno="Debian 13 · VirtualBox 7" entrega="configuración VLAN/ACL y pruebas" >}}
 
+{{< teoria "5.2" >}}
+
 > [!TIP]
-> **Consejo.** Cuando dos máquinas de VLAN distintas no se ven, comprueba en este orden: **¿están en la VLAN correcta?** (etiqueta del puerto), **¿hay enlace troncal que permita esa VLAN?**, **¿tiene el encaminador una subinterfaz o ruta para ambas?** y, por último, **¿una ACL lo bloquea?** Descartar capa a capa evita ver fallos de red donde solo hay una regla bien aplicada.
+> **Consejo.** Cuando dos máquinas de {{< g "vlan" "VLAN" >}} distintas no se ven, comprueba en este orden: **¿están en la VLAN correcta?** (etiqueta del puerto), **¿hay enlace troncal que permita esa VLAN?**, **¿tiene el encaminador una subinterfaz o ruta para ambas?** y, por último, **¿una ACL lo bloquea?** Descartar capa a capa evita ver fallos de red donde solo hay una regla bien aplicada.
 
 **Objetivo:** segmentar con VLAN 802.1Q y permitir solo los flujos necesarios (RA3 a).
 
@@ -261,7 +265,7 @@ sudo ip link del $IFACE.40                         # (en srv-lan) y desde sad-cl
 ```
 
 > [!TIP]
-> Si las VLAN no se comunican y tu red virtual descarta las tramas etiquetadas, comprueba que usas **«Red interna»** de VirtualBox (no NAT) y que todas las VM están en la **misma** red interna `sad-trunk`.
+> Si las VLAN no se comunican y tu red virtual descarta las tramas etiquetadas, comprueba que usas **«Red interna»** de VirtualBox (no {{< g "nat" "NAT" >}}) y que todas las VM están en la **misma** red interna `sad-trunk`.
 
 #### ACL entre VLAN con nftables
 
@@ -307,6 +311,8 @@ Mira el registro de lo bloqueado en `gw-vpn`: `sudo journalctl -k --since "5 min
 ## Práctica 5.3 · Detección de intrusiones con Suricata
 
 {{< practica num="5.3" tipo="Guiada" duracion="2 h" nivel="3" ra="RA2:i,c" entorno="Debian 13 · VirtualBox 7" entrega="regla propia y alerta de Suricata" >}}
+
+{{< teoria "5.3" >}}
 
 > [!TIP]
 > **Consejo.** Antes de arrancar Suricata comprueba la configuración con `sudo suricata -T -c /etc/suricata/suricata.yaml` y, tras lanzar el ataque de prueba, consulta las alertas con `sudo tail -f /var/log/suricata/fast.log`. Si no aparece nada, comprueba primero que escucha en la **interfaz correcta** y que `HOME_NET` coincide con tu red de prácticas.
@@ -356,7 +362,7 @@ sudo jq -c 'select(.event_type=="alert") | {hora:.timestamp, regla:.alert.signat
 
 **Análisis:** para cada alerta indica si es un verdadero positivo y qué haría el administrador. Escribe **una regla nueva** que detecte accesos a `/phpmyadmin` y pruébala.
 
-**Ampliación (IPS):** en `gw-vpn` o `sad-web` (con reenvío), dirige el tráfico a `nfqueue` y ejecuta Suricata con `-q 0`, siguiendo el apartado 10.2 de la teoría; cambia una regla de prueba a `drop` y comprueba que corta la petición. **Haz una *snapshot* antes**: un fallo puede dejar la máquina sin red.
+**Ampliación ({{< g "ids" "IPS" >}}):** en `gw-vpn` o `sad-web` (con reenvío), dirige el tráfico a `nfqueue` y ejecuta Suricata con `-q 0`, siguiendo el apartado 10.2 de la teoría; cambia una regla de prueba a `drop` y comprueba que corta la petición. **Haz una *snapshot* antes**: un fallo puede dejar la máquina sin red.
 
 <!-- hint:h10 -->
 {{% details title="🔧 Si algo falla" open=false %}}
@@ -371,8 +377,10 @@ sudo jq -c 'select(.event_type=="alert") | {hora:.timestamp, regla:.alert.signat
 
 {{< practica num="5.4" tipo="Autónoma" duracion="1 h" nivel="2" ra="RA2:d,h" entorno="Debian 13 · VirtualBox 7" entrega="captura filtrada y análisis" >}}
 
+{{< teoria "5.4" >}}
+
 > [!NOTE]
-> **Comentario.** El análisis de tráfico es una forma de ver lo que dicen los protocolos «en voz alta». Un protocolo seguro (SSH, HTTPS) se ve como una conversación sin contenido legible; uno inseguro (Telnet, HTTP, FTP) enseña usuario y contraseña. Lo que cambia al pasar de uno a otro es lo que justifica la medida de protección y, a la vez, lo que debes poder explicar en la prueba.
+> **Comentario.** El análisis de tráfico es una forma de ver lo que dicen los protocolos «en voz alta». Un protocolo seguro (SSH, {{< g "tls" "HTTPS" >}}) se ve como una conversación sin contenido legible; uno inseguro (Telnet, HTTP, FTP) enseña usuario y contraseña. Lo que cambia al pasar de uno a otro es lo que justifica la medida de protección y, a la vez, lo que debes poder explicar en la prueba.
 
 **Objetivo:** leer el tráfico para diagnosticar y para verificar medidas de seguridad.
 
@@ -384,13 +392,13 @@ curl -s http://192.168.100.30/ >/dev/null; nslookup debian.org >/dev/null
 wait
 ```
 
-2. Copia la captura a tu equipo (`scp`) y ábrela en **Wireshark**. Responde con capturas de pantalla:
+2. Copia la captura a tu equipo (`scp`) y ábrela en **{{< g "wireshark" "Wireshark" >}}**. Responde con capturas de pantalla:
    - Localiza el **3-way handshake** TCP (`tcp.flags.syn == 1`). ¿Qué números de secuencia usa cada extremo?
    - Con `http.request`, ¿qué versión de HTTP y qué cabeceras `User-Agent` y `Host` se envían?
    - Haz *Follow → TCP Stream*: ¿se ve el contenido en claro?
    - Con `dns`, ¿qué tipo de registros se consultan? ¿Viajan cifrados?
 3. Repite con una petición **HTTPS** y localiza el `Client Hello` (`tls.handshake.type == 1`): ¿qué versión de TLS se negocia? ¿Qué información sigue siendo visible (SNI)? ¿Qué ya no lo es?
-4. **Diagnóstico:** provoca un fallo (por ejemplo, un puerto cerrado con `curl http://192.168.100.30:8081`) y busca en la captura el paquete `RST`. Compáralo con un puerto **filtrado** (regla `drop` en el cortafuegos): ¿qué diferencia se ve?
+4. **Diagnóstico:** provoca un fallo (por ejemplo, un puerto cerrado con `curl http://192.168.100.30:8081`) y busca en la captura el paquete `RST`. Compáralo con un puerto **filtrado** (regla `drop` en el {{< g "firewall" "cortafuegos" >}}): ¿qué diferencia se ve?
 
 <!-- hint:h11 -->
 {{% details title="💡 Pista" open=false %}}
@@ -408,11 +416,11 @@ Filtros de visualización muy útiles en Wireshark: `dns`, `http`, `tcp.flags.sy
 
 Para una empresa de 50 usuarios con una sede secundaria, teletrabajo, un servicio web publicado y Wi-Fi para invitados (ver supuesto de la teoría), redacta una memoria (PDF o Markdown, no se entrega) con:
 
-1. **Diagrama lógico**: VLAN, subredes, DMZ, WLAN, sedes, VPN y puntos de control.
+1. **Diagrama lógico**: {{< g "vlan" "VLAN" >}}, subredes, {{< g "dmz" "DMZ" >}}, WLAN, sedes, {{< g "vpn" "VPN" >}} y puntos de control.
 2. **Inventario de activos, amenazas y controles**, usando el ciclo amenaza → vulnerabilidad → ataque → detección → mitigación → comprobación.
-3. **Tabla de VLAN, direccionamiento y matriz de flujos** (denegación por defecto) con las reglas nftables equivalentes.
-4. **Diseño Wi-Fi**: WPA3/Enterprise, invitados aislados, control de acceso.
-5. **VPN de acceso remoto** (WireGuard) con rutas, DNS, autenticación fuerte y revocación; **sitio a sitio** (IPsec) justificada.
+3. **Tabla de VLAN, direccionamiento y matriz de flujos** (denegación por defecto) con las reglas {{< g "nftables" "nftables" >}} equivalentes.
+4. **Diseño Wi-Fi**: {{< g "wpa" "WPA3" >}}/Enterprise, invitados aislados, control de acceso.
+5. **VPN de acceso remoto** ({{< g "wireguard" "WireGuard" >}}) con rutas, DNS, autenticación fuerte y revocación; **sitio a sitio** (IPsec) justificada.
 6. **Detección y registros**: ubicación de Suricata y qué alertas priorizas; qué registros se centralizan.
 7. **Evidencias** de las prácticas (capturas, `wg show`, `radtest`, alertas de Suricata, `nft list ruleset`) y **plan de pruebas** con reversión.
 
@@ -447,23 +455,23 @@ Para una empresa de 50 usuarios con una sede secundaria, teletrabajo, un servici
 - Entorno de prácticas **aislado**; nada de capturas ni pruebas en redes ajenas.
 - Entradas ARP estáticas solo para elementos críticos; la solución real es DAI en el switch.
 - Reglas `forward` con política de **denegación por defecto** y registro limitado.
-- VPN con **mínimo privilegio** (`AllowedIPs` y reglas por puerto) y revocación comprobada.
+- {{< g "vpn" "VPN" >}} con **{{< g "sudo" "mínimo privilegio" >}}** (`AllowedIPs` y reglas por puerto) y revocación comprobada.
 - Claves privadas con permisos `600`; la CA SSH, fuera de línea o muy protegida.
-- RADIUS accesible solo desde la red de gestión; secretos largos y distintos por cliente.
-- IDS en modo alerta antes de pasar a IPS; revisión periódica de falsos positivos.
+- {{< g "aaa" "RADIUS" >}} accesible solo desde la red de gestión; secretos largos y distintos por cliente.
+- {{< g "ids" "IDS" >}} en modo alerta antes de pasar a IPS; revisión periódica de falsos positivos.
 - Evidencias sin contraseñas ni claves privadas.
 
 ## Preguntas de autoevaluación
 
-1. ¿Qué es una DMZ y en qué se diferencia de una VLAN de empleados?
+1. ¿Qué es una {{< g "dmz" "DMZ" >}} y en qué se diferencia de una {{< g "vlan" "VLAN" >}} de empleados?
 2. ¿Qué diferencia hay entre una VLAN y una subred? ¿Pueden coincidir?
-3. ¿Qué controla 802.1X y qué papel tiene RADIUS en él?
-4. ¿Por qué WEP y TKIP son inseguros? ¿Qué aporta SAE en WPA3?
-5. ¿Qué diferencia hay entre una VPN de acceso remoto y una sitio a sitio?
-6. ¿Qué función tiene `AllowedIPs` en WireGuard?
+3. ¿Qué controla 802.1X y qué papel tiene {{< g "aaa" "RADIUS" >}} en él?
+4. ¿Por qué WEP y TKIP son inseguros? ¿Qué aporta SAE en {{< g "wpa" "WPA3" >}}?
+5. ¿Qué diferencia hay entre una {{< g "vpn" "VPN" >}} de acceso remoto y una sitio a sitio?
+6. ¿Qué función tiene `AllowedIPs` en {{< g "wireguard" "WireGuard" >}}?
 7. ¿Qué es una política de denegación por defecto y por qué se prefiere?
-8. ¿Qué diferencia hay entre un IDS y un IPS, entre un NIDS y un HIDS?
-9. ¿Qué puede revelar una captura de HTTP que HTTPS bien configurado no muestra?
+8. ¿Qué diferencia hay entre un {{< g "ids" "IDS" >}} y un IPS, entre un NIDS y un HIDS?
+9. ¿Qué puede revelar una captura de HTTP que {{< g "tls" "HTTPS" >}} bien configurado no muestra?
 10. ¿Cómo se detecta un cambio sospechoso en la caché ARP y cómo se previene en un switch?
 11. ¿Cuándo es útil un túnel SSH `-L`? ¿Qué riesgo supone `-R`?
 12. ¿Qué ventajas tienen los certificados SSH frente a las claves en `authorized_keys`?
@@ -471,7 +479,7 @@ Para una empresa de 50 usuarios con una sede secundaria, teletrabajo, un servici
 
 ## Resumen
 
-Has visto cómo se **comporta** la red cuando todo va bien (ARP, DHCP, TLS) y cómo se **nota** cuando algo va mal; has segmentado con VLAN y ACL, cifrado el acceso remoto con WireGuard, centralizado la autenticación con RADIUS y detectado tráfico sospechoso con Suricata. La constante: **comprobar cada medida con tráfico real** y documentarlo.
+Has visto cómo se **comporta** la red cuando todo va bien (ARP, DHCP, {{< g "tls" "TLS" >}}) y cómo se **nota** cuando algo va mal; has segmentado con {{< g "vlan" "VLAN" >}} y ACL, cifrado el acceso remoto con {{< g "wireguard" "WireGuard" >}}, centralizado la autenticación con {{< g "aaa" "RADIUS" >}} y detectado tráfico sospechoso con Suricata. La constante: **comprobar cada medida con tráfico real** y documentarlo.
 
 ## Referencias y documentación oficial
 

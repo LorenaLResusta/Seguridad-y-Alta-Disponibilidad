@@ -15,5 +15,6 @@ Esta sección reúne lo que necesitas **antes** de empezar las unidades y que co
 - [Entorno de trabajo](/guia/entorno/): máquinas virtuales, redes de prácticas y normas.
 - [Cómo son las prácticas y la evaluación](/guia/practicas/): tipos de práctica, entrega, rúbrica y evaluación.
 - [Escape room UD1–UD4](/guia/escape-room-ud1-ud4/): juego de repaso para el examen de la 1.ª evaluación.
+- [Glosario](/guia/glosario/): todos los términos con burbuja de la teoría y las prácticas, con su definición y el apartado donde se explican.
 
 {{< ra "RA1" "RA2" "RA3" "RA4" "RA5" "RA6" "RA7" >}}

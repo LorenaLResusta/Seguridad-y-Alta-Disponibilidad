@@ -6,12 +6,12 @@ bookToc: true
 
 # UD05 · Seguridad en redes: monitorización, detección y respuesta
 
-Cómo proteger la red interna y vigilarla: amenazas por capas, protección de la LAN, segmentación con VLAN y ACL, seguridad Wi-Fi, protocolos seguros, detección de intrusiones y análisis de tráfico.
+Cómo proteger la red interna y vigilarla: amenazas por capas, protección de la LAN, segmentación con {{< g "vlan" "VLAN" >}} y ACL, seguridad Wi-Fi, protocolos seguros, detección de intrusiones y análisis de tráfico.
 
 {{< ra "RA2:a,c,d,g,h,i" "RA3:c" >}}
 
 > [!NOTE]
-> SSH avanzado, redes privadas virtuales (VPN) y autenticación AAA/RADIUS se estudian en la [UD06. Seguridad perimetral](/ud06/ud06-teoria/).
+> SSH avanzado, redes privadas virtuales ({{< g "vpn" "VPN" >}}) y autenticación {{< g "aaa" "AAA" >}}/RADIUS se estudian en la [UD06. Seguridad perimetral](/ud06/ud06-teoria/).
 
 | Bloque | Horas |
 |---|--:|
@@ -36,10 +36,10 @@ Esta unidad se ocupa de la **seguridad en la red**: qué puede ir mal en cada ca
 - Configurar VLAN y reglas de filtrado entre segmentos (Linux).
 - Evaluar la seguridad de los protocolos Wi-Fi y de los protocolos de red más habituales.
 - Usar SSH avanzado: túneles, bastión (`ProxyJump`) y certificados SSH.
-- Implantar una **VPN de acceso remoto** (WireGuard) y conocer la **VPN sitio a sitio** (IPsec/IKEv2).
+- Implantar una **VPN de acceso remoto** ({{< g "wireguard" "WireGuard" >}}) y conocer la **VPN sitio a sitio** (IPsec/IKEv2).
 - Integrar un servidor de autenticación **RADIUS** (FreeRADIUS).
-- Describir los tipos de IDS/IPS y configurar **Suricata** con reglas propias.
-- Capturar y analizar tráfico con **tcpdump** y **Wireshark**.
+- Describir los tipos de {{< g "ids" "IDS" >}}/IPS y configurar **Suricata** con reglas propias.
+- Capturar y analizar tráfico con **{{< g "wireshark" "tcpdump" >}}** y **Wireshark**.
 
 ---
 
@@ -57,14 +57,14 @@ El modelo OSI sirve para ordenar las amenazas: cada capa tiene sus propios punto
 
 ### 3.1. Escucha de tráfico (*sniffing*) y hombre en el medio (MITM)
 
-- **Sniffing**: capturar tráfico que pasa por la red. Es trivial si el medio es compartido (Wi-Fi abierto) o si el atacante consigue redirigir el tráfico. Todo protocolo **sin cifrar** (HTTP, FTP, Telnet, SNMPv1/2c, POP3/IMAP sin TLS) expone contraseñas y datos.
+- **Sniffing**: capturar tráfico que pasa por la red. Es trivial si el medio es compartido (Wi-Fi abierto) o si el atacante consigue redirigir el tráfico. Todo protocolo **sin cifrar** (HTTP, FTP, Telnet, SNMPv1/2c, POP3/IMAP sin {{< g "tls" "TLS" >}}) expone contraseñas y datos.
 - **MITM** (*Man In The Middle*): el atacante se interpone entre dos partes y lee o modifica el tráfico sin que lo noten. Puede lograrse falseando ARP, DHCP, DNS o con un punto de acceso Wi-Fi falso.
 
 **Defensa de fondo:** el cifrado extremo a extremo con **autenticación del servidor** (TLS con certificados válidos, SSH con huellas verificadas, VPN). Aunque alguien se interponga, no puede leer ni modificar sin ser detectado.
 
 <!-- enr:u6a -->
 > [!WARNING]
-> **Solo en tu entorno de prácticas.** Las técnicas de esta sección (ARP spoofing, DHCP falso, MAC flooding) son ataques reales que están penados en una red ajena. Aquí se estudian para aprender a **detectarlos y prevenirlos**; en las prácticas solo se simula el *efecto* sobre tu propia máquina virtual.
+> **Solo en tu entorno de prácticas.** Las técnicas de esta sección ({{< g "arp" "ARP spoofing" >}}, DHCP falso, MAC flooding) son ataques reales que están penados en una red ajena. Aquí se estudian para aprender a **detectarlos y prevenirlos**; en las prácticas solo se simula el *efecto* sobre tu propia máquina virtual.
 
 ### 3.2. ARP spoofing (envenenamiento ARP)
 
@@ -144,7 +144,9 @@ sysctl net.ipv4.tcp_syncookies              # 1 = activo: mantiene el servicio a
 sudo ss -s                                  # resumen de conexiones (muchas en SYN-RECV = sospechoso)
 ```
 
-y limitación de tasa en el cortafuegos (UD07), CDN/anti-DDoS del proveedor, y balanceo/escalado (UD05).
+y limitación de tasa en el {{< g "firewall" "cortafuegos" >}} (UD07), CDN/anti-DDoS del proveedor, y {{< g "balanceo" "balanceo" >}}/escalado (UD05).
+
+{{< practicas "ud05/ud05-teoria#3" >}}
 
 ---
 
@@ -251,7 +253,7 @@ Address=10.10.10.1/24
 
 ### 4.3. ACL: controlar qué se comunica con qué
 
-Una **ACL** (*Access Control List*) es una lista ordenada de reglas permitir/denegar. Entre VLAN, el router aplica ACL; en Linux se hace con **nftables** (que verás a fondo en la UD07). Ejemplo: un router Linux que une VLAN 20 (empleados), 30 (invitados) y 40 (servidores):
+Una **ACL** (*Access Control List*) es una lista ordenada de reglas permitir/denegar. Entre VLAN, el router aplica ACL; en Linux se hace con **{{< g "nftables" "nftables" >}}** (que verás a fondo en la UD07). Ejemplo: un router Linux que une VLAN 20 (empleados), 30 (invitados) y 40 (servidores):
 
 ```text
 # /etc/nftables.d/vlans.nft  (el cortafuegos del router)
@@ -277,7 +279,7 @@ sudo sysctl -w net.ipv4.ip_forward=1           # el router debe reenviar paquete
 
 ### 4.4. Zero Trust
 
-El modelo clásico («perímetro»: dentro de la red de confianza, fuera no) falla cuando un atacante ya está dentro o cuando hay teletrabajo y nube. **Zero Trust** («nunca confíes, verifica siempre») propone: autenticar y autorizar **cada petición**, mínimo privilegio, microsegmentación y monitorización continua. Las VLAN, ACL, 802.1X, VPN con MFA y registros de esta unidad son sus piezas.
+El modelo clásico («perímetro»: dentro de la red de confianza, fuera no) falla cuando un atacante ya está dentro o cuando hay teletrabajo y nube. **Zero Trust** («nunca confíes, verifica siempre») propone: autenticar y autorizar **cada petición**, {{< g "sudo" "mínimo privilegio" >}}, microsegmentación y monitorización continua. Las VLAN, ACL, 802.1X, VPN con {{< g "mfa" "MFA" >}} y registros de esta unidad son sus piezas.
 
 ### 4.5. 802.1X: control de acceso a la red
 
@@ -290,7 +292,9 @@ flowchart LR
   R -.->|Acceso concedido: VLAN 20| A
 ```
 
-El suplicante envía credenciales (usuario/contraseña, certificado) con **EAP**; el autenticador las reenvía por **RADIUS** al servidor, que decide y puede indicar en qué **VLAN** colocar al equipo. Es la base de la **autenticación de puertos** y de **WPA2/WPA3-Enterprise** (apartado 5).
+El suplicante envía credenciales (usuario/contraseña, certificado) con **EAP**; el autenticador las reenvía por **RADIUS** al servidor, que decide y puede indicar en qué **VLAN** colocar al equipo. Es la base de la **autenticación de puertos** y de **{{< g "wpa" "WPA2" >}}/WPA3-Enterprise** (apartado 5).
+
+{{< practicas "ud05/ud05-teoria#4" >}}
 
 ---
 
@@ -531,13 +535,15 @@ sudo suricata -c /etc/suricata/suricata.yaml -q 0       # modo nfqueue; las regl
 > [!WARNING]
 > Un IPS mal ajustado **corta tráfico legítimo** (falsos positivos). Empieza siempre en modo IDS (`alert`), revisa las alertas durante días y solo después pasa a `drop` las reglas de alta confianza. En un punto crítico, valora `bypass` para que un fallo del IPS no pare la red (disponibilidad frente a seguridad: UD05).
 
+{{< practicas "ud05/ud05-teoria#7" >}}
+
 ---
 
 ## 8. Análisis de tráfico: tcpdump y Wireshark
 
 ### 8.1. Por qué analizar tráfico
 
-Capturar y leer paquetes permite **diagnosticar** problemas de red, **comprobar** que el cifrado funciona, **verificar** reglas del cortafuegos y **investigar** incidentes. Es la herramienta de «ver lo que realmente ocurre».
+Capturar y leer paquetes permite **diagnosticar** problemas de red, **comprobar** que el cifrado funciona, **verificar** reglas del {{< g "firewall" "cortafuegos" >}} y **investigar** incidentes. Es la herramienta de «ver lo que realmente ocurre».
 
 > [!CAUTION]
 > Captura **solo en tu red de prácticas o con autorización**. El tráfico de otros puede contener datos personales (RGPD, LOPDGDD) y las comunicaciones están protegidas por el secreto de las comunicaciones.
@@ -566,7 +572,7 @@ Cómo leer una línea típica:
 `Flags [S]` = SYN, `[S.]` = SYN-ACK, `[.]` = ACK, `[P.]` = datos, `[F.]` = cierre, `[R]` = reinicio. El *handshake* de tres vías es `[S]` → `[S.]` → `[.]`.
 
 > [!TIP]
-> **Consejo.** Captura con filtro de **captura** para no guardar de más (`tcpdump -nn -i enp0s8 'host 10.0.0.5 and tcp port 80'`) y filtra después con **filtros de visualización** en Wireshark (`http.request`, `ip.addr == 10.0.0.5`). La opción `-nn` evita resolver nombres y puertos y acelera la lectura. Guarda la captura en un fichero `.pcap` si quieres analizarla luego sin repetir el ataque.
+> **Consejo.** Captura con filtro de **captura** para no guardar de más (`tcpdump -nn -i enp0s8 'host 10.0.0.5 and tcp port 80'`) y filtra después con **filtros de visualización** en {{< g "wireshark" "Wireshark" >}} (`http.request`, `ip.addr == 10.0.0.5`). La opción `-nn` evita resolver nombres y puertos y acelera la lectura. Guarda la captura en un fichero `.pcap` si quieres analizarla luego sin repetir el ataque.
 
 ### 8.3. Wireshark (análisis gráfico)
 
@@ -594,6 +600,8 @@ Funciones imprescindibles: *Follow → TCP Stream* (reconstruye una conversació
 <!-- enr:u6e -->
 > [!NOTE]
 > **Wireshark y tcpdump:** capturar tráfico de otras personas sin autorización puede vulnerar el secreto de las comunicaciones. En el aula, captura solo el tráfico de tus VM del entorno de prácticas.
+
+{{< practicas "ud05/ud05-teoria#8" >}}
 
 ## 9. Ejemplo integrado: ciclo defensivo completo
 
@@ -631,10 +639,10 @@ Para integrar todo, un caso con el ciclo **amenaza → vulnerabilidad → ataque
 
 - **Segmenta**: separa invitados, empleados, servidores y gestión; filtra entre segmentos con política de denegación por defecto.
 - **Cifra siempre**: sustituye protocolos en claro por sus equivalentes seguros y verifica los certificados.
-- **Autentica a quién y qué se conecta**: 802.1X, VPN con certificados + MFA.
+- **Autentica a quién y qué se conecta**: 802.1X, {{< g "vpn" "VPN" >}} con certificados + {{< g "mfa" "MFA" >}}.
 - **Mínimo privilegio en la VPN**: el cliente accede solo a lo que necesita (`AllowedIPs` y reglas `forward`).
-- **Wi-Fi**: WPA3 o WPA2-Enterprise, PMF, WPS desactivado, invitados aislados.
-- **Detecta**: IDS en los puntos de paso y registros centralizados (UD04: Wazuh).
+- **Wi-Fi**: {{< g "wpa" "WPA3" >}} o WPA2-Enterprise, PMF, WPS desactivado, invitados aislados.
+- **Detecta**: {{< g "ids" "IDS" >}} en los puntos de paso y registros centralizados (UD04: {{< g "wazuh" "Wazuh" >}}).
 - **Gestiona los secretos**: claves privadas con permisos `600`, rotación de PSK, revocación de claves y certificados.
 - **Documenta** el diseño de red y la matriz de flujos permitidos (quién → qué → por qué).
 - **Prueba** cada medida (captura de tráfico, intento de acceso no permitido) y conserva la evidencia.
@@ -643,27 +651,27 @@ Para integrar todo, un caso con el ciclo **amenaza → vulnerabilidad → ataque
 
 ## 12. Ejercicios
 
-1. Ordena por capa OSI estas amenazas y asocia una medida a cada una: ARP spoofing, SYN flood, DHCP falso, SQL injection, MAC flooding.
+1. Ordena por capa OSI estas amenazas y asocia una medida a cada una: {{< g "arp" "ARP spoofing" >}}, SYN flood, DHCP falso, SQL injection, MAC flooding.
 2. ¿Qué dos observaciones de `ip neigh` te harían sospechar de un ARP spoofing en tu LAN? ¿Qué medida de **host** y qué medida de **switch** aplicarías?
-3. Diseña un esquema de VLAN para un instituto: aulas, profesorado, administración, servidores, Wi-Fi de invitados. Indica rangos IP y las reglas de filtrado entre ellas (tabla origen → destino → permitido).
+3. Diseña un esquema de {{< g "vlan" "VLAN" >}} para un instituto: aulas, profesorado, administración, servidores, Wi-Fi de invitados. Indica rangos IP y las reglas de filtrado entre ellas (tabla origen → destino → permitido).
 4. Diferencia `-L`, `-R` y `-D` en SSH con un ejemplo de uso legítimo de cada uno y un riesgo asociado.
-5. En WireGuard, ¿qué ocurre si cambias `AllowedIPs` del cliente de `10.99.0.0/24, 10.10.10.0/24` a `0.0.0.0/0`? ¿Qué ventajas e inconvenientes tiene?
+5. En {{< g "wireguard" "WireGuard" >}}, ¿qué ocurre si cambias `AllowedIPs` del cliente de `10.99.0.0/24, 10.10.10.0/24` a `0.0.0.0/0`? ¿Qué ventajas e inconvenientes tiene?
 6. Explica por qué WPA3-Personal (SAE) protege mejor que WPA2-PSK frente a un diccionario *offline*.
 7. Escribe una regla de Suricata que alerte cuando alguien acceda por HTTP a `/phpmyadmin` en tu red. ¿Cómo la probarías sin causar daño?
 8. Clasifica estos casos como verdadero/falso positivo/negativo: (a) alerta por un escaneo de puertos real; (b) alerta por la copia de seguridad nocturna; (c) un ataque real sin alerta; (d) tráfico normal sin alerta. ¿Cuál es más peligroso?
 9. ¿Qué diferencia hay entre un IDS y un IPS? ¿Qué riesgo introduce un IPS en línea y cómo se mitiga?
-10. Describe qué ve un atacante que capture el tráfico entre un cliente y un servidor HTTP con autenticación básica, y entre cliente y servidor HTTPS.
+10. Describe qué ve un atacante que capture el tráfico entre un cliente y un servidor HTTP con autenticación básica, y entre cliente y servidor {{< g "tls" "HTTPS" >}}.
 
 {{% details "Soluciones orientativas" %}}
-1. ARP spoofing y MAC flooding: capa 2 (DAI/port security); DHCP falso: capa 3 (DHCP snooping); SYN flood: capa 4 (SYN cookies, límites); SQL injection: capa 7 (consultas parametrizadas, WAF).
+1. ARP spoofing y MAC flooding: capa 2 (DAI/port security); DHCP falso: capa 3 (DHCP snooping); SYN flood: capa 4 (SYN cookies, límites); SQL injection: capa 7 (consultas parametrizadas, {{< g "waf" "WAF" >}}).
 2. Dos IP con la misma MAC, o que la MAC del router cambie. Host: ARP estático para el router (`nud permanent`). Switch: DAI con DHCP snooping.
 3. Ejemplo: VLAN 10 administración, 20 profesorado, 30 aulas, 40 servidores, 50 invitados. Aulas → servidores: solo HTTP/HTTPS; invitados → solo Internet; administración → todas; profesorado → servidores (SMB/HTTP).
 4. `-L` acceder a una intranet desde casa (riesgo: saltarse controles); `-R` exponer un servicio de desarrollo temporalmente (riesgo: puerta trasera desde fuera); `-D` navegar a través de un servidor de confianza (riesgo: eludir el filtrado).
-5. Todo el tráfico del cliente pasa por la VPN (*full tunnel*): ventaja, protección en redes no fiables y control corporativo; inconvenientes, más carga en la pasarela, latencia y que la pasarela necesita NAT y DNS adecuados.
+5. Todo el tráfico del cliente pasa por la VPN (*full tunnel*): ventaja, protección en redes no fiables y control corporativo; inconvenientes, más carga en la pasarela, latencia y que la pasarela necesita {{< g "nat" "NAT" >}} y DNS adecuados.
 6. SAE exige una interacción con el AP por cada intento de adivinar la clave; no se puede capturar un *handshake* y probar claves sin conexión; además da secreto hacia delante.
 7. `alert http any any -> $HOME_NET any (msg:"LAB phpmyadmin"; http.uri; content:"/phpmyadmin"; nocase; sid:1000010; rev:1;)`; probarla con `curl http://servidor-propio/phpmyadmin`.
 8. (a) verdadero positivo; (b) falso positivo; (c) falso negativo (el más peligroso); (d) verdadero negativo.
-9. El IDS observa y alerta; el IPS está en línea y bloquea. Riesgo: falsos positivos que cortan tráfico legítimo y punto único de fallo; mitigación: empezar en modo alerta, `bypass`, ajuste de reglas y redundancia.
+9. El IDS observa y alerta; el IPS está en línea y bloquea. Riesgo: falsos positivos que cortan tráfico legítimo y {{< g "spof" "punto único de fallo" >}}; mitigación: empezar en modo alerta, `bypass`, ajuste de reglas y redundancia.
 10. En HTTP con auth. básica: cabecera `Authorization: Basic …` en Base64 (reversible) y todo el contenido. En HTTPS: solo IP, puerto, tamaños y el SNI; el contenido y las credenciales no son legibles.
 {{% /details %}}
 
@@ -677,7 +685,7 @@ Para integrar todo, un caso con el ciclo **amenaza → vulnerabilidad → ataque
 Para autoevaluarte, redacta un documento (no se entrega) con:
 
 1. **Análisis de riesgos de red**: amenazas, vulnerabilidades y activos afectados.
-2. **Diseño de red segura**: diagrama con VLAN (rangos IP), Wi-Fi corporativa/invitados, matriz de flujos entre VLAN y DMZ si procede.
+2. **Diseño de red segura**: diagrama con VLAN (rangos IP), Wi-Fi corporativa/invitados, matriz de flujos entre VLAN y {{< g "dmz" "DMZ" >}} si procede.
 3. **Acceso remoto**: sustitución del escritorio remoto expuesto por una VPN WireGuard con acceso restringido a los recursos necesarios y justificación del método de autenticación (MFA).
 4. **Detección**: dónde colocarías Suricata y qué reglas/alertas priorizarías.
 5. **Plan de comprobación**: pruebas (capturas, intentos denegados) que demuestren cada medida.
@@ -694,7 +702,7 @@ Las prácticas guiadas de la unidad están en [Prácticas](/ud05/ud05-practicas/
 - Sustituye los protocolos en claro por sus equivalentes cifrados y **comprueba con tcpdump** qué se ve realmente.
 - **SSH avanzado**: túneles, bastión con `ProxyJump` y certificados SSH.
 - **VPN**: acceso remoto (WireGuard) y sitio a sitio (IPsec/IKEv2); autenticación fuerte (certificados + MFA).
-- **RADIUS** centraliza AAA para VPN, Wi-Fi y 802.1X.
+- **{{< g "aaa" "RADIUS" >}}** centraliza AAA para VPN, Wi-Fi y 802.1X.
 - **IDS/IPS**: Suricata con reglas propias; empezar en modo alerta; gestionar falsos positivos.
 - **tcpdump** y **Wireshark** permiten verificar, diagnosticar e investigar.
 
