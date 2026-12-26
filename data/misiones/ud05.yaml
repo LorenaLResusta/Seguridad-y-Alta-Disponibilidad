@@ -1,0 +1,47 @@
+quiz:
+- q: "Alguien enchufa un router doméstico en una roseta y varios equipos se quedan sin red. ¿Qué ha pasado?"
+  o: ["Reparte direcciones con su propio DHCP", "Ha gastado la electricidad", "Ha cifrado la red", "Ha cambiado las contraseñas"]
+  e: "Un DHCP falso da una puerta de enlace equivocada, por error o a propósito."
+  ref: "34-dhcp-falso-rogue-dhcp"
+- q: "¿Por qué una web con HTTPS resiste a un atacante que ve tu tráfico?"
+  o: ["Solo ve datos cifrados y no puede hacerse pasar por el dominio sin certificado", "Porque el atacante no puede capturar nada", "Porque HTTPS oculta tu IP", "Porque el Wi-Fi se apaga"]
+  e: "Por eso nunca hay que saltarse un aviso de certificado."
+  ref: "6-protocolos-seguros"
+- q: "¿Qué medida evita que cualquiera use una roseta libre de la recepción?"
+  o: ["Autenticación 802.1X o puerto apagado", "Un cable más corto", "Un SSID oculto", "Un antivirus"]
+  e: "El conmutador no da acceso hasta que el equipo o la persona se identifican."
+  ref: "45-8021x-control-de-acceso-a-la-red"
+- q: "Un servicio recibe millones de peticiones desde miles de equipos. ¿Qué ataque es?"
+  o: ["DDoS", "Phishing", "ARP spoofing", "VLAN hopping"]
+  e: "Al venir de muchos sitios, no basta con bloquear una IP."
+  ref: "36-denegación-de-servicio-dosddos"
+- q: "¿Qué red usarías para las visitas?"
+  o: ["Una Wi-Fi separada en su VLAN, sin acceso a la red interna", "La misma que el personal", "Una sin contraseña junto a los servidores", "Ninguna diferencia, todas valen"]
+  e: "Las visitas necesitan Internet, no tus servidores."
+  ref: "52-buenas-prácticas-de-diseño-wi-fi"
+- q: "En Wireshark quieres ver solo consultas DNS. ¿Qué escribes en el filtro de visualización?"
+  o: ["`dns`", "`port dns = yes`", "`show dns`", "`udp only`"]
+  e: "El filtro de captura equivalente sería `port 53`."
+  ref: "83-wireshark-análisis-gráfico"
+- q: "Una alerta de Suricata aparece 500 veces al día y siempre es la copia de seguridad. ¿Qué haces?"
+  o: ["Ajustar la regla para ese caso y documentarlo", "Apagar Suricata", "Ignorar todas las alertas", "Bloquear el servidor de copias"]
+  e: "Es un falso positivo. Si no se ajusta, tapará las alertas importantes."
+  ref: "7-detección-de-intrusiones-ids-e-ips"
+parejas:
+- ["Port security", "Limita las MAC de un puerto"]
+- ["DHCP snooping", "Solo acepta DHCP de puertos de confianza"]
+- ["DAI", "Descarta respuestas ARP falsas"]
+- ["WPA3", "Protocolo Wi-Fi actual"]
+- ["IDS", "Detecta y avisa"]
+- ["IPS", "Detecta y bloquea"]
+caza:
+  titulo: "Revisión de la red de una clínica, con tres errores"
+  lineas:
+  - ["Red de la clínica · lista de comprobación"]
+  - ["[x] Personal, visitas y servidores en VLAN separadas"]
+  - ["[x] Administración de los conmutadores por Telnet desde cualquier VLAN", "Telnet va en claro. Se usa SSH y solo desde la VLAN de gestión."]
+  - ["[x] Wi-Fi del personal con WPA3 y autenticación individual"]
+  - ["[x] Wi-Fi de visitas en la VLAN de servidores, que tiene más ancho de banda", "Las visitas quedarían junto a los historiales. Van en una VLAN aislada."]
+  - ["[x] Puertos sin uso apagados"]
+  - ["[x] DHCP snooping activado, con todos los puertos como de confianza", "Así no protege de nada. Solo es de confianza el puerto hacia el servidor DHCP."]
+  - ["[x] Suricata en modo detección las primeras semanas"]
