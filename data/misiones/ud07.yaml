@@ -1,0 +1,48 @@
+quiz:
+- q: "Dos servidores en serie tienen una disponibilidad del 99 % cada uno. ¿Cuál es la del conjunto?"
+  o: ["Un 98 %, aproximadamente", "99 %", "99,99 %", "198 %"]
+  e: "En serie se multiplica: 0,99 × 0,99 = 0,9801."
+  ref: "25-disponibilidad-de-varios-componentes-serie-y-paralelo"
+- q: "¿Y si están en paralelo y basta con que funcione uno?"
+  o: ["99,99 %", "98 %", "99 %", "100 %"]
+  e: "Solo se cae si fallan los dos: 1 − 0,01 × 0,01."
+  ref: "25-disponibilidad-de-varios-componentes-serie-y-paralelo"
+- q: "Una web tiene tres servidores tras un único balanceador. ¿Qué falla en el diseño?"
+  o: ["El balanceador es un punto único de fallo", "Hay demasiados servidores", "Falta un RAID", "Nada"]
+  e: "Se ponen dos balanceadores que comparten una IP virtual."
+  ref: "26-punto-único-de-fallo-spof"
+- q: "Al repartir la carga, la gente pierde su sesión cada poco. ¿Por qué?"
+  o: ["La sesión se guarda en un solo servidor", "El balanceador está apagado", "El certificado ha caducado", "El RAID está degradado"]
+  e: "Se guarda en un almacén común o se envía a cada persona siempre al mismo servidor."
+  ref: "32-el-estado-lo-que-hace-difícil-la-alta-disponibilidad"
+- q: "La demanda se multiplica por diez en Navidad. ¿Qué escalado es más flexible?"
+  o: ["Horizontal: añadir y quitar servidores", "Vertical: comprar uno enorme", "Ninguno", "Cambiar de sistema operativo"]
+  e: "El vertical tiene un tope y suele exigir una parada."
+  ref: "33-escalado-vertical-y-horizontal-soluciones-para-una-demanda-creciente"
+- q: "¿Qué consigue el bonding de dos tarjetas de red?"
+  o: ["Que el servidor siga conectado si falla un cable o un conmutador", "Que haya dos IP públicas", "Que se cifre el tráfico", "Que no haga falta un conmutador"]
+  e: "Lo ideal es llevar cada cable a un conmutador distinto."
+  ref: "43-redundancia-de-red-bonding"
+- q: "El MTTR baja de 4 horas a 30 minutos y los fallos son los mismos. ¿Qué pasa con la disponibilidad?"
+  o: ["Sube", "Baja", "No cambia", "No se puede saber"]
+  e: "Disponibilidad = MTBF / (MTBF + MTTR). Reparar antes también cuenta."
+  ref: "22-mtbf-mttr-y-la-fórmula-de-la-disponibilidad"
+parejas:
+- ["MTBF", "Tiempo medio entre fallos"]
+- ["MTTR", "Tiempo medio de reparación"]
+- ["N+1", "Uno más de los necesarios"]
+- ["Hipervisor de tipo 1", "Se instala sobre el hardware"]
+- ["Failover", "El trabajo pasa a otro nodo"]
+- ["SLO", "Objetivo interno de servicio"]
+caza:
+  titulo: "Propuesta de alta disponibilidad con tres errores"
+  lineas:
+  - ["Tienda en línea · objetivo: 99,9 %"]
+  - ["1. Dos servidores web tras un balanceador doble con IP virtual."]
+  - ["2. Los dos servidores son máquinas virtuales del mismo equipo físico.", "Si falla ese equipo caen las dos. Tienen que estar en equipos distintos."]
+  - ["3. Base de datos con réplica en otro nodo."]
+  - ["4. Clúster de dos nodos sin quórum ni fencing, para simplificar.", "Si dejan de verse, los dos se creen el principal: es el split-brain."]
+  - ["5. Doble fuente de alimentación, cada una a un SAI."]
+  - ["6. Copia diaria fuera del centro."]
+  - ["7. No se ensaya la caída para no molestar a los clientes.", "Una conmutación sin probar puede fallar justo cuando hace falta. Se ensaya con aviso."]
+  - ["8. Se mide la disponibilidad desde fuera cada minuto."]

@@ -1,0 +1,55 @@
+quiz:
+- q: "¿Qué puede iniciar un servidor que está en la DMZ hacia la red interna?"
+  o: ["Nada, salvo flujos concretos y justificados", "Todo", "Solo tráfico web", "Lo que pida Internet"]
+  e: "Si atacan ese servidor, el atacante se queda en la DMZ."
+  ref: "22-zonas-de-riesgo-y-perímetros-de-red-ra3b"
+- q: "¿Qué se hace antes de escribir reglas?"
+  o: ["Una matriz con qué origen habla con qué destino y por qué puerto", "Abrir todo y cerrar después", "Copiar reglas de Internet", "Reiniciar el cortafuegos"]
+  e: "Cada regla responde a una necesidad escrita."
+  ref: "34-planificación-y-ubicación-política-por-defecto-y-matriz-de-flujos-ra4c"
+- q: "¿Qué puede ver un cortafuegos de aplicación que no ve uno de paquetes?"
+  o: ["El contenido de la petición, por ejemplo una inyección SQL", "La IP de origen", "El puerto de destino", "La interfaz de entrada"]
+  e: "Un WAF entiende HTTP. Uno de paquetes solo mira las cabeceras."
+  ref: "32-niveles-de-filtrado-del-tráfico-ra4b"
+- q: "Reglas de nftables: primero `drop` para 10.0.0.0/8 y después `accept` para 10.0.0.5. ¿Entra 10.0.0.5?"
+  o: ["No, la primera regla ya lo ha descartado", "Sí, la más concreta gana", "Sí, gana la última", "Depende de la hora"]
+  e: "El orden importa. Lo concreto va antes que lo general."
+  ref: "43-cortafuegos-de-tres-zonas-el-ruleset-de-fw01"
+- q: "¿Qué aporta un proxy-caché como Squid?"
+  o: ["Guarda copias de lo pedido y controla a dónde se navega", "Cifra los discos", "Asigna direcciones IP", "Sustituye al cortafuegos"]
+  e: "Con HTTPS la caché ayuda poco, pero el control y el registro siguen siendo útiles."
+  ref: "72-proxy-caché-con-squid-ra5b-ra5e"
+- q: "Teletrabajo: la VPN conecta, pero no se llega al servidor interno. ¿Qué miras?"
+  o: ["Rutas (`AllowedIPs`), reenvío y reglas del cortafuegos", "La resolución de la pantalla", "El antivirus del servidor", "El nombre del usuario"]
+  e: "El túnel es solo la primera parte del camino."
+  ref: "83-wireguard-vpn-de-acceso-remoto-paso-a-paso-ra3d-ra3e"
+- q: "¿Para qué sirve un servidor de salto?"
+  o: ["Es el único punto por el que se entra a administrar los demás", "Para que Internet vaya más rápido", "Para guardar copias", "Para repartir la carga"]
+  e: "Se vigila un solo acceso en lugar de veinte."
+  ref: "92-servidores-de-salto-bastion-host-y-ssh-avanzado"
+parejas:
+- ["SNAT", "Cambia la dirección de origen"]
+- ["DNAT", "Cambia la dirección de destino"]
+- ["Política `drop`", "Lo no permitido se descarta"]
+- ["WireGuard", "VPN sencilla con claves públicas"]
+- ["Accounting", "Registrar qué ha hecho cada usuario"]
+- ["WAF", "Cortafuegos de aplicaciones web"]
+caza:
+  titulo: "Este cortafuegos en nftables tiene tres errores"
+  lineas:
+  - ["table inet filtro {"]
+  - ["  chain entrada {"]
+  - ["    type filter hook input priority 0; policy accept;", "La política debe ser drop: lo que no esté permitido, no entra."]
+  - ["    ct state established,related accept"]
+  - ["    iif \"lo\" accept"]
+  - ["    ip protocol icmp limit rate 5/second accept"]
+  - ["    tcp dport 22 accept", "SSH abierto a cualquiera. Se limita a la red de administración con ip saddr."]
+  - ["  }"]
+  - ["  chain reenvio {"]
+  - ["    type filter hook forward priority 0; policy drop;"]
+  - ["    ct state established,related accept"]
+  - ["    iifname \"lan\" oifname \"wan\" accept"]
+  - ["    iifname \"wan\" oifname \"dmz\" tcp dport 443 accept"]
+  - ["    iifname \"dmz\" oifname \"lan\" accept", "Un servidor web atacado llegaría a toda la red interna."]
+  - ["  }"]
+  - ["}"]

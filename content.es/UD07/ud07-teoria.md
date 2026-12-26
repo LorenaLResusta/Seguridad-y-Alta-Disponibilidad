@@ -739,3 +739,6 @@ Responde sin mirar los apuntes y pulsa **Corregir**: verás la solución y su ex
   answer: 1
   explain: "Si no se provoca el fallo, no se sabe si la solución funciona ni cuánto tarda en recuperarse (RTO real)."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07/ud07-juego/): quiz, parejas y caza de errores.

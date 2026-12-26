@@ -755,6 +755,9 @@ Responde sin mirar los apuntes y pulsa **Corregir**: verás la solución y su ex
   explain: "Ya no se asume que lo interno sea seguro: se autentica y autoriza cada acceso con el mínimo privilegio."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05/ud05-juego/): quiz, parejas y caza de errores.
+
 ## 15. Referencias y documentación oficial
 
 - Wireguard. *Quick Start y documentación*. <https://www.wireguard.com/quickstart/>

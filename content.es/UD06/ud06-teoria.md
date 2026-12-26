@@ -1674,3 +1674,6 @@ Responde sin mirar los apuntes y pulsa **Corregir**: verás la solución y su ex
   answer: 1
   explain: "Lo que importa es lo que ve un atacante: se contrasta el resultado con lo planificado."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06/ud06-juego/): quiz, parejas y caza de errores.
