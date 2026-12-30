@@ -233,6 +233,8 @@ Un **NGFW** (*Next-Generation Firewall*) no se limita a puertos y direcciones: i
 
 Un cortafuegos se **ubica** en cada frontera entre zonas de distinta confianza. Su política por defecto debe ser **«denegar todo»** y permitir solo lo que se haya justificado. Antes de escribir una sola regla se construye una **matriz de flujos**: una tabla con qué zona puede hablar con cuál, por qué puerto y para qué.
 
+{{< ilustra id="politica-defecto" alt="Con política de aceptar, lo que no está en ninguna regla entra. Con política de denegar, lo que no está en ninguna regla se queda fuera. En las dos hay reglas para el 443 y el 22; la diferencia es qué pasa con el 3306, que nadie ha previsto." pie="Fíjate en el puerto que nadie ha previsto, el 3306." >}}
+
 | # | Origen | Destino | Servicio | Acción | Justificación |
 |---|---|---|---|---|---|
 | 1 | Internet | `web01` (DMZ) | HTTPS 443/tcp (y 80/tcp para redirigir) | Permitir (DNAT) | Web de citas en línea |

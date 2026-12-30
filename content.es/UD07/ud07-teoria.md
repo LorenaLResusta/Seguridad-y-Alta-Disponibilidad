@@ -135,6 +135,8 @@ La disponibilidad se expresa en «nueves». Cada nueve adicional **reduce diez v
 | 99,99 % («cuatro nueves») | 52,6 minutos | 4,4 minutos | Servicios críticos, comercio electrónico |
 | 99,999 % («cinco nueves») | 5,26 minutos | 26 segundos | Telecomunicaciones, sanidad crítica |
 
+{{< ilustra id="nueves" alt="Tiempo parado al año según la disponibilidad. Con el 99 por ciento, 3 días y 15 horas. Con el 99,9 por ciento, 8 horas y 46 minutos. Con el 99,99, 53 minutos. Con el 99,999, algo más de 5 minutos." pie="Cada nueve más divide entre diez el tiempo parado." >}}
+
 > [!TIP]
 > **Memoriza tres cifras:** 99 % son 3,65 días de parada al año; 99,9 %, 8,76 horas; 99,99 %, 52,6 minutos. No pidas 99,999 % si el negocio solo necesita 99,9 %: cada nueve más se paga con más servidores, más personal y más complejidad.
 
@@ -284,6 +286,8 @@ El balanceador. Si cae, los dos servidores web dejan de ser accesibles aunque es
 
 Un **SPOF** (*Single Point of Failure*) es un componente cuyo fallo detiene todo el servicio. Se detectan recorriendo la cadena de dependencias de punta a punta y preguntando en cada eslabón: **«si esto falla, ¿qué ocurre?»**.
 
+{{< ilustra id="spof" alt="Un servicio con dos servidores web pero un solo balanceador y una sola base de datos. Si falla un servidor web, el otro sigue. Si falla el balanceador o la base de datos, todo se para: son puntos únicos de fallo." pie="Busca los que no tienen pareja: si caen, se cae todo." >}}
+
 | Capa | Posibles SPOF | Medida |
 |---|---|---|
 | Energía | Una única fuente de alimentación, un único SAI | Doble fuente y dos SAI o generador |
@@ -398,6 +402,8 @@ La alta disponibilidad y la **escalabilidad** (criterio RA6.h) se diseñan junta
 |---|---|---|---|
 | **Escalado vertical** (*scale up*) | Más CPU, memoria o disco en la **misma** máquina | Sencillo; no cambia la aplicación | Tiene techo, exige parada y sigue siendo un SPOF |
 | **Escalado horizontal** (*scale out*) | **Más máquinas** detrás de un balanceador | Sin techo práctico; mejora además la disponibilidad | Exige aplicaciones sin estado y datos replicados |
+
+{{< ilustra id="escalado" alt="Escalar en vertical es cambiar el servidor por otro más grande. Escalar en horizontal es añadir más servidores iguales y repartir los datos entre ellos: A-H, I-P y Q-Z." pie="Hacia arriba hay un tope; hacia los lados se añade otro equipo." >}}
 
 Ante una demanda creciente, el orden habitual de soluciones es:
 
@@ -605,6 +611,8 @@ Al virtualizar, el «servidor» deja de ser un equipo físico para ser un **conj
 | **Tipo 1** (*bare metal*) | Directamente sobre el hardware | Proxmox VE (KVM), VMware ESXi, Hyper-V, Xen | Producción y centros de datos |
 | **Tipo 2** (*hosted*) | Como aplicación sobre un sistema operativo | VirtualBox, VMware Workstation | Escritorio y entorno de prácticas |
 
+{{< ilustra id="hipervisores" alt="Hipervisor de tipo 1: va directamente sobre el hardware y encima están las máquinas virtuales. Tipo 2: se instala como un programa más dentro de un sistema operativo." pie="La diferencia es si hay o no un sistema operativo debajo." >}}
+
 **KVM** (*Kernel-based Virtual Machine*) es el módulo del núcleo Linux que convierte el sistema en hipervisor; **QEMU** emula el resto del hardware. Juntos son la base de Proxmox VE y de la mayoría de nubes. Es **software libre**, está muy presente en entornos profesionales y permite construir entornos de prácticas completos en el aula, por lo que es la tecnología de referencia de la unidad.
 
 ### 5.3 Proxmox VE
@@ -664,6 +672,8 @@ qm migrate 100 pve2 --online             # migración en vivo de la VM 100 al no
 | Consumo | Mayor | Mínimo |
 | Migración en vivo | Sí (con almacenamiento compartido) | No en LXC: se reinicia en el otro nodo |
 | Uso típico | Sistemas operativos completos, Windows | Servicios sin estado, escalado horizontal |
+
+{{< ilustra id="contenedor-vm" alt="Tres máquinas virtuales llevan cada una su sistema operativo completo sobre un hipervisor. Tres contenedores comparten el núcleo del sistema anfitrión y solo llevan la aplicación y sus bibliotecas." pie="En naranja, lo que se repite: un sistema entero por máquina virtual." >}}
 
 > [!WARNING]
 > **Atención: *split-brain*.** Si dos nodos pierden la comunicación entre sí, cada uno puede creer que el otro ha caído y activarse a la vez: dos servidores atendiendo con datos que divergen. Para evitarlo, los {{< g "cluster" "clústeres" >}} usan **quórum** (mayoría de votos) y, a veces, *fencing* para aislar al nodo dudoso. Por eso un clúster serio necesita un número **impar** de votos: con dos nodos se añade un tercer voto (un dispositivo de quórum).

@@ -462,6 +462,8 @@ El **riesgo** es la estimación del daño que puede producirse. Se calcula combi
 Riesgo = Probabilidad × Impacto
 ```
 
+{{< ilustra id="riesgo" alt="Matriz de riesgo. En horizontal, el impacto; en vertical, la probabilidad. Abajo a la izquierda el riesgo es bajo, en verde; arriba a la derecha es alto, en rojo." pie="Cuanto más arriba y a la derecha, antes hay que actuar." >}}
+
 Usando una escala de 1 (bajo) a 3 (alto), se construye una **matriz de riesgos**:
 
 | Probabilidad ↓ / Impacto → | Bajo (1) | Medio (2) | Alto (3) |
@@ -610,6 +612,8 @@ Una idea clave: **quien tiene acceso físico a un equipo, puede llegar a control
 | Cuándo actúa | Antes y durante | Después |
 | Ejemplos | Contraseñas, cortafuegos, antivirus, IDS/IPS, cifrado, actualizaciones, formación | Copias de seguridad, RAID, SAI, redundancia, plan de recuperación |
 | Unidades del módulo | UD03, UD04, UD06, UD07 | UD02, UD05 |
+
+{{< ilustra id="activa-pasiva" alt="Línea de tiempo con el incidente en el centro. Antes actúa la seguridad activa, que lo evita: contraseñas, cortafuegos, actualizaciones. Después actúa la pasiva, que reduce el daño: copias, SAI, RAID." pie="La activa intenta que no pase; la pasiva, que duela menos si pasa." >}}
 
 ### 6.3. Medidas físicas, técnicas y organizativas
 
@@ -903,6 +907,8 @@ El control de acceso se apoya en cuatro pasos, a veces resumidos como **IAAA**:
 | **Autorización** | ¿Qué puedes hacer? | Puedo leer `/srv/rrhh` pero no `/srv/direccion` |
 | **Auditoría** (*accounting*) | ¿Qué has hecho? | El sistema registra que abrí `nominas.csv` a las 10:20 |
 
+{{< ilustra id="cuatro-preguntas" alt="Entrar en un sistema en cuatro pasos: identificación, digo que soy Ana; autenticación, lo demuestro; autorización, qué puedo hacer; auditoría, queda anotado." pie="Cada paso responde a una pregunta distinta." >}}
+
 ### 8.2. Factores de autenticación
 
 | Factor | Basado en | Ejemplos |
@@ -910,6 +916,8 @@ El control de acceso se apoya en cuatro pasos, a veces resumidos como **IAAA**:
 | **Algo que sabes** | Conocimiento | Contraseña, PIN, frase de paso |
 | **Algo que tienes** | Posesión | Móvil con app TOTP, llave FIDO2, tarjeta inteligente, DNIe |
 | **Algo que eres** | Inherencia (biometría) | Huella, rostro, iris, voz |
+
+{{< ilustra id="factores" alt="Tres factores de autenticación: algo que sabes, una contraseña; algo que tienes, el móvil; algo que eres, la huella. La doble verificación usa dos de grupos distintos; dos contraseñas siguen siendo un solo factor." pie="Doble factor es usar dos columnas distintas, no dos cosas de la misma." >}}
 
 La **autenticación multifactor (MFA)** combina al menos **dos factores de tipos distintos**. Usuario + contraseña + PIN **no** es MFA (son dos factores del mismo tipo).
 

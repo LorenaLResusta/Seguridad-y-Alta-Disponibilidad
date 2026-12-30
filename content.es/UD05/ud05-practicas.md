@@ -191,6 +191,8 @@ Anota **qué servidores DHCP responden**. En una red real, si aparece más de un
 > [!TIP]
 > **Consejo.** Cuando dos máquinas de {{< g "vlan" "VLAN" >}} distintas no se ven, comprueba en este orden: **¿están en la VLAN correcta?** (etiqueta del puerto), **¿hay enlace troncal que permita esa VLAN?**, **¿tiene el encaminador una subinterfaz o ruta para ambas?** y, por último, **¿una ACL lo bloquea?** Descartar capa a capa evita ver fallos de red donde solo hay una regla bien aplicada.
 
+{{< ilustra id="p-vlan" alt="Un mismo switch con dos VLAN. Los equipos de la VLAN 10 se ven entre ellos y los de la VLAN 20 también, pero para pasar de una a otra hay que cruzar el router, donde está la ACL que permite o deniega." pie="Todo el tráfico entre las dos VLAN pasa por el router: ahí se pone la ACL." >}}
+
 **Objetivo:** segmentar con VLAN 802.1Q y permitir solo los flujos necesarios (RA3 a).
 
 Escenario: `gw-vpn` hace de router entre dos VLAN sobre la red interna `sad-trunk`:

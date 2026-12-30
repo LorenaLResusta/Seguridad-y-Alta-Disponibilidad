@@ -452,6 +452,8 @@ El cliente no debe notar nada: es la ventaja de la redundancia para el **manteni
 > [!NOTE]
 > **Comentario.** Con {{< g "keepalived" "Keepalived" >}} la IP virtual (VIP) la tiene **un solo nodo a la vez**: `ip -br a` te dice quién es el maestro en cada momento. La prioridad más alta gana, y si el nodo cae, el de respaldo la adquiere tras unos segundos (VRRP). Los clientes no notan el cambio porque siguen usando la misma IP: ese es el valor de la VIP.
 
+{{< ilustra id="ip-virtual" alt="Dos balanceadores comparten una IP virtual. Los clientes siempre usan esa IP. Si el nodo principal cae, la IP pasa al de reserva y los clientes no cambian nada." pie="Los clientes solo conocen la IP virtual; quién la tiene en cada momento les da igual." >}}
+
 **Objetivo:** eliminar el {{< g "spof" "SPOF" >}} del balanceador con dos nodos y una IP virtual (RA6 d).
 
 #### Segundo balanceador

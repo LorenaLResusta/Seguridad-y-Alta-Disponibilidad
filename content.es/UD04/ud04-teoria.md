@@ -582,6 +582,8 @@ sudo chage -M 90 -W 14 ana   # caduca a los 90 días, avisa 14 antes (solo si tu
 
 Los permisos se asignan a **propietario / grupo / otros** (lectura `r`=4, escritura `w`=2, ejecución `x`=1).
 
+{{< ilustra id="ud01-permisos" alt="El permiso 640 cifra a cifra. 6 es lectura y escritura para el propietario, 4 es solo lectura para el grupo www-data y 0 es nada para el resto." pie="Cada cifra es una suma: leer 4, escribir 2, ejecutar 1." >}}
+
 ```bash
 ls -l /etc/shadow            # solo root (y, en Debian, el grupo shadow) pueden leerlo
 chmod 640 fichero            # propietario rw-, grupo r--, otros ---
