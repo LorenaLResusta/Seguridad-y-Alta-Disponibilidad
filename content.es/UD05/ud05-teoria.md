@@ -118,9 +118,13 @@ Un switch aprende qué MAC hay en cada puerto en su **tabla CAM** (de tamaño fi
 
 **Mitigación:** *port security* (máximo de MAC por puerto) y alarma o apagado del puerto si se excede.
 
+{{< ilustra id="mac-flooding" alt="El switch guarda en su tabla en qué puerto está cada dirección MAC. Un atacante envía miles de direcciones inventadas y la llena. Con la tabla llena, el switch reenvía las tramas por todos los puertos y el atacante las recibe." pie="Con la tabla llena, el switch se comporta como un hub." >}}
+
 ### 3.4. DHCP falso (*rogue DHCP*)
 
 **DHCP** asigna IP, puerta de enlace y DNS automáticamente. Cualquier equipo que responda primero «gana»: un servidor DHCP falso puede entregar **una puerta de enlace o un DNS maliciosos** y redirigir a las víctimas. Por la misma razón, un router doméstico enchufado por error a la LAN corporativa causa caídas.
+
+{{< ilustra id="dhcp-falso" alt="Un equipo pide dirección por difusión. Responden el servidor legítimo y uno falso. Si llega antes la respuesta del falso, el equipo usa como puerta de enlace al atacante y todo su tráfico pasa por él." pie="El equipo acepta la primera respuesta que llega, sea de quien sea." >}}
 
 ```bash
 sudo tcpdump -n -i enp0s3 'udp port 67 or udp port 68'   # observa DISCOVER/OFFER/REQUEST/ACK
@@ -363,6 +367,8 @@ sae_pwe=2
 
 Cada protocolo antiguo tiene un sustituto cifrado. Usar el inseguro es dejar los datos «en una postal».
 
+{{< ilustra id="ud01-https" alt="Con HTTP, quien escucha la red lee usuario y clave. Con HTTPS, la misma información viaja cifrada y el que escucha solo ve datos sin sentido." pie="Quien escucha está en los dos casos; lo que cambia es lo que consigue leer." >}}
+
 | Función | Inseguro | Seguro | Puerto |
 | --- | --- | --- | --- |
 | Acceso remoto a consola | Telnet (23), rlogin | **SSH** | 22 |
@@ -415,6 +421,8 @@ Verás `Authorization: Basic ZGVtbzpDbGF2ZURlbW8x`. Eso es solo **Base64** (no c
 ### 7.1. Conceptos
 
 Un **IDS** (*Intrusion Detection System*) **observa** el tráfico o el sistema y **alerta** de actividad sospechosa. Un **IPS** (*Intrusion Prevention System*) además **bloquea** lo que detecta, porque está «en línea» (por donde pasa el tráfico).
+
+{{< ilustra id="ids-ips" alt="El IDS recibe una copia del tráfico y avisa, pero el ataque llega. El IPS está en medio del camino y lo bloquea; si se equivoca, también corta tráfico bueno." pie="El IDS mira desde un lado y avisa; el IPS está en medio y corta." >}}
 
 | Criterio | Tipos |
 | --- | --- |

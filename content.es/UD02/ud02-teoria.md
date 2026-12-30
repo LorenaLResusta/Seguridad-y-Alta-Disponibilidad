@@ -257,6 +257,8 @@ Un **SAI** (*UPS*, *Uninterruptible Power Supply*) contiene baterías que alimen
 1. Absorber microcortes y **filtrar** la corriente.
 2. Dar tiempo para un **apagado ordenado** si el corte se prolonga, o para que arranque un **grupo electrógeno**.
 
+{{< ilustra id="sai" alt="Un SAI en línea. La corriente entra, carga la batería y alimenta los equipos. Si se corta la red, la batería sigue dando corriente unos minutos: tiempo para apagar bien o para que arranque el generador." pie="La batería no sustituye a la red: da los minutos justos para apagar bien." >}}
+
 | Tipo | Funcionamiento | Protección | Uso típico |
 |---|---|---|---|
 | ***Off-line* / *standby*** | Los equipos se alimentan de la red; al detectar un corte, conmuta a baterías (unos 5-10 ms) | Básica | Puestos de trabajo |
@@ -789,6 +791,8 @@ Este es probablemente el concepto más importante de la unidad:
 | Incendio en el CPD | No | Sí (si está fuera del edificio) |
 | Roban el servidor | No | Sí |
 
+{{< ilustra id="raid-no-copia" alt="Un RAID 1 escribe lo mismo en dos discos. Si se rompe un disco, el otro sigue. Pero si se borra un fichero, se borra en los dos a la vez. La copia de seguridad, guardada aparte, todavía lo tiene." pie="El espejo copia también los errores: por eso hace falta una copia aparte." >}}
+
 > [!IMPORTANT]
 > El RAID protege la **disponibilidad** frente al fallo de un disco. Las copias de seguridad protegen la **información** frente a casi cualquier otra cosa. Se necesitan **ambos**.
 
@@ -798,6 +802,8 @@ Este es probablemente el concepto más importante de la unidad:
 ### 5.7 LVM e instantáneas
 
 **{{< g "lvm" "LVM" >}}** (*Logical Volume Manager*) añade una capa de abstracción entre los discos y el sistema de ficheros. Sin LVM, una partición tiene un tamaño fijo; con LVM, el espacio de varios discos forma un **grupo** del que se «cortan» volúmenes que se pueden ampliar, reducir o mover en caliente.
+
+{{< ilustra id="lvm" alt="Capas de LVM de abajo arriba: dos discos se convierten en volúmenes físicos, se juntan en un grupo de volúmenes y de ese grupo salen los volúmenes lógicos, que se pueden ampliar." pie="Los discos se juntan en una bolsa común y de ella se reparte espacio." >}}
 
 ```mermaid
 flowchart TB
@@ -920,6 +926,8 @@ Las herramientas modernas (restic, Borg, Proxmox Backup Server, Veeam…) usan *
 Elige el tipo de copia diaria y el día que quieres recuperar. Observa cuántas piezas necesitas y qué ocurre si falta una.
 
 {{< explora "copias" >}}
+
+{{< ilustra id="tipos-copia" alt="Copia completa el domingo y copias de lunes a miércoles. Incremental: cada día guarda solo lo cambiado desde la copia anterior. Diferencial: cada día guarda todo lo cambiado desde la completa, y crece. Para restaurar el miércoles hacen falta cuatro copias en el primer caso y dos en el segundo." pie="Incremental ahorra espacio cada día; diferencial ahorra pasos el día que hay que restaurar." >}}
 
 ### 7.3 Regla 3-2-1-1-0
 

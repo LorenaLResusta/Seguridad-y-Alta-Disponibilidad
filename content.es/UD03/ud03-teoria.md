@@ -93,6 +93,8 @@ echo "DWDFDU DO DPDQHFHU" | tr 'D-ZA-C' 'A-Z'
 # ATACAR AL AMANECER
 ```
 
+{{< ilustra id="cesar" alt="Cifrado César con desplazamiento 3: cada letra se cambia por la que está tres posiciones más adelante en el alfabeto. HOLA se convierte en KROD." pie="Clave 3: cada letra avanza tres posiciones." >}}
+
 Es inseguro por dos razones:
 
 1. **Espacio de claves minúsculo**: solo hay 25 desplazamientos posibles, y se prueban todos en un instante (**fuerza bruta**).
@@ -177,6 +179,8 @@ AES cifra bloques de 16 bytes. Para cifrar un fichero de varios megabytes se nec
 | **CTR** | Convierte el bloque en un cifrado de flujo con un contador | Rápido, pero **no detecta manipulaciones** |
 | **XTS** | Pensado para cifrar discos (sector a sector) | Se usa en LUKS2, BitLocker y VeraCrypt; **no autentica** |
 | **GCM** | CTR + etiqueta de autenticación | **Recomendado**: cifrado autenticado |
+
+{{< ilustra id="modos" alt="Un dibujo con mucha zona igual, cifrado de dos maneras. En modo ECB los bloques iguales dan cifrados iguales y la figura se sigue adivinando. En CBC o GCM todo parece ruido." pie="En ECB los bloques iguales salen iguales: la figura se reconoce aunque esté cifrada." >}}
 
 > [!WARNING]
 > **El modo ECB no debe usarse jamás.** Es el famoso «pingüino de ECB»: al cifrar una imagen en modo ECB la silueta sigue siendo visible, porque las zonas del mismo color producen bloques cifrados idénticos. Lo comprobarás en la [práctica 3.2](/ud03/ud03-practicas/#práctica-32--cifrado-simétrico).
@@ -421,6 +425,8 @@ Hoy se usa su versión con curvas elípticas, **ECDHE** con **X25519**. La «E»
 > [!IMPORTANT]
 > Diffie-Hellman **por sí solo no autentica**: un atacante en medio de la comunicación (*man-in-the-middle*) puede acordar una clave con cada extremo. Por eso TLS y SSH lo combinan con **firmas y certificados**.
 
+{{< ilustra id="diffie-hellman" alt="Diffie-Hellman explicado con pinturas. Ana y Luis parten de un color común, cada uno añade su color secreto y se intercambian la mezcla. Al añadir otra vez su secreto a la mezcla recibida, los dos llegan al mismo color final, que nunca ha viajado." pie="Quien escucha ve el color común y las dos mezclas, pero no puede separar los secretos." >}}
+
 ### 3.6 Criptografía híbrida
 
 En la práctica se combinan ambas familias para aprovechar sus ventajas:
@@ -551,6 +557,8 @@ Un servidor debe comprobar contraseñas **sin guardarlas en claro**: si se roba 
 | **Detección** | Auditoría de robustez de las contraseñas propias en el entorno de prácticas (práctica 3.4); alertas ante accesos anómalos |
 | **Mitigación** | *Hash* **lento y con sal** (yescrypt, Argon2id), contraseñas largas, segundo factor ([UD04](/UD04/)) |
 | **Comprobación** | Medir el coste por intento y comprobar que dos contraseñas iguales dan *hashes* distintos |
+
+{{< ilustra id="hash-sal" alt="Ana y Luis usan la misma contraseña, sol123. A cada uno se le añade una sal distinta antes de calcular el hash, y en la base de datos quedan dos hashes diferentes." pie="La contraseña es la misma, pero quien robe la tabla no puede saberlo." >}}
 
 | Método | ¿Seguro? | Problema |
 |---|:-:|---|
